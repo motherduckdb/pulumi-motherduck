@@ -93,7 +93,7 @@ class GetDiveEmbedSessionResult:
     @pulumi.getter
     def session(self) -> _builtins.str:
         """
-        Short-lived embed session credential returned by MotherDuck. The data source persists this sensitive value in Pulumi state.
+        Short-lived embed session credential returned by MotherDuck. Pulumi returns it as a plain value. Wrap it as a secret before exporting it or passing it to a resource.
         """
         return pulumi.get(self, "session")
 

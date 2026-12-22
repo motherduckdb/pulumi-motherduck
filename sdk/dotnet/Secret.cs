@@ -48,7 +48,7 @@ namespace MotherDuckDB.MotherDuck
     /// same keys as `Params` and `FlightParams`, and each cannot be combined with its
     /// stored form.
     /// 
-    /// Pulumi cannot detect a change in a value it does not store. Set
+    /// A change in a write-only value alone does not update the secret. Set
     /// `ParamsWoVersion` to a number and change it whenever the values change. That
     /// change plans an in-place update, which writes the current values. To move an
     /// existing secret, replace `Params` with `ParamsWo`, add `ParamsWoVersion`,
@@ -254,7 +254,7 @@ namespace MotherDuckDB.MotherDuck
         public Output<ImmutableDictionary<string, string>?> ParamsWo { get; private set; } = null!;
 
         /// <summary>
-        /// Version of the write-only values. Pulumi cannot detect a change in `ParamsWo` or `FlightParamsWo` because it does not store them, so change this number to write new values to MotherDuck.
+        /// Version of the write-only values. A change in `ParamsWo` or `FlightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
         /// </summary>
         [Output("paramsWoVersion")]
         public Output<int?> ParamsWoVersion { get; private set; } = null!;
@@ -417,7 +417,7 @@ namespace MotherDuckDB.MotherDuck
         }
 
         /// <summary>
-        /// Version of the write-only values. Pulumi cannot detect a change in `ParamsWo` or `FlightParamsWo` because it does not store them, so change this number to write new values to MotherDuck.
+        /// Version of the write-only values. A change in `ParamsWo` or `FlightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
         /// </summary>
         [Input("paramsWoVersion")]
         public Input<int>? ParamsWoVersion { get; set; }
@@ -531,7 +531,7 @@ namespace MotherDuckDB.MotherDuck
         }
 
         /// <summary>
-        /// Version of the write-only values. Pulumi cannot detect a change in `ParamsWo` or `FlightParamsWo` because it does not store them, so change this number to write new values to MotherDuck.
+        /// Version of the write-only values. A change in `ParamsWo` or `FlightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
         /// </summary>
         [Input("paramsWoVersion")]
         public Input<int>? ParamsWoVersion { get; set; }

@@ -33,7 +33,7 @@ class FlightRunArgs:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] config: Optional string configuration for this on-demand Flight run. Keys must already exist on the Flight definition and must be valid Flight config names.
         :param pulumi.Input[_builtins.int] poll_interval_seconds: Polling interval in seconds when `wait_for_status` is set. Defaults to 10 seconds.
         :param pulumi.Input[_builtins.int] timeout_seconds: Maximum number of seconds to wait when `wait_for_status` is set. Defaults to 600 seconds.
-        :param pulumi.Input[_builtins.str] wait_for_status: Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `get_flight_logs`. If `timeout_seconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, add a `lifecycle` `precondition` to each dependent resource that checks `status == "SUCCEEDED"`.
+        :param pulumi.Input[_builtins.str] wait_for_status: Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `get_flight_logs`. If `timeout_seconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
         """
         pulumi.set(__self__, "flight_id", flight_id)
         if cancel_on_destroy is not None:
@@ -111,7 +111,7 @@ class FlightRunArgs:
     @pulumi.getter(name="waitForStatus")
     def wait_for_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `get_flight_logs`. If `timeout_seconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, add a `lifecycle` `precondition` to each dependent resource that checks `status == "SUCCEEDED"`.
+        Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `get_flight_logs`. If `timeout_seconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
         """
         return pulumi.get(self, "wait_for_status")
 
@@ -157,7 +157,7 @@ class _FlightRunState:
         :param pulumi.Input[_builtins.str] started_at: Timestamp when the run started executing, or null while it is queued.
         :param pulumi.Input[_builtins.str] status: Latest Flight run status observed by the provider, as MotherDuck reports it, for example `PENDING`, `RUNNING`, `SUCCEEDED`, `FAILED`, or `CANCELLED`. A successful run reports `SUCCEEDED`.
         :param pulumi.Input[_builtins.int] timeout_seconds: Maximum number of seconds to wait when `wait_for_status` is set. Defaults to 600 seconds.
-        :param pulumi.Input[_builtins.str] wait_for_status: Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `get_flight_logs`. If `timeout_seconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, add a `lifecycle` `precondition` to each dependent resource that checks `status == "SUCCEEDED"`.
+        :param pulumi.Input[_builtins.str] wait_for_status: Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `get_flight_logs`. If `timeout_seconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
         """
         if cancel_on_destroy is not None:
             pulumi.set(__self__, "cancel_on_destroy", cancel_on_destroy)
@@ -376,7 +376,7 @@ class _FlightRunState:
     @pulumi.getter(name="waitForStatus")
     def wait_for_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `get_flight_logs`. If `timeout_seconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, add a `lifecycle` `precondition` to each dependent resource that checks `status == "SUCCEEDED"`.
+        Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `get_flight_logs`. If `timeout_seconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
         """
         return pulumi.get(self, "wait_for_status")
 
@@ -453,8 +453,6 @@ class FlightRun(pulumi.CustomResource):
             flight_id=load_orders.id,
             wait_for_status="succeeded",
             timeout_seconds=1800)
-        # If the wait times out or is interrupted, the apply still succeeds. The
-        # precondition keeps this view from being created until the run succeeds.
         recent_orders = motherduck.View("recent_orders",
             database="analytics",
             schema="main",
@@ -519,7 +517,7 @@ class FlightRun(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] flight_id: Flight ID. Must be a UUID with no leading or trailing whitespace. Changing only its letter case updates state without starting another run.
         :param pulumi.Input[_builtins.int] poll_interval_seconds: Polling interval in seconds when `wait_for_status` is set. Defaults to 10 seconds.
         :param pulumi.Input[_builtins.int] timeout_seconds: Maximum number of seconds to wait when `wait_for_status` is set. Defaults to 600 seconds.
-        :param pulumi.Input[_builtins.str] wait_for_status: Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `get_flight_logs`. If `timeout_seconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, add a `lifecycle` `precondition` to each dependent resource that checks `status == "SUCCEEDED"`.
+        :param pulumi.Input[_builtins.str] wait_for_status: Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `get_flight_logs`. If `timeout_seconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
         """
         ...
     @overload
@@ -582,8 +580,6 @@ class FlightRun(pulumi.CustomResource):
             flight_id=load_orders.id,
             wait_for_status="succeeded",
             timeout_seconds=1800)
-        # If the wait times out or is interrupted, the apply still succeeds. The
-        # precondition keeps this view from being created until the run succeeds.
         recent_orders = motherduck.View("recent_orders",
             database="analytics",
             schema="main",
@@ -737,7 +733,7 @@ class FlightRun(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] started_at: Timestamp when the run started executing, or null while it is queued.
         :param pulumi.Input[_builtins.str] status: Latest Flight run status observed by the provider, as MotherDuck reports it, for example `PENDING`, `RUNNING`, `SUCCEEDED`, `FAILED`, or `CANCELLED`. A successful run reports `SUCCEEDED`.
         :param pulumi.Input[_builtins.int] timeout_seconds: Maximum number of seconds to wait when `wait_for_status` is set. Defaults to 600 seconds.
-        :param pulumi.Input[_builtins.str] wait_for_status: Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `get_flight_logs`. If `timeout_seconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, add a `lifecycle` `precondition` to each dependent resource that checks `status == "SUCCEEDED"`.
+        :param pulumi.Input[_builtins.str] wait_for_status: Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `get_flight_logs`. If `timeout_seconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -923,7 +919,7 @@ class FlightRun(pulumi.CustomResource):
     @pulumi.getter(name="waitForStatus")
     def wait_for_status(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `get_flight_logs`. If `timeout_seconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, add a `lifecycle` `precondition` to each dependent resource that checks `status == "SUCCEEDED"`.
+        Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `get_flight_logs`. If `timeout_seconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
         """
         return pulumi.get(self, "wait_for_status")
 

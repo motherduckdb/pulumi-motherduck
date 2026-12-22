@@ -49,7 +49,7 @@ import (
 // same keys as `params` and `flightParams`, and each cannot be combined with its
 // stored form.
 //
-// Pulumi cannot detect a change in a value it does not store. Set
+// A change in a write-only value alone does not update the secret. Set
 // `paramsWoVersion` to a number and change it whenever the values change. That
 // change plans an in-place update, which writes the current values. To move an
 // existing secret, replace `params` with `paramsWo`, add `paramsWoVersion`,
@@ -279,7 +279,7 @@ type Secret struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `paramsWoVersion`.
 	ParamsWo pulumi.StringMapOutput `pulumi:"paramsWo"`
-	// Version of the write-only values. Pulumi cannot detect a change in `paramsWo` or `flightParamsWo` because it does not store them, so change this number to write new values to MotherDuck.
+	// Version of the write-only values. A change in `paramsWo` or `flightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
 	ParamsWoVersion pulumi.IntPtrOutput `pulumi:"paramsWoVersion"`
 	// Secret scope reported by DuckDB.
 	Scope pulumi.StringOutput `pulumi:"scope"`
@@ -364,7 +364,7 @@ type secretState struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `paramsWoVersion`.
 	ParamsWo map[string]string `pulumi:"paramsWo"`
-	// Version of the write-only values. Pulumi cannot detect a change in `paramsWo` or `flightParamsWo` because it does not store them, so change this number to write new values to MotherDuck.
+	// Version of the write-only values. A change in `paramsWo` or `flightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
 	ParamsWoVersion *int `pulumi:"paramsWoVersion"`
 	// Secret scope reported by DuckDB.
 	Scope *string `pulumi:"scope"`
@@ -391,7 +391,7 @@ type SecretState struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `paramsWoVersion`.
 	ParamsWo pulumi.StringMapInput
-	// Version of the write-only values. Pulumi cannot detect a change in `paramsWo` or `flightParamsWo` because it does not store them, so change this number to write new values to MotherDuck.
+	// Version of the write-only values. A change in `paramsWo` or `flightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
 	ParamsWoVersion pulumi.IntPtrInput
 	// Secret scope reported by DuckDB.
 	Scope pulumi.StringPtrInput
@@ -428,7 +428,7 @@ type secretArgs struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `paramsWoVersion`.
 	ParamsWo map[string]string `pulumi:"paramsWo"`
-	// Version of the write-only values. Pulumi cannot detect a change in `paramsWo` or `flightParamsWo` because it does not store them, so change this number to write new values to MotherDuck.
+	// Version of the write-only values. A change in `paramsWo` or `flightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
 	ParamsWoVersion *int `pulumi:"paramsWoVersion"`
 	// Optional DuckDB secret provider.
 	SecretProvider *string `pulumi:"secretProvider"`
@@ -452,7 +452,7 @@ type SecretArgs struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `paramsWoVersion`.
 	ParamsWo pulumi.StringMapInput
-	// Version of the write-only values. Pulumi cannot detect a change in `paramsWo` or `flightParamsWo` because it does not store them, so change this number to write new values to MotherDuck.
+	// Version of the write-only values. A change in `paramsWo` or `flightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
 	ParamsWoVersion pulumi.IntPtrInput
 	// Optional DuckDB secret provider.
 	SecretProvider pulumi.StringPtrInput
@@ -576,7 +576,7 @@ func (o SecretOutput) ParamsWo() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Secret) pulumi.StringMapOutput { return v.ParamsWo }).(pulumi.StringMapOutput)
 }
 
-// Version of the write-only values. Pulumi cannot detect a change in `paramsWo` or `flightParamsWo` because it does not store them, so change this number to write new values to MotherDuck.
+// Version of the write-only values. A change in `paramsWo` or `flightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
 func (o SecretOutput) ParamsWoVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Secret) pulumi.IntPtrOutput { return v.ParamsWoVersion }).(pulumi.IntPtrOutput)
 }

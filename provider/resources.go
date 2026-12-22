@@ -53,6 +53,7 @@ var deleteBeforeReplace = []string{
 
 // Provider returns the Pulumi metadata for the MotherDuck provider.
 func Provider() tfbridge.ProviderInfo {
+	upstreamLicense := tfbridge.Apache20LicenseType
 	docs := newDocsEditor()
 	prov := tfbridge.ProviderInfo{
 		P:                 pfbridge.ShimProvider(shim.NewProvider(version.Version)),
@@ -65,6 +66,7 @@ func Provider() tfbridge.ProviderInfo {
 		Description:       "A Pulumi package for creating and managing MotherDuck resources.",
 		Keywords:          []string{"pulumi", "motherduck", "duckdb", "category/database"},
 		License:           "Apache-2.0",
+		TFProviderLicense: &upstreamLicense,
 		Homepage:          "https://motherduck.com",
 		Repository:        "https://github.com/motherduckdb/pulumi-motherduck",
 		GitHubOrg:         "motherduckdb",

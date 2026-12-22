@@ -85,8 +85,6 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			// If the wait times out or is interrupted, the apply still succeeds. The
-//			// precondition keeps this view from being created until the run succeeds.
 //			_, err = motherduck.NewView(ctx, "recent_orders", &motherduck.ViewArgs{
 //				Database: pulumi.String("analytics"),
 //				Schema:   pulumi.String("main"),
@@ -206,7 +204,7 @@ type FlightRun struct {
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Maximum number of seconds to wait when `waitForStatus` is set. Defaults to 600 seconds.
 	TimeoutSeconds pulumi.IntPtrOutput `pulumi:"timeoutSeconds"`
-	// Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, add a `lifecycle` `precondition` to each dependent resource that checks `status == "SUCCEEDED"`.
+	// Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
 	WaitForStatus pulumi.StringPtrOutput `pulumi:"waitForStatus"`
 }
 
@@ -273,7 +271,7 @@ type flightRunState struct {
 	Status *string `pulumi:"status"`
 	// Maximum number of seconds to wait when `waitForStatus` is set. Defaults to 600 seconds.
 	TimeoutSeconds *int `pulumi:"timeoutSeconds"`
-	// Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, add a `lifecycle` `precondition` to each dependent resource that checks `status == "SUCCEEDED"`.
+	// Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
 	WaitForStatus *string `pulumi:"waitForStatus"`
 }
 
@@ -308,7 +306,7 @@ type FlightRunState struct {
 	Status pulumi.StringPtrInput
 	// Maximum number of seconds to wait when `waitForStatus` is set. Defaults to 600 seconds.
 	TimeoutSeconds pulumi.IntPtrInput
-	// Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, add a `lifecycle` `precondition` to each dependent resource that checks `status == "SUCCEEDED"`.
+	// Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
 	WaitForStatus pulumi.StringPtrInput
 }
 
@@ -333,7 +331,7 @@ type flightRunArgs struct {
 	PollIntervalSeconds *int `pulumi:"pollIntervalSeconds"`
 	// Maximum number of seconds to wait when `waitForStatus` is set. Defaults to 600 seconds.
 	TimeoutSeconds *int `pulumi:"timeoutSeconds"`
-	// Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, add a `lifecycle` `precondition` to each dependent resource that checks `status == "SUCCEEDED"`.
+	// Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
 	WaitForStatus *string `pulumi:"waitForStatus"`
 }
 
@@ -349,7 +347,7 @@ type FlightRunArgs struct {
 	PollIntervalSeconds pulumi.IntPtrInput
 	// Maximum number of seconds to wait when `waitForStatus` is set. Defaults to 600 seconds.
 	TimeoutSeconds pulumi.IntPtrInput
-	// Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, add a `lifecycle` `precondition` to each dependent resource that checks `status == "SUCCEEDED"`.
+	// Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
 	WaitForStatus pulumi.StringPtrInput
 }
 
@@ -515,7 +513,7 @@ func (o FlightRunOutput) TimeoutSeconds() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *FlightRun) pulumi.IntPtrOutput { return v.TimeoutSeconds }).(pulumi.IntPtrOutput)
 }
 
-// Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, add a `lifecycle` `precondition` to each dependent resource that checks `status == "SUCCEEDED"`.
+// Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
 func (o FlightRunOutput) WaitForStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FlightRun) pulumi.StringPtrOutput { return v.WaitForStatus }).(pulumi.StringPtrOutput)
 }

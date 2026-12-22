@@ -88,7 +88,7 @@ type GetDiveEmbedSessionResult struct {
 	InitialState *string `pulumi:"initialState"`
 	// Optional override for the databases and shares the Dive renders against. When set, it replaces the Dive's declared required resources for this session. An empty list declares no resources, so the Dive attaches the whole workspace of the session user. The JSON encoding of the list must be at most 8192 bytes.
 	RequiredResources []GetDiveEmbedSessionRequiredResource `pulumi:"requiredResources"`
-	// Short-lived embed session credential returned by MotherDuck. The data source persists this sensitive value in Pulumi state.
+	// Short-lived embed session credential returned by MotherDuck. Pulumi returns it as a plain value. Wrap it as a secret before exporting it or passing it to a resource.
 	Session string `pulumi:"session"`
 	// Deprecated alias for `sessionName`. Must be non-blank when set.
 	//
@@ -168,7 +168,7 @@ func (o GetDiveEmbedSessionResultOutput) RequiredResources() GetDiveEmbedSession
 	return o.ApplyT(func(v GetDiveEmbedSessionResult) []GetDiveEmbedSessionRequiredResource { return v.RequiredResources }).(GetDiveEmbedSessionRequiredResourceArrayOutput)
 }
 
-// Short-lived embed session credential returned by MotherDuck. The data source persists this sensitive value in Pulumi state.
+// Short-lived embed session credential returned by MotherDuck. Pulumi returns it as a plain value. Wrap it as a secret before exporting it or passing it to a resource.
 func (o GetDiveEmbedSessionResultOutput) Session() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiveEmbedSessionResult) string { return v.Session }).(pulumi.StringOutput)
 }

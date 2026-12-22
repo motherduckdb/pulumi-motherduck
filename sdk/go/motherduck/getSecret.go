@@ -26,7 +26,7 @@ import (
 // the public [LIST SECRETS reference](https://motherduck.com/docs/sql-reference/motherduck-sql-reference/list-secrets/).
 //
 // For an Iceberg catalog, create the secret in the owning workflow first, and then
-// reference `data.motherduck_secret.catalog.name` in the database's `iceberg.secret`
+// reference the `name` it returns in the database's `iceberg.secret`
 // setting. Pulumi still cannot verify the external catalog or namespace until
 // the database is created. Protect an important database against replacement and
 // review any change to the catalog identity options.

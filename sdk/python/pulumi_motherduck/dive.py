@@ -476,8 +476,7 @@ class Dive(pulumi.CustomResource):
         with a warning instead of tainting it, and the next plan retries the status in
         place.
         When an update writes new content and the status change then fails, the apply
-        fails but state records the written content, so the next apply retries only
-        the status and does not write the content again.
+        fails. The next update writes the content and the status again.
 
         Destroy deletes the Dive. To change deployment tools without deleting it,
         follow ownership migration.
@@ -593,8 +592,7 @@ class Dive(pulumi.CustomResource):
         with a warning instead of tainting it, and the next plan retries the status in
         place.
         When an update writes new content and the status change then fails, the apply
-        fails but state records the written content, so the next apply retries only
-        the status and does not write the content again.
+        fails. The next update writes the content and the status again.
 
         Destroy deletes the Dive. To change deployment tools without deleting it,
         follow ownership migration.

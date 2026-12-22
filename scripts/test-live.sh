@@ -80,18 +80,24 @@ run preview --expect-no-changes --refresh
 echo "PASS: import"
 
 run destroy --yes --skip-preview
-mkdir "${work}/gone" && cat > "${work}/gone/Pulumi.yaml" <<YAML
+# Look both objects up again. Each lookup has to fail because the object is
+# gone, not because of a connection or login problem.
+gone() {
+  local function="$1" message="$2" dir="${work}/$1"
+  mkdir "${dir}"
+  cat > "${dir}/Pulumi.yaml" <<YAML
 name: motherduck-gone
 runtime: yaml
 variables:
   lookup:
-    fn::invoke: { function: "motherduck:getDatabase", arguments: { name: "${name}" } }
+    fn::invoke: { function: "motherduck:${function}", arguments: { name: "${name}" } }
 outputs: { found: "\${lookup.name}" }
 YAML
-(
-  cd "${work}/gone"
-  run stack init gone
-  if run preview; then echo "Database ${name} still exists after destroy" >&2; exit 1; fi
-  expect "${name}"
-)
+  cd "${dir}"
+  run stack init "${function}"
+  if run preview; then echo "${function} still finds ${name} after destroy" >&2; exit 1; fi
+  expect "${message}"
+}
+(gone getDatabase 'MotherDuck database not found')
+(gone getSecret 'MotherDuck secret not found')
 echo "PASS: destroy"

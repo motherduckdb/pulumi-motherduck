@@ -3,6 +3,8 @@ name: Release
 # Builds the plugin on every supported platform and publishes a GitHub release.
 # The package registry jobs run only when the PUBLISH_PACKAGES repository
 # variable is "true". See CONTRIBUTING.md for the one-time registry setup.
+# Every step can run again, so a failed or partial release is fixed by
+# re-running the workflow for the same tag.
 on:
   push:
     tags: ["v[0-9]+.[0-9]+.[0-9]+", "v[0-9]+.[0-9]+.[0-9]+-*"]
@@ -17,12 +19,17 @@ jobs:
   preflight:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Check the tag, version, and release notes
+      - name: Check the tag, version, release notes, and CI
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           version="${GITHUB_REF_NAME#v}"
           if [[ "$(cat VERSION)" != "${version}" ]]; then
@@ -33,6 +40,13 @@ jobs:
           fi
           if ! git merge-base --is-ancestor "${GITHUB_SHA}" origin/main; then
             echo "The tagged commit is not on main" >&2; exit 1
+          fi
+          if grep -q 'not released yet' README.md; then
+            echo "Remove the status note from README.md. The packages ship this file." >&2; exit 1
+          fi
+          passed="$(gh run list --workflow ci.yml --commit "${GITHUB_SHA}" --status success --json databaseId --jq length)"
+          if [[ "${passed}" -eq 0 ]]; then
+            echo "CI has not passed for ${GITHUB_SHA}" >&2; exit 1
           fi
 
   plugin:
@@ -86,11 +100,16 @@ jobs:
           sha256sum "${files[@]}" > "pulumi-motherduck_${version}_checksums.txt"
           flags=()
           [[ "${version}" != *-* ]] || flags+=(--prerelease)
-          gh release create "v${version}" ./* --verify-tag --title "v${version}" \
-            --notes-file "../release-notes/v${version}.md" "${flags[@]}"
           # Go resolves the SDK in the sdk/ directory through its own tag.
-          git tag "sdk/v${version}" "${GITHUB_SHA}"
-          git push origin "sdk/v${version}"
+          if [[ -z "$(git ls-remote --tags origin "refs/tags/sdk/v${version}")" ]]; then
+            git tag "sdk/v${version}" "${GITHUB_SHA}"
+            git push origin "sdk/v${version}"
+          fi
+          # Published archives are never replaced. Their checksums are public.
+          if ! gh release view "v${version}" >/dev/null 2>&1; then
+            gh release create "v${version}" ./* --verify-tag --title "v${version}" \
+              --notes-file "../release-notes/v${version}.md" "${flags[@]}"
+          fi
 
   packages:
     name: Publish ${{ matrix.sdk }}
@@ -118,6 +137,10 @@ jobs:
         if: matrix.sdk == 'nodejs'
         working-directory: sdk/nodejs/bin
         run: |
+          version="${GITHUB_REF_NAME#v}"
+          if npm view "@motherduck/pulumi@${version}" version >/dev/null 2>&1; then
+            echo "@motherduck/pulumi@${version} is already published"; exit 0
+          fi
           tag=latest
           [[ "${GITHUB_REF_NAME}" != *-* ]] || tag=next
           npm publish --access public --provenance --tag "${tag}"
@@ -126,6 +149,7 @@ jobs:
         uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # v1.14.3
         with:
           packages-dir: sdk/python/dist
+          skip-existing: true
       - name: Log in to NuGet
         if: matrix.sdk == 'dotnet'
         id: nuget

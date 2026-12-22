@@ -69,9 +69,17 @@ them. CI runs it only on request, through the Live test workflow.
 ## Release
 
 1. Set the version in `VERSION`, run `make generate`, and add
-   `release-notes/v<version>.md` and a `CHANGELOG.md` entry. Merge to `main`.
-2. Tag the merge commit `v<version>` and push the tag. The Release workflow builds
-   the plugin for four platforms, creates the GitHub release, and tags the Go SDK.
+   `release-notes/v<version>.md` and a `CHANGELOG.md` entry. Update the version in
+   the install commands of `README.md` and `docs/installation-configuration.md`,
+   and the package ranges in `examples/` for a new minor version. For the first
+   release, remove the status note from `README.md`. Merge to `main`.
+2. Wait for CI on `main`, then tag the merge commit `v<version>` and push the tag.
+   The Release workflow builds the plugin for four platforms, tags the Go SDK, and
+   creates the GitHub release.
+
+Re-run the workflow after a failure. It skips what is already published. That is
+also how to publish the packages of a version that was tagged while publishing was
+off.
 
 Publishing to npm, PyPI, and NuGet is off until the repository variable
 `PUBLISH_PACKAGES` is `true`. One-time setup before turning it on:
@@ -79,7 +87,9 @@ Publishing to npm, PyPI, and NuGet is off until the repository variable
 - Make the repository public. Pulumi downloads the plugin from its releases.
 - Register `release.yml` with the `package-registries` environment as a trusted
   publisher for `@motherduck/pulumi`, `pulumi-motherduck`, and
-  `MotherDuckDB.MotherDuck`. npm needs a first version published by hand.
+  `MotherDuckDB.MotherDuck`. npm needs a first version published by hand, from
+  `sdk/nodejs/bin` after `make build_nodejs`.
+- Create the `package-registries` environment and limit it to `v*` tags.
 - Set the repository variable `NUGET_USER` to the NuGet account name.
 - Add the package to the Pulumi Registry with a pull request to
   [pulumi/registry](https://github.com/pulumi/registry).

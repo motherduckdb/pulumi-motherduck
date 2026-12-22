@@ -42,7 +42,7 @@ import * as utilities from "./utilities";
  * same keys as `params` and `flightParams`, and each cannot be combined with its
  * stored form.
  *
- * Pulumi cannot detect a change in a value it does not store. Set
+ * A change in a write-only value alone does not update the secret. Set
  * `paramsWoVersion` to a number and change it whenever the values change. That
  * change plans an in-place update, which writes the current values. To move an
  * existing secret, replace `params` with `paramsWo`, add `paramsWoVersion`,
@@ -234,7 +234,7 @@ export class Secret extends pulumi.CustomResource {
      */
     declare public readonly paramsWo: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * Version of the write-only values. Pulumi cannot detect a change in `paramsWo` or `flightParamsWo` because it does not store them, so change this number to write new values to MotherDuck.
+     * Version of the write-only values. A change in `paramsWo` or `flightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
      */
     declare public readonly paramsWoVersion: pulumi.Output<number | undefined>;
     /**
@@ -336,7 +336,7 @@ export interface SecretState {
      */
     paramsWo?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Version of the write-only values. Pulumi cannot detect a change in `paramsWo` or `flightParamsWo` because it does not store them, so change this number to write new values to MotherDuck.
+     * Version of the write-only values. A change in `paramsWo` or `flightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
      */
     paramsWoVersion?: pulumi.Input<number | undefined>;
     /**
@@ -388,7 +388,7 @@ export interface SecretArgs {
      */
     paramsWo?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Version of the write-only values. Pulumi cannot detect a change in `paramsWo` or `flightParamsWo` because it does not store them, so change this number to write new values to MotherDuck.
+     * Version of the write-only values. A change in `paramsWo` or `flightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
      */
     paramsWoVersion?: pulumi.Input<number | undefined>;
     /**

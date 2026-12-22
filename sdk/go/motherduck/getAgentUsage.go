@@ -32,10 +32,7 @@ import (
 // the same value as `endTime`.
 //
 // The current MotherDuck client reports `startTime` and `endTime` and no longer
-// reports `runFinishedTs`. Provider versions earlier than 0.4.2 filter on
-// `runFinishedTs`, so they fail to read this data source with a binder error.
-// Configurations that read this data source require provider version 0.4.2 or
-// later.
+// reports `runFinishedTs`.
 //
 // This data source requires a MotherDuck client that exposes `mdAgentUsage`.
 // When the connected client does not, the read fails with a

@@ -61,8 +61,6 @@ import * as utilities from "./utilities";
  *     waitForStatus: "succeeded",
  *     timeoutSeconds: 1800,
  * });
- * // If the wait times out or is interrupted, the apply still succeeds. The
- * // precondition keeps this view from being created until the run succeeds.
  * const recentOrders = new motherduck.View("recent_orders", {
  *     database: "analytics",
  *     schema: "main",
@@ -222,7 +220,7 @@ export class FlightRun extends pulumi.CustomResource {
      */
     declare public readonly timeoutSeconds: pulumi.Output<number | undefined>;
     /**
-     * Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `motherduck.getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, add a `lifecycle` `precondition` to each dependent resource that checks `status == "SUCCEEDED"`.
+     * Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `motherduck.getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
      */
     declare public readonly waitForStatus: pulumi.Output<string | undefined>;
 
@@ -347,7 +345,7 @@ export interface FlightRunState {
      */
     timeoutSeconds?: pulumi.Input<number | undefined>;
     /**
-     * Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `motherduck.getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, add a `lifecycle` `precondition` to each dependent resource that checks `status == "SUCCEEDED"`.
+     * Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `motherduck.getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
      */
     waitForStatus?: pulumi.Input<string | undefined>;
 }
@@ -377,7 +375,7 @@ export interface FlightRunArgs {
      */
     timeoutSeconds?: pulumi.Input<number | undefined>;
     /**
-     * Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `motherduck.getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, add a `lifecycle` `precondition` to each dependent resource that checks `status == "SUCCEEDED"`.
+     * Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `motherduck.getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
      */
     waitForStatus?: pulumi.Input<string | undefined>;
 }

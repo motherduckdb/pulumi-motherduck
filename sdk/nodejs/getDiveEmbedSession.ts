@@ -103,7 +103,7 @@ export interface GetDiveEmbedSessionResult {
      */
     readonly requiredResources?: outputs.GetDiveEmbedSessionRequiredResource[];
     /**
-     * Short-lived embed session credential returned by MotherDuck. The data source persists this sensitive value in Pulumi state.
+     * Short-lived embed session credential returned by MotherDuck. Pulumi returns it as a plain value. Wrap it as a secret before exporting it or passing it to a resource.
      */
     readonly session: string;
     /**

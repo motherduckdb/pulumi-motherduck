@@ -269,7 +269,7 @@ namespace MotherDuckDB.MotherDuck
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDiveEmbedSessionRequiredResourceResult> RequiredResources;
         /// <summary>
-        /// Short-lived embed session credential returned by MotherDuck. The data source persists this sensitive value in Pulumi state.
+        /// Short-lived embed session credential returned by MotherDuck. Pulumi returns it as a plain value. Wrap it as a secret before exporting it or passing it to a resource.
         /// </summary>
         public readonly string Session;
         /// <summary>

@@ -47,6 +47,12 @@ if [[ "${os}" == linux ]]; then
     exit 1
   fi
 fi
+# Start the binary, so a broken build never becomes an archive.
+reported="$("${work}/${name}" -version)"
+if [[ "${reported}" != "${VERSION}" ]]; then
+  echo "The plugin reports version '${reported}', expected '${VERSION}'" >&2
+  exit 1
+fi
 cp "${ROOT_DIR}/LICENSE" "${ROOT_DIR}/README.md" "${work}/"
 tar -C "${work}" -czf "${archive}" "${name}" LICENSE README.md
 echo "${archive}"

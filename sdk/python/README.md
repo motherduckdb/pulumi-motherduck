@@ -11,7 +11,7 @@ with the [Pulumi Terraform bridge](https://github.com/pulumi/pulumi-terraform-br
 It covers all of its resources and data sources.
 
 > **Status:** not released yet. The packages below are the planned names. To use
-> the provider today, [build it from source](CONTRIBUTING.md#build-and-try-it).
+> the provider today, [build it from source](https://github.com/motherduckdb/pulumi-motherduck/blob/main/CONTRIBUTING.md#build-and-try-it).
 
 ## Install
 
@@ -21,10 +21,18 @@ It covers all of its resources and data sources.
 | Python | `pip install pulumi-motherduck` |
 | Go | `go get github.com/motherduckdb/pulumi-motherduck/sdk` |
 | C# | `dotnet add package MotherDuckDB.MotherDuck` |
-| YAML | No package needed, use `motherduck:` resource types |
+| YAML | See below |
+
+Pulumi YAML has no package that tells Pulumi where the plugin is. Install the
+plugin once on each machine, in the version the program should use:
+
+```shell
+pulumi plugin install resource motherduck v0.1.0 \
+  --server github://api.github.com/motherduckdb/pulumi-motherduck
+```
 
 The plugin runs on Linux and macOS, on amd64 and arm64. It embeds the DuckDB
-client and needs glibc on Linux, so Alpine images do not work. Windows is not
+client and needs glibc 2.34 or later on Linux, so Alpine images do not work. Windows is not
 supported.
 
 ## Use
@@ -49,7 +57,7 @@ new motherduck.Table("events", {
 });
 ```
 
-[`examples/`](examples) has the same program in every language.
+[`examples/`](https://github.com/motherduckdb/pulumi-motherduck/tree/main/examples) has the same program in every language.
 
 ## Configure
 
@@ -68,12 +76,12 @@ Pulumi configuration and state.
 
 ## Know before use
 
-[How the provider behaves](docs/behavior.md) covers replacements, imports,
+[How the provider behaves](https://github.com/motherduckdb/pulumi-motherduck/blob/main/docs/behavior.md) covers replacements, imports,
 secrets, and the differences from the Terraform provider.
 
 ## Contribute
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Report vulnerabilities as described in
-[SECURITY.md](SECURITY.md).
+See [CONTRIBUTING.md](https://github.com/motherduckdb/pulumi-motherduck/blob/main/CONTRIBUTING.md). Report vulnerabilities as described in
+[SECURITY.md](https://github.com/motherduckdb/pulumi-motherduck/blob/main/SECURITY.md).
 
-Licensed under [Apache 2.0](LICENSE).
+Licensed under [Apache 2.0](https://github.com/motherduckdb/pulumi-motherduck/blob/main/LICENSE).

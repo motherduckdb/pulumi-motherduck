@@ -36,6 +36,9 @@ link_sdk() {
   <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
 </packageSources></configuration>
 XML
+      # Pin the local build. A range could pick a released version instead, and
+      # it never matches a prerelease.
+      sed -i.bak "s/\(MotherDuckDB.MotherDuck\" Version=\"\)[^\"]*/\1[$(cat "${ROOT_DIR}/VERSION")]/" ./*.csproj
       # A rebuilt package keeps its version, so do not reuse a cached copy.
       export NUGET_PACKAGES="${work}/nuget"
       ;;

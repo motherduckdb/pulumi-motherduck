@@ -34,10 +34,7 @@ namespace MotherDuckDB.MotherDuck
         /// the same value as `EndTime`.
         /// 
         /// The current MotherDuck client reports `StartTime` and `EndTime` and no longer
-        /// reports `RunFinishedTs`. Provider versions earlier than 0.4.2 filter on
-        /// `RunFinishedTs`, so they fail to read this data source with a binder error.
-        /// Configurations that read this data source require provider version 0.4.2 or
-        /// later.
+        /// reports `RunFinishedTs`.
         /// 
         /// This data source requires a MotherDuck client that exposes `MdAgentUsage`.
         /// When the connected client does not, the read fails with a
@@ -73,10 +70,7 @@ namespace MotherDuckDB.MotherDuck
         /// the same value as `EndTime`.
         /// 
         /// The current MotherDuck client reports `StartTime` and `EndTime` and no longer
-        /// reports `RunFinishedTs`. Provider versions earlier than 0.4.2 filter on
-        /// `RunFinishedTs`, so they fail to read this data source with a binder error.
-        /// Configurations that read this data source require provider version 0.4.2 or
-        /// later.
+        /// reports `RunFinishedTs`.
         /// 
         /// This data source requires a MotherDuck client that exposes `MdAgentUsage`.
         /// When the connected client does not, the read fails with a
@@ -112,10 +106,7 @@ namespace MotherDuckDB.MotherDuck
         /// the same value as `EndTime`.
         /// 
         /// The current MotherDuck client reports `StartTime` and `EndTime` and no longer
-        /// reports `RunFinishedTs`. Provider versions earlier than 0.4.2 filter on
-        /// `RunFinishedTs`, so they fail to read this data source with a binder error.
-        /// Configurations that read this data source require provider version 0.4.2 or
-        /// later.
+        /// reports `RunFinishedTs`.
         /// 
         /// This data source requires a MotherDuck client that exposes `MdAgentUsage`.
         /// When the connected client does not, the read fails with a

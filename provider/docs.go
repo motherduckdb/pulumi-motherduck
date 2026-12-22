@@ -33,11 +33,17 @@ var docEdits = []docEdit{
 	{"role_grant.md", "`terraform state rm`", "`pulumi state delete`"},
 	{"flight_run.md", "`terraform apply -refresh-only` and read `status` with `terraform state show`", "`pulumi refresh` and read the `status` output"},
 	{"flight_run.md", "To prevent a dependent resource from changing until the run succeeds, add a\n`lifecycle` `precondition` to the dependent resource that checks the run's\n`status`. When the wait stops early, the precondition fails the dependent\nresource instead of applying it. Until the run succeeds, plans that include the\ndependent resource fail with the precondition error. Once the run succeeds, the\nnext apply refreshes `status` and applies the dependent resource.", "To prevent a dependent resource from changing until the run succeeds, check the\nrun's `status` in the program before creating the dependent resource."},
+	{"flight_run.md", "# If the wait times out or is interrupted, the apply still succeeds. The\n# precondition keeps this view from being created until the run succeeds.\n", ""},
+	{"dive.md", "fails but state records the written content, so the next apply retries only\nthe status and does not write the content again.", "fails. The next update writes the content and the status again."},
+	{"agent_usage.md", "reports `run_finished_ts`. Provider versions earlier than 0.4.2 filter on\n`run_finished_ts`, so they fail to read this data source with a binder error.\nConfigurations that read this data source require provider version 0.4.2 or\nlater.", "reports `run_finished_ts`."},
 	{"share_secure_view.md", "This resource requires provider v0.3.9 or later. A lock file that selects an\nearlier 0.3.x release reports an unsupported resource type, so run\n`terraform init -upgrade` after adding it.\n\n", ""},
 	{"share_secure_view.md", "Add\n  `replace_triggered_by = [motherduck_share.<name>.created_ts]` so the same\n  apply recreates them, as in the example.", "Pass\n  the share's `created_ts` to the `replacement_trigger` resource option so the\n  same update recreates them."},
 	{"dive_embed_session.md", "~> **Deprecated:** Use the [motherduck_dive_embed_session](../ephemeral-resources/dive_embed_session.md)\nephemeral resource instead. This data source stores the session credential in\nTerraform state.\n\n", ""},
 	{"dive_embed_session.md", "# Deprecated. This data source stores the session credential in Terraform\n# state. Use the motherduck_dive_embed_session ephemeral resource instead.\n", ""},
+	{"database.md", "`data.motherduck_database.warehouse.name`", "the `name` it returns"},
+	{"secret.md", "`data.motherduck_secret.catalog.name`", "the `name` it returns"},
 	{"secret.md", "## Keep values out of state\n\nWith Terraform 1.11 or later, set the values in `params_wo` or\n`flight_params_wo` instead. Terraform sends these write-only arguments to\nMotherDuck and stores them in neither the plan nor the state.", "## Write-only arguments\n\n`params_wo` and `flight_params_wo` are the write-only forms of `params` and\n`flight_params`. " + writeOnlyNote},
+	{"secret.md", "Terraform cannot detect a change in a value it does not store. Set", "A change in a write-only value alone does not update the secret. Set"},
 	{"secret.md", "The update rewrites the secret and removes the values from state.\nEarlier state versions kept by the backend still contain them.", "The update rewrites the secret."},
 	{"secret.md", "  # Not stored in the plan or the state. Requires Terraform 1.11 or later.\n", ""},
 }
@@ -46,10 +52,37 @@ var docEdits = []docEdit{
 // the state. The Pulumi engine records every input, encrypted when secret.
 const writeOnlyNote = "Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets."
 
-// propertyEdits rewrites descriptions that come from the upstream schema
-// rather than from its documentation pages. Each one must match as well.
-var propertyEdits = []docEdit{
-	{"motherduck:index/secret:Secret", "Terraform sends the values to MotherDuck and stores them in neither the plan nor the state. Requires Terraform 1.11 or later.", writeOnlyNote},
+// propertyEdit rewrites a description that comes from the upstream schema
+// rather than from a documentation page. By then the bridge has expanded names
+// into one variant per language, so the pattern has to allow for that markup.
+type propertyEdit struct {
+	token   string
+	pattern *regexp.Regexp
+	new     string
+}
+
+// propertyEdits must all match, like docEdits.
+var propertyEdits = []propertyEdit{
+	{
+		"motherduck:index/secret:Secret",
+		regexp.MustCompile(`Terraform sends the values to MotherDuck and stores them in neither the plan nor the state\. Requires Terraform 1\.11 or later\.`),
+		writeOnlyNote,
+	},
+	{
+		"motherduck:index/secret:Secret",
+		regexp.MustCompile(`Terraform cannot detect a change in (.*?) because it does not store them, so change`),
+		"A change in ${1} alone does not update the secret, so change",
+	},
+	{
+		"motherduck:index/flightRun:FlightRun",
+		regexp.MustCompile(`To gate them on success, add a .*? to each dependent resource that checks .*?\.(\s|$)`),
+		"To gate them on success, check the run's status in the program before creating them.${1}",
+	},
+	{
+		"motherduck:index/getDiveEmbedSession:getDiveEmbedSession",
+		regexp.MustCompile(`The data source persists this sensitive value in Terraform state\.`),
+		"Pulumi returns it as a plain value. Wrap it as a secret before exporting it or passing it to a resource.",
+	},
 }
 
 type docsEditor struct {
@@ -92,14 +125,8 @@ func (d *docsEditor) postProcess(spec *schema.PackageSpec) {
 		}
 	}
 	for _, edit := range propertyEdits {
-		resource := spec.Resources[edit.file]
-		matched := editProperties(resource.InputProperties, edit)
-		matched = editProperties(resource.Properties, edit) || matched
-		if resource.StateInputs != nil {
-			matched = editProperties(resource.StateInputs.Properties, edit) || matched
-		}
-		if !matched {
-			stale = append(stale, fmt.Sprintf("%s: %q", edit.file, edit.old))
+		if !edit.apply(spec) {
+			stale = append(stale, fmt.Sprintf("%s: %q", edit.token, edit.pattern))
 		}
 	}
 	if len(stale) > 0 {
@@ -146,13 +173,26 @@ func (d *docsEditor) postProcess(spec *schema.PackageSpec) {
 	rewriteProperties(spec.Config.Variables)
 }
 
-func editProperties(properties map[string]schema.PropertySpec, edit docEdit) bool {
+func (e propertyEdit) apply(spec *schema.PackageSpec) bool {
+	resource, function := spec.Resources[e.token], spec.Functions[e.token]
+	groups := []map[string]schema.PropertySpec{resource.InputProperties, resource.Properties}
+	if resource.StateInputs != nil {
+		groups = append(groups, resource.StateInputs.Properties)
+	}
+	if function.Outputs != nil {
+		groups = append(groups, function.Outputs.Properties)
+	}
+	if function.ReturnType != nil && function.ReturnType.ObjectTypeSpec != nil {
+		groups = append(groups, function.ReturnType.ObjectTypeSpec.Properties)
+	}
 	matched := false
-	for name, property := range properties {
-		if strings.Contains(property.Description, edit.old) {
-			property.Description = strings.ReplaceAll(property.Description, edit.old, edit.new)
-			properties[name] = property
-			matched = true
+	for _, properties := range groups {
+		for name, property := range properties {
+			if e.pattern.MatchString(property.Description) {
+				property.Description = e.pattern.ReplaceAllString(property.Description, e.new)
+				properties[name] = property
+				matched = true
+			}
 		}
 	}
 	return matched

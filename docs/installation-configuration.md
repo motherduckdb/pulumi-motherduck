@@ -13,7 +13,14 @@ The provider is available in these languages:
 - Go: [`github.com/motherduckdb/pulumi-motherduck/sdk/go/motherduck`](https://pkg.go.dev/github.com/motherduckdb/pulumi-motherduck/sdk/go/motherduck)
 - .NET: [`MotherDuckDB.MotherDuck`](https://www.nuget.org/packages/MotherDuckDB.MotherDuck)
 
-The plugin runs on Linux with glibc and on macOS, on amd64 and arm64.
+The plugin runs on Linux with glibc 2.34 or later and on macOS 13 or later, on
+amd64 and arm64. The language packages download it when it is needed. For Pulumi
+YAML, install it once:
+
+```shell
+pulumi plugin install resource motherduck v0.1.0 \
+  --server github://api.github.com/motherduckdb/pulumi-motherduck
+```
 
 ## Credentials
 

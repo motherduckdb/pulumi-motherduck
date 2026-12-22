@@ -87,7 +87,7 @@ func TestEveryResourceHasAReplacementOrder(t *testing.T) {
 	})
 }
 
-func TestSensitiveInputsAreSecret(t *testing.T) {
+func TestSensitivePropertiesAreSecret(t *testing.T) {
 	prov := Provider()
 	_, spec := readSchema(t)
 
@@ -106,8 +106,12 @@ func TestSensitiveInputsAreSecret(t *testing.T) {
 				return true
 			}
 			key := tfbridge.TerraformToPulumiNameV2(attribute, res.Schema(), info.Fields)
-			if !spec.Resources[string(info.Tok)].Properties[key].Secret {
-				t.Errorf("%s.%s is sensitive upstream but not a Pulumi secret", name, key)
+			generated := spec.Resources[string(info.Tok)]
+			if !generated.Properties[key].Secret {
+				t.Errorf("%s.%s is sensitive upstream but the output is not a Pulumi secret", name, key)
+			}
+			if (attr.Required() || attr.Optional()) && !generated.InputProperties[key].Secret {
+				t.Errorf("%s.%s is sensitive upstream but the input is not a Pulumi secret", name, key)
 			}
 			return true
 		})
@@ -139,7 +143,7 @@ func TestCredentialsHaveNoDefault(t *testing.T) {
 func TestDescriptionsNamePulumi(t *testing.T) {
 	_, spec := readSchema(t)
 	span := regexp.MustCompile(`(?s)<span[^>]*>(.*?)</span>`)
-	forbidden := regexp.MustCompile(`\bTerraform\b|\bterraform (init|plan|apply|state|import)\b|prevent_destroy`)
+	forbidden := regexp.MustCompile(`\bTerraform\b|\bterraform (init|plan|apply|state|import)\b|prevent_destroy|precondition`)
 	check := func(token, text string) {
 		for i, part := range strings.Split(span.ReplaceAllString(text, "$1"), "```") {
 			if match := forbidden.FindString(part); i%2 == 0 && match != "" {
@@ -168,6 +172,50 @@ func TestForPulumiKeepsCode(t *testing.T) {
 	want := "Pulumi owns it.\n```hcl\n# Terraform\n```\nPulumi state"
 	if got != want {
 		t.Errorf("forPulumi = %q, want %q", got, want)
+	}
+}
+
+// A changed write-only value is invisible to the diff. The documentation tells
+// users to change the version, so this has to keep working.
+func TestWriteOnlyChangeNeedsVersion(t *testing.T) {
+	ctx := context.Background()
+	packageSchema, _ := readSchema(t)
+	prov := Provider()
+	server, err := pfbridge.NewProvider(ctx, prov, pfbridge.ProviderMetadata{PackageSchema: packageSchema})
+	if err != nil {
+		t.Fatal(err)
+	}
+	config := resource.PropertyMap{"token": resource.NewStringProperty("not-a-token")}
+	if _, err := server.Configure(ctx, plugin.ConfigureRequest{Inputs: config}); err != nil {
+		t.Fatal(err)
+	}
+	inputs := func(value string, version float64) resource.PropertyMap {
+		return resource.NewPropertyMapFromMap(map[string]any{
+			"name": "s", "type": "s3", "paramsWoVersion": version,
+			"paramsWo": map[string]any{"key_id": "k", "secret": value},
+		})
+	}
+	state := inputs("old", 1)
+	delete(state, "paramsWo")
+	state["id"] = resource.NewStringProperty("s")
+	state["__meta"] = resource.NewStringProperty(fmt.Sprintf(`{"schema_version":"%d"}`,
+		prov.P.ResourcesMap().Get("motherduck_secret").SchemaVersion()))
+	for _, tt := range []struct {
+		name    string
+		version float64
+		want    plugin.DiffChanges
+	}{{"value only", 1, plugin.DiffNone}, {"value and version", 2, plugin.DiffSome}} {
+		diff, err := server.Diff(ctx, plugin.DiffRequest{
+			URN: resource.NewURN("test", "test", "", "motherduck:index/secret:Secret", "s"), Name: "s",
+			Type: "motherduck:index/secret:Secret", ID: "s",
+			OldInputs: inputs("old", 1), OldOutputs: state, NewInputs: inputs("new", tt.version),
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if diff.Changes != tt.want {
+			t.Errorf("%s: changes = %v, want %v", tt.name, diff.Changes, tt.want)
+		}
 	}
 }
 

@@ -27,10 +27,26 @@ the `deleteBeforeReplace` resource option and accept a gap without a valid token
   secret parameters. Pulumi encrypts them in the state.
 - `paramsWo` and `flightParamsWo` on `Secret` are write-only in Terraform. Pulumi
   records every resource input, so these values are stored in the state,
-  encrypted, just like `params`.
+  encrypted, just like `params`. Unlike `params`, a new value alone changes
+  nothing. Pulumi reports no changes and MotherDuck keeps the old credential.
+  Change `paramsWoVersion` whenever a value changes, or use `params`.
 - Function results are plain values. `getDiveEmbedSession` returns a credential
   in `session`, and `rowsJson` can hold sensitive rows. Wrap them with
   `pulumi.secret()` before exporting them or passing them to a resource.
+
+## Failed updates
+
+Occasionally MotherDuck creates an object and a later step of the same operation
+fails, such as reading the object back. Terraform keeps such an object in its
+state. Pulumi does not record it, so the next `pulumi up` tries to create it again.
+
+- An object identified by name then fails with an "already exists" error. Import
+  it, or drop it, and run the update again.
+- A Flight, Dive, or Guide can be created twice, because its name is not unique.
+  After a failed create, look for a copy in MotherDuck before running the update
+  again.
+
+Diagnostics come from the wrapped provider, so some messages name Terraform.
 
 ## Functions run during preview
 

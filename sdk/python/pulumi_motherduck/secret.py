@@ -39,7 +39,7 @@ class SecretArgs:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] params: Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `flights` secrets, which use `flight_params`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] params_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `params_wo_version`.
-        :param pulumi.Input[_builtins.int] params_wo_version: Version of the write-only values. Pulumi cannot detect a change in `params_wo` or `flight_params_wo` because it does not store them, so change this number to write new values to MotherDuck.
+        :param pulumi.Input[_builtins.int] params_wo_version: Version of the write-only values. A change in `params_wo` or `flight_params_wo` alone does not update the secret, so change this number to write new values to MotherDuck.
         :param pulumi.Input[_builtins.str] secret_provider: Optional DuckDB secret provider.
         :param pulumi.Input[_builtins.str] secret_sql: Optional raw secret body entries, for advanced provider-specific clauses. Values are inserted inside the CREATE SECRET parentheses after TYPE/PROVIDER.
         """
@@ -138,7 +138,7 @@ class SecretArgs:
     @pulumi.getter(name="paramsWoVersion")
     def params_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Version of the write-only values. Pulumi cannot detect a change in `params_wo` or `flight_params_wo` because it does not store them, so change this number to write new values to MotherDuck.
+        Version of the write-only values. A change in `params_wo` or `flight_params_wo` alone does not update the secret, so change this number to write new values to MotherDuck.
         """
         return pulumi.get(self, "params_wo_version")
 
@@ -195,7 +195,7 @@ class _SecretState:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] params: Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `flights` secrets, which use `flight_params`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] params_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `params_wo_version`.
-        :param pulumi.Input[_builtins.int] params_wo_version: Version of the write-only values. Pulumi cannot detect a change in `params_wo` or `flight_params_wo` because it does not store them, so change this number to write new values to MotherDuck.
+        :param pulumi.Input[_builtins.int] params_wo_version: Version of the write-only values. A change in `params_wo` or `flight_params_wo` alone does not update the secret, so change this number to write new values to MotherDuck.
         :param pulumi.Input[_builtins.str] scope: Secret scope reported by DuckDB.
         :param pulumi.Input[_builtins.str] secret_provider: Optional DuckDB secret provider.
         :param pulumi.Input[_builtins.str] secret_sql: Optional raw secret body entries, for advanced provider-specific clauses. Values are inserted inside the CREATE SECRET parentheses after TYPE/PROVIDER.
@@ -291,7 +291,7 @@ class _SecretState:
     @pulumi.getter(name="paramsWoVersion")
     def params_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Version of the write-only values. Pulumi cannot detect a change in `params_wo` or `flight_params_wo` because it does not store them, so change this number to write new values to MotherDuck.
+        Version of the write-only values. A change in `params_wo` or `flight_params_wo` alone does not update the secret, so change this number to write new values to MotherDuck.
         """
         return pulumi.get(self, "params_wo_version")
 
@@ -414,7 +414,7 @@ class Secret(pulumi.CustomResource):
         same keys as `params` and `flight_params`, and each cannot be combined with its
         stored form.
 
-        Pulumi cannot detect a change in a value it does not store. Set
+        A change in a write-only value alone does not update the secret. Set
         `params_wo_version` to a number and change it whenever the values change. That
         change plans an in-place update, which writes the current values. To move an
         existing secret, replace `params` with `params_wo`, add `params_wo_version`,
@@ -549,7 +549,7 @@ class Secret(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] params: Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `flights` secrets, which use `flight_params`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] params_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `params_wo_version`.
-        :param pulumi.Input[_builtins.int] params_wo_version: Version of the write-only values. Pulumi cannot detect a change in `params_wo` or `flight_params_wo` because it does not store them, so change this number to write new values to MotherDuck.
+        :param pulumi.Input[_builtins.int] params_wo_version: Version of the write-only values. A change in `params_wo` or `flight_params_wo` alone does not update the secret, so change this number to write new values to MotherDuck.
         :param pulumi.Input[_builtins.str] secret_provider: Optional DuckDB secret provider.
         :param pulumi.Input[_builtins.str] secret_sql: Optional raw secret body entries, for advanced provider-specific clauses. Values are inserted inside the CREATE SECRET parentheses after TYPE/PROVIDER.
         :param pulumi.Input[_builtins.str] type: DuckDB secret type, such as `s3`, or `flights` for a secret that Flights read as environment variables.
@@ -598,7 +598,7 @@ class Secret(pulumi.CustomResource):
         same keys as `params` and `flight_params`, and each cannot be combined with its
         stored form.
 
-        Pulumi cannot detect a change in a value it does not store. Set
+        A change in a write-only value alone does not update the secret. Set
         `params_wo_version` to a number and change it whenever the values change. That
         change plans an in-place update, which writes the current values. To move an
         existing secret, replace `params` with `params_wo`, add `params_wo_version`,
@@ -809,7 +809,7 @@ class Secret(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] params: Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `flights` secrets, which use `flight_params`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] params_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `params_wo_version`.
-        :param pulumi.Input[_builtins.int] params_wo_version: Version of the write-only values. Pulumi cannot detect a change in `params_wo` or `flight_params_wo` because it does not store them, so change this number to write new values to MotherDuck.
+        :param pulumi.Input[_builtins.int] params_wo_version: Version of the write-only values. A change in `params_wo` or `flight_params_wo` alone does not update the secret, so change this number to write new values to MotherDuck.
         :param pulumi.Input[_builtins.str] scope: Secret scope reported by DuckDB.
         :param pulumi.Input[_builtins.str] secret_provider: Optional DuckDB secret provider.
         :param pulumi.Input[_builtins.str] secret_sql: Optional raw secret body entries, for advanced provider-specific clauses. Values are inserted inside the CREATE SECRET parentheses after TYPE/PROVIDER.
@@ -907,7 +907,7 @@ class Secret(pulumi.CustomResource):
     @pulumi.getter(name="paramsWoVersion")
     def params_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Version of the write-only values. Pulumi cannot detect a change in `params_wo` or `flight_params_wo` because it does not store them, so change this number to write new values to MotherDuck.
+        Version of the write-only values. A change in `params_wo` or `flight_params_wo` alone does not update the secret, so change this number to write new values to MotherDuck.
         """
         return pulumi.get(self, "params_wo_version")
 
