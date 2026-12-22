@@ -1,0 +1,8 @@
+# Tool versions for local work and CI. Run "mise install" once.
+[tools]
+go = "1.27.5"
+node = "24"
+python = "3.13"
+dotnet = "8.0"
+golangci-lint = "2.16.0"
+"github:pulumi/pulumi" = "3.282.0"

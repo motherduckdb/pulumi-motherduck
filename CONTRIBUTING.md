@@ -1,0 +1,85 @@
+# Contributing
+
+## How it fits together
+
+| Path | Contents |
+| --- | --- |
+| `provider/resources.go` | The mapping: package metadata, replacement order, names |
+| `provider/docs.go` | Rewrites upstream documentation for Pulumi |
+| `provider/shim/` | Gives the bridge access to the upstream `internal/` package |
+| `provider/cmd/` | The code generator and the plugin. `schema.json` is generated |
+| `sdk/` | Generated SDKs. Do not edit by hand |
+| `examples/` | One program in every language, previewed in CI |
+| `test/live/` | The program for the live lifecycle test |
+
+Resource behavior lives in the
+[Terraform provider](https://github.com/motherduckdb/terraform-provider-motherduck).
+Fix bugs in a resource there. Fix mapping, naming, and packaging here.
+
+## Build and try it
+
+Install [mise](https://mise.jdx.dev), then:
+
+```shell
+mise install
+make -j4 build
+```
+
+To run a program against the build, put `bin/` on the `PATH`, which Pulumi
+prefers over a downloaded plugin. The YAML example needs nothing else:
+
+```shell
+export PATH="$PWD/bin:$PATH"
+cd examples/yaml
+pulumi stack init dev
+pulumi config set databaseName pulumi_example
+pulumi up
+```
+
+For the other languages, install the package from `sdk/nodejs/bin`,
+`sdk/python/dist`, or `sdk/dotnet/bin/Release`. `scripts/test-examples.sh` shows
+how for each one.
+
+## Test
+
+| Command | Checks | Credentials |
+| --- | --- | --- |
+| `make test` | Upstream coverage, secrets, replacement order, wording | None |
+| `make lint` | Go lint | None |
+| `make check-generated` | The committed schema and SDKs are current | None |
+| `make test_examples` | Every example builds and previews | None |
+| `make test_live` | Create, update, replace, import, and destroy | `MOTHERDUCK_TOKEN` |
+
+The live test creates a database and a secret with a unique name and removes
+them. CI runs it only on request, through the Live test workflow.
+
+## Update the Terraform provider
+
+1. Set the new version of `terraform-provider-motherduck` in
+   `provider/shim/go.mod`.
+2. Run `go mod tidy` in `provider/shim`, then in `provider`.
+3. Run `make generate` and `make test`.
+   - A panic about documentation edits means upstream reworded a passage. Update
+     `docEdits` in `provider/docs.go`.
+   - A new resource must be added to `deleteBeforeReplace` in
+     `provider/resources.go`, or to `createBeforeDelete` in its test. Use the first
+     one when MotherDuck identifies the object by name.
+4. Run `make test_live`, and commit the generated files with the change.
+
+## Release
+
+1. Set the version in `VERSION`, run `make generate`, and add
+   `release-notes/v<version>.md` and a `CHANGELOG.md` entry. Merge to `main`.
+2. Tag the merge commit `v<version>` and push the tag. The Release workflow builds
+   the plugin for four platforms, creates the GitHub release, and tags the Go SDK.
+
+Publishing to npm, PyPI, and NuGet is off until the repository variable
+`PUBLISH_PACKAGES` is `true`. One-time setup before turning it on:
+
+- Make the repository public. Pulumi downloads the plugin from its releases.
+- Register `release.yml` with the `package-registries` environment as a trusted
+  publisher for `@motherduck/pulumi`, `pulumi-motherduck`, and
+  `MotherDuckDB.MotherDuck`. npm needs a first version published by hand.
+- Set the repository variable `NUGET_USER` to the NuGet account name.
+- Add the package to the Pulumi Registry with a pull request to
+  [pulumi/registry](https://github.com/pulumi/registry).

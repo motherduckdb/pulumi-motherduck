@@ -1,0 +1,7 @@
+name: motherduck-python
+description: Create a MotherDuck database, schema, table, and view
+runtime:
+  name: python
+  options:
+    toolchain: pip
+    virtualenv: venv

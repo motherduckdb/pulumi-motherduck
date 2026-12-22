@@ -1,0 +1,36 @@
+name: motherduck-yaml
+description: Create a MotherDuck database, schema, table, and view
+runtime: yaml
+config:
+  databaseName:
+    type: string
+resources:
+  database:
+    type: motherduck:Database
+    properties:
+      name: ${databaseName}
+      snapshotRetentionDays: 7
+  schema:
+    type: motherduck:Schema
+    properties:
+      database: ${database.name}
+      name: app
+  events:
+    type: motherduck:Table
+    properties:
+      database: ${database.name}
+      schema: ${schema.name}
+      name: events
+      columns:
+        id: BIGINT
+        occurred_at: TIMESTAMP
+        payload: JSON
+  recentEvents:
+    type: motherduck:View
+    properties:
+      database: ${database.name}
+      schema: ${schema.name}
+      name: recent_events
+      query: SELECT id, occurred_at FROM "${database.name}"."${schema.name}"."${events.name}" WHERE occurred_at > now() - INTERVAL 7 DAY
+outputs:
+  databaseName: ${database.name}

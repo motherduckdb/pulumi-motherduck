@@ -1,0 +1,3 @@
+name: motherduck-go
+description: Create a MotherDuck database, schema, table, and view
+runtime: go

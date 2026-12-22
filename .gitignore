@@ -1,0 +1,27 @@
+.DS_Store
+/bin/
+/dist/
+/.pulumi/
+/.make/
+/nuget/
+/test-results/
+/provider/coverage.txt
+.env
+.env.*
+!.env.example
+# Example and test program state
+Pulumi.*.yaml
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+/sdk/nodejs/bin/
+/sdk/nodejs/yarn.lock
+/sdk/nodejs/package-lock.json
+/sdk/python/bin/
+/sdk/python/dist/
+/sdk/dotnet/bin/
+/sdk/dotnet/obj/
+/sdk/dotnet/version.txt
+/examples/go/go

@@ -1,0 +1,13 @@
+{
+    "name": "motherduck-typescript",
+    "private": true,
+    "main": "index.ts",
+    "dependencies": {
+        "@motherduck/pulumi": "^0.1.0",
+        "@pulumi/pulumi": "^3.269.0"
+    },
+    "devDependencies": {
+        "@types/node": "^24",
+        "typescript": "^5"
+    }
+}

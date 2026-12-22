@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Builds and packages the plugin for the current platform in the layout the
+# Pulumi CLI downloads. The embedded DuckDB client needs cgo, so every platform
+# is built on its own runner.
+set -euo pipefail
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+VERSION="${VERSION:?VERSION is required, for example 0.1.0}"
+os="$(go env GOOS)"
+arch="$(go env GOARCH)"
+name="pulumi-resource-motherduck"
+archive="${ROOT_DIR}/dist/${name}-v${VERSION}-${os}-${arch}.tar.gz"
+work="$(mktemp -d)"
+trap 'rm -rf "${work}"' EXIT
+mkdir -p "${ROOT_DIR}/dist"
+
+flags="-O2"
+ldflags="-O2"
+case "${os}" in
+  darwin)
+    export MACOSX_DEPLOYMENT_TARGET=13.0
+    flags="${flags} -mmacosx-version-min=13.0"
+    ldflags="${ldflags} -mmacosx-version-min=13.0"
+    ;;
+  linux)
+    # Link libstdc++ statically, so the plugin does not depend on the C++
+    # runtime of the build host. The bindings pass -lstdc++, and a directory
+    # with only the static archive makes the linker choose it.
+    static="$("${CXX:-g++}" -print-file-name=libstdc++.a)"
+    [[ -f "${static}" ]] || { echo "Static libstdc++.a was not found" >&2; exit 1; }
+    mkdir "${work}/static"
+    ln -s "${static}" "${work}/static/libstdc++.a"
+    ldflags="${ldflags} -L${work}/static -static-libgcc"
+    ;;
+  *) echo "Unsupported platform ${os}. DuckDB plugins are built for Linux and macOS." >&2; exit 1 ;;
+esac
+
+(
+  cd "${ROOT_DIR}/provider"
+  CGO_ENABLED=1 CGO_CFLAGS="${flags}" CGO_CXXFLAGS="${flags}" CGO_LDFLAGS="${ldflags}" go build -trimpath \
+    -ldflags "-s -w -X github.com/motherduckdb/pulumi-motherduck/provider/pkg/version.Version=${VERSION}" \
+    -o "${work}/${name}" "./cmd/${name}"
+)
+if [[ "${os}" == linux ]]; then
+  libraries="$(ldd "${work}/${name}")"
+  if [[ "${libraries}" == *libstdc++* ]]; then
+    echo "The plugin still links libstdc++ dynamically" >&2
+    exit 1
+  fi
+fi
+cp "${ROOT_DIR}/LICENSE" "${ROOT_DIR}/README.md" "${work}/"
+tar -C "${work}" -czf "${archive}" "${name}" LICENSE README.md
+echo "${archive}"
