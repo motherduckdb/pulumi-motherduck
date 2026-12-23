@@ -186,6 +186,35 @@ func TestFailedCreateIsRecorded(t *testing.T) {
 	}
 }
 
+// Deleting a database needs its name, so the name has to survive a create that
+// reports nothing but the ID.
+func TestFailedCreateKeepsTheName(t *testing.T) {
+	server := startFake(t, &fakeMotherDuck{
+		errs: failure("Unable to read MotherDuck database", "timeout"),
+		apply: func(tftypes.Type, *tfprotov6.ApplyResourceChangeRequest) map[string]tftypes.Value {
+			return map[string]tftypes.Value{"id": str("analytics")}
+		},
+	})
+	urn, inputs := "urn:pulumi:test::test::motherduck:index/database:Database::db", map[string]any{"name": "analytics"}
+	_, err := server.Create(context.Background(), &pulumirpc.CreateRequest{Urn: urn, Properties: object(t, inputs)})
+	failed := initFailure(err)
+	if failed == nil {
+		t.Fatalf("error does not carry the created object: %v", err)
+	}
+	if got := failed.GetProperties().GetFields()["name"].GetStringValue(); got != "analytics" {
+		t.Errorf("recorded name = %q, want analytics", got)
+	}
+	diff, err := server.Diff(context.Background(), &pulumirpc.DiffRequest{
+		Id: "analytics", Urn: urn, Olds: failed.GetProperties(), OldInputs: object(t, inputs), News: object(t, inputs),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(diff.GetReplaces()) > 0 {
+		t.Errorf("the next update replaces the database because of %v", diff.GetReplaces())
+	}
+}
+
 func TestFailuresThatAreNotRecorded(t *testing.T) {
 	run := "urn:pulumi:test::test::motherduck:index/flightRun:FlightRun::r"
 	for _, tt := range []struct {
