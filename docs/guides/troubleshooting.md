@@ -20,12 +20,15 @@ creates no order. Use the output, `database: database.name`, instead of
 `database: "analytics"`. When a name must be text, as in `includePatterns`, add the
 `dependsOn` resource option.
 
-## The plugin does not start
+## The plugin or program does not start
 
 - On Alpine Linux, use a Debian or Ubuntu image. The plugin needs glibc 2.34.
 - On Windows, keep `duckdb.dll` in the same directory as the plugin.
 - On Windows on Arm, `pip install` can take very long or fail while it compiles
   `grpcio`. Use the amd64 build of Python.
+- On Windows on Arm, Pulumi 3.283 and earlier crash with `Exception 0xc0000005`
+  when they compile a Go program. Set the environment variable
+  `PULUMI_GO_USE_RUN` to `1`.
 - Behind a firewall, allow `extensions.duckdb.org` and `*.motherduck.com`. The
   plugin downloads the MotherDuck extension on first use.
 

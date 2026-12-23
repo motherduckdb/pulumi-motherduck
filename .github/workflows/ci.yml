@@ -142,6 +142,9 @@ jobs:
     env:
       MISE_JAVA_VERSION: ${{ matrix.java }}
       MISE_DISABLE_TOOLS: ${{ matrix.python && 'python' || '' }}
+      # Pulumi 3.283 and earlier crash on Windows on Arm when they compile a Go
+      # program, because they call GetBinaryTypeW without its second argument.
+      PULUMI_GO_USE_RUN: ${{ matrix.python && '1' || '' }}
     defaults:
       run:
         shell: bash
