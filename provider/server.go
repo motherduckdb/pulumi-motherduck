@@ -214,6 +214,11 @@ func (s *terraformServer) changedState(ctx context.Context, op *operation, typ t
 	if err != nil {
 		return nil
 	}
+	if op.name == "create" && slices.Contains(deleteBeforeReplace, req.TypeName) {
+		if state, err = fillFromPlan(typ, state, req.PlannedState); err != nil {
+			return nil
+		}
+	}
 	known, err := tfprotov6.NewDynamicValue(typ, state)
 	if err != nil {
 		return nil
@@ -232,6 +237,27 @@ func (s *terraformServer) changedState(ctx context.Context, op *operation, typ t
 		}
 	}
 	return &known
+}
+
+// fillFromPlan completes the state of an object that MotherDuck identifies by
+// name or by grant. Later updates and deletes need that name, and one statement
+// created the object with everything in the plan. Objects with a generated ID
+// are left alone, because their missing values can be steps that did not run.
+func fillFromPlan(typ tftypes.Type, state tftypes.Value, plan *tfprotov6.DynamicValue) (tftypes.Value, error) {
+	planned, err := plan.Unmarshal(typ)
+	if err != nil {
+		return state, err
+	}
+	var values, desired map[string]tftypes.Value
+	if err := errors.Join(state.As(&values), planned.As(&desired)); err != nil {
+		return state, err
+	}
+	for name, value := range desired {
+		if values[name].IsNull() && value.IsFullyKnown() {
+			values[name] = value
+		}
+	}
+	return tftypes.NewValue(typ, values), nil
 }
 
 func hasID(state tftypes.Value) bool {
