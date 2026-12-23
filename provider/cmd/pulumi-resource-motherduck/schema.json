@@ -12,7 +12,7 @@
     "license": "Apache-2.0",
     "attribution": "This Pulumi package is based on the [`motherduck` Terraform Provider](https://github.com/motherduckdb/terraform-provider-motherduck).",
     "repository": "https://github.com/motherduckdb/pulumi-motherduck",
-    "logoUrl": "https://raw.githubusercontent.com/motherduckdb/pulumi-motherduck/main/docs/assets/motherduck-mark.png",
+    "logoUrl": "https://raw.githubusercontent.com/motherduckdb/pulumi-motherduck/main/docs/assets/motherduck-logo.svg",
     "pluginDownloadURL": "github://api.github.com/motherduckdb/pulumi-motherduck",
     "publisher": "MotherDuck",
     "meta": {

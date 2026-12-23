@@ -1,17 +1,146 @@
 ---
 title: MotherDuck
-meta_desc: Manage MotherDuck databases, shares, access, Flights, and Dives with Pulumi.
+meta_desc: Use the MotherDuck provider for Pulumi to manage databases, shares, access, Flights, and Dives.
 layout: package
 ---
 
-The MotherDuck provider for Pulumi manages databases, schemas, tables, views,
+The MotherDuck provider for Pulumi manages [MotherDuck](https://motherduck.com), the
+cloud data warehouse built on DuckDB. It covers databases, schemas, tables, views,
 shares, snapshots, secrets, service accounts, access tokens, roles and grants,
 Duckling configuration, Flights, Dives, and Guides.
 
-## Example
+## Installation
+
+{{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
+{{% choosable language typescript %}}
+
+npm:
+
+```bash
+npm install @motherduck/pulumi
+```
+
+Yarn:
+
+```bash
+yarn add @motherduck/pulumi
+```
+
+pnpm:
+
+```bash
+pnpm add @motherduck/pulumi
+```
+
+Bun:
+
+```bash
+bun add @motherduck/pulumi
+```
+
+{{% /choosable %}}
+{{% choosable language python %}}
+
+pip:
+
+Add `pulumi-motherduck` to `requirements.txt`, then run:
+
+```bash
+pip install -r requirements.txt
+```
+
+uv:
+
+```bash
+uv add pulumi-motherduck
+```
+
+Poetry:
+
+```bash
+poetry add pulumi-motherduck
+```
+
+{{% /choosable %}}
+{{% choosable language go %}}
+
+```bash
+go get github.com/motherduckdb/pulumi-motherduck/sdk
+```
+
+{{% /choosable %}}
+{{% choosable language csharp %}}
+
+```bash
+dotnet add package MotherDuckDB.MotherDuck
+```
+
+{{% /choosable %}}
+{{% choosable language java %}}
+
+Maven:
+
+```xml
+<dependency>
+    <groupId>com.motherduck.pulumi</groupId>
+    <artifactId>motherduck</artifactId>
+    <version>0.1.0</version>
+</dependency>
+```
+
+Gradle:
+
+```groovy
+implementation 'com.motherduck.pulumi:motherduck:0.1.0'
+```
+
+{{% /choosable %}}
+{{% choosable language yaml %}}
+
+```bash
+pulumi package add motherduck
+```
+
+{{% /choosable %}}
+{{% choosable language hcl %}}
+
+Declare the provider in the program, then run `pulumi install`:
+
+```hcl
+terraform {
+  required_providers {
+    motherduck = {
+      source  = "pulumi/motherduck"
+      version = "0.1.0"
+    }
+  }
+}
+```
+
+```bash
+pulumi install
+```
+
+{{% /choosable %}}
+{{< /chooser >}}
+
+The plugin runs on Linux with glibc 2.34 or later, macOS 13 or later, and Windows.
+[Supported platforms](https://github.com/motherduckdb/pulumi-motherduck/blob/main/docs/installation-configuration.md#supported-platforms) has the details.
+
+## Example Usage
+
+Create an
+[access token](https://motherduck.com/docs/key-tasks/authenticating-and-connecting-to-motherduck/authenticating-to-motherduck/)
+and configure the program:
+
+```bash
+export MOTHERDUCK_TOKEN=<your-token>
+pulumi config set databaseName analytics
+```
+
+The program creates a database with a schema, a table, and a view:
 
 {{< chooser language "typescript,python,go,csharp,java,yaml" >}}
-
 {{% choosable language typescript %}}
 
 ```typescript
@@ -49,7 +178,6 @@ export const databaseName = database.name;
 ```
 
 {{% /choosable %}}
-
 {{% choosable language python %}}
 
 ```python
@@ -93,7 +221,6 @@ pulumi.export("databaseName", database.name)
 ```
 
 {{% /choosable %}}
-
 {{% choosable language go %}}
 
 ```go
@@ -154,7 +281,6 @@ func main() {
 ```
 
 {{% /choosable %}}
-
 {{% choosable language csharp %}}
 
 ```csharp
@@ -206,7 +332,6 @@ return await Deployment.RunAsync(() =>
 ```
 
 {{% /choosable %}}
-
 {{% choosable language java %}}
 
 ```java
@@ -267,7 +392,6 @@ public class App {
 ```
 
 {{% /choosable %}}
-
 {{% choosable language yaml %}}
 
 ```yaml
@@ -310,8 +434,24 @@ outputs:
 ```
 
 {{% /choosable %}}
-
 {{< /chooser >}}
+
+## Configuration
+
+- `token` (Optional, Secret): Token for databases, schemas, tables, views, shares, snapshots, secrets, roles, Flights, Dives, and Guides. These resources need it. Defaults to the `MOTHERDUCK_TOKEN` environment variable.
+- `adminToken` (Optional, Secret): Token of an organization admin for service accounts, access tokens, and Duckling configuration. These resources need it. Defaults to the `MOTHERDUCK_ADMIN_TOKEN` environment variable.
+- `apiBaseUrl` (Optional): Address of the MotherDuck REST API. Defaults to the `MOTHERDUCK_API_BASE_URL` environment variable, then to `https://api.motherduck.com`.
+- `database` (Optional): Database to attach when connecting. Required when `attachMode` is `single`.
+- `attachMode` (Optional): `workspace` attaches every database of the account, `single` attaches only `database`.
+- `requestTimeoutSeconds` (Optional): Timeout of REST API requests in seconds. Defaults to 30.
+- `customUserAgent` (Optional): Suffix for the user agent that the provider sends.
+
+Prefer the environment variables for both tokens. They then stay out of the Pulumi
+state. To store a token in the stack configuration instead, encrypt it:
+
+```bash
+pulumi config set --secret motherduck:token <your-token>
+```
 
 ## Guides
 

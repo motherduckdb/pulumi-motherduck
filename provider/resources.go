@@ -73,7 +73,7 @@ func Provider() tfbridge.ProviderInfo {
 		Version:           version.Version,
 		DisplayName:       "MotherDuck",
 		Publisher:         "MotherDuck",
-		LogoURL:           "https://raw.githubusercontent.com/motherduckdb/pulumi-motherduck/main/docs/assets/motherduck-mark.png",
+		LogoURL:           "https://raw.githubusercontent.com/motherduckdb/pulumi-motherduck/main/docs/assets/motherduck-logo.svg",
 		PluginDownloadURL: "github://api.github.com/motherduckdb/pulumi-motherduck",
 		Description:       "A Pulumi package for creating and managing MotherDuck resources.",
 		Keywords:          []string{"pulumi", "motherduck", "duckdb", "category/database"},
