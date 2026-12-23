@@ -67,7 +67,7 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          install_args: go node python dotnet github:pulumi/pulumi
+          install_args: go node python dotnet java gradle maven github:pulumi/pulumi
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -75,4 +75,99 @@ jobs:
             ~/go/pkg/mod
           key: go-${{ github.job }}-${{ hashFiles('mise.toml', '**/go.sum') }}
       - run: make -j4 build
+      - run: ./scripts/check-connection.sh
+      - run: ./scripts/test-docs.sh
       - run: make test_examples
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sdks
+          path: |
+            sdk/nodejs/bin
+            sdk/python/dist/*.whl
+            sdk/dotnet/bin/Release/*.nupkg
+            sdk/java/build/repository
+          if-no-files-found: error
+          retention-days: 3
+
+  windows:
+    name: Windows plugin
+    runs-on: windows-2025
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: go
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/AppData/Local/go-build
+            ~/go/pkg/mod
+          key: go-${{ github.job }}-${{ hashFiles('mise.toml', '**/go.sum') }}
+      - run: VERSION="$(cat VERSION)" ./scripts/package-plugin.sh
+      - name: Contract tests
+        run: |
+          duckdb="$(./scripts/duckdb-windows.sh)"
+          CGO_LDFLAGS="-L$(cygpath -m "${duckdb}")"
+          export CGO_ENABLED=1 CGO_LDFLAGS PATH="${duckdb}:${PATH}"
+          cd provider && go test -tags duckdb_use_lib ./...
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: plugin-windows
+          path: dist/*.tar.gz
+          if-no-files-found: error
+          retention-days: 3
+
+  windows-examples:
+    name: Examples on ${{ matrix.runner }}
+    needs: [examples, windows]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-2025
+            java: temurin-11
+          # Runs the amd64 plugin through emulation. Java 11 has no build for it,
+          # and Python has to be the amd64 build, because gRPC has no other.
+          - runner: windows-11-arm
+            java: temurin-21
+            python: "3.13"
+    env:
+      MISE_JAVA_VERSION: ${{ matrix.java }}
+      MISE_DISABLE_TOOLS: ${{ matrix.python && 'python' || '' }}
+      # Pulumi 3.283 and earlier crash on Windows on Arm when they compile a Go
+      # program, because they call GetBinaryTypeW without its second argument.
+      PULUMI_GO_USE_RUN: ${{ matrix.python && '1' || '' }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
+        with:
+          install_args: go node ${{ !matrix.python && 'python' || '' }} dotnet java maven github:pulumi/pulumi
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: matrix.python
+        with:
+          python-version: ${{ matrix.python }}
+          architecture: x64
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sdks
+          path: sdk
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: plugin-windows
+          path: dist
+      - run: mkdir bin && tar -xzf dist/*-amd64.tar.gz -C bin
+      - run: ./scripts/check-connection.sh
+      - run: ./scripts/test-examples.sh

@@ -355,7 +355,7 @@ func TestMessagesNamePulumi(t *testing.T) {
 	ignored := regexp.MustCompile(`^\S*$|^terraform-provider-|^SET `)
 	count := 0
 	err = filepath.WalkDir(filepath.Join(module.Dir, "internal"), func(path string, entry fs.DirEntry, err error) error {
-		if err != nil || entry.IsDir() || !strings.HasSuffix(path, ".go") || strings.HasSuffix(path, "_test.go") || strings.Contains(path, "/dev/") {
+		if err != nil || entry.IsDir() || !strings.HasSuffix(path, ".go") || strings.HasSuffix(path, "_test.go") || strings.Contains(filepath.ToSlash(path), "/dev/") {
 			return err
 		}
 		fset := token.NewFileSet()

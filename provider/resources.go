@@ -109,6 +109,14 @@ func Provider() tfbridge.ProviderInfo {
 			GenerateExtraInputTypes:        true,
 			RespectSchemaVersion:           true,
 		},
+		Java: &tfbridge.JavaInfo{
+			// The artifact is com.motherduck.pulumi:motherduck. The pulumi
+			// level keeps com.motherduck free for other MotherDuck libraries.
+			BasePackage:                     "com.motherduck.pulumi",
+			BuildFiles:                      "gradle",
+			GradleNexusPublishPluginVersion: "2.0.0",
+			Dependencies:                    map[string]string{"com.pulumi:pulumi": "1.41.0"},
+		},
 		CSharp: &tfbridge.CSharpInfo{
 			// The "Pulumi." package prefix is reserved on NuGet.
 			RootNamespace:        "MotherDuckDB",

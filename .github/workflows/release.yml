@@ -56,18 +56,27 @@ jobs:
     timeout-minutes: 30
     strategy:
       matrix:
-        # Ubuntu 22.04 keeps the glibc requirement low. DuckDB publishes no
-        # Windows arm64 library, and upstream does not support Windows.
-        runner: [ubuntu-22.04, ubuntu-22.04-arm, macos-15-intel, macos-15]
+        # Ubuntu 22.04 keeps the glibc requirement low. The Windows build also
+        # produces the archive for Windows on Arm.
+        runner: [ubuntu-22.04, ubuntu-22.04-arm, macos-15-intel, macos-15, windows-2025]
+    defaults:
+      run:
+        shell: bash
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+      - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          go-version-file: provider/go.mod
+          install_args: go github:pulumi/pulumi
           cache: false
-      - run: make package
+      - run: VERSION="$(cat VERSION)" ./scripts/package-plugin.sh
+      - name: Check that the packaged plugin reaches MotherDuck
+        run: |
+          mkdir bin
+          archives=(dist/*.tar.gz)
+          tar -xzf "${archives[0]}" -C bin
+          ./scripts/check-connection.sh
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: plugin-${{ matrix.runner }}
@@ -94,8 +103,8 @@ jobs:
           version="${GITHUB_REF_NAME#v}"
           cd dist
           files=(pulumi-resource-motherduck-v"${version}"-*.tar.gz)
-          if [[ "${#files[@]}" -ne 4 ]]; then
-            echo "Expected four plugin archives, found: ${files[*]}" >&2; exit 1
+          if [[ "${#files[@]}" -ne 6 ]]; then
+            echo "Expected six plugin archives, found: ${files[*]}" >&2; exit 1
           fi
           sha256sum "${files[@]}" > "pulumi-motherduck_${version}_checksums.txt"
           flags=()
@@ -124,14 +133,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sdk: [nodejs, python, dotnet]
+        sdk: [nodejs, python, dotnet, java]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          install_args: node python dotnet
+          install_args: node python dotnet java gradle
       - run: make build_${{ matrix.sdk }}
       - name: Publish to npm
         if: matrix.sdk == 'nodejs'
@@ -161,3 +170,18 @@ jobs:
         env:
           NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}
         run: dotnet nuget push 'sdk/dotnet/bin/Release/*.nupkg' --api-key "${NUGET_API_KEY}" --source https://api.nuget.org/v3/index.json --skip-duplicate
+      - name: Publish to Maven Central
+        if: matrix.sdk == 'java'
+        working-directory: sdk/java
+        env:
+          PUBLISH_REPO_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
+          PUBLISH_REPO_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
+          SIGNING_KEY: ${{ secrets.MAVEN_SIGNING_KEY }}
+          SIGNING_PASSWORD: ${{ secrets.MAVEN_SIGNING_PASSWORD }}
+        run: |
+          export PACKAGE_VERSION="${GITHUB_REF_NAME#v}"
+          pom="https://repo1.maven.org/maven2/com/motherduck/pulumi/motherduck/${PACKAGE_VERSION}/motherduck-${PACKAGE_VERSION}.pom"
+          if curl -fsIL "${pom}" >/dev/null; then
+            echo "com.motherduck.pulumi:motherduck:${PACKAGE_VERSION} is already published"; exit 0
+          fi
+          gradle --no-daemon publishToSonatype closeAndReleaseSonatypeStagingRepository

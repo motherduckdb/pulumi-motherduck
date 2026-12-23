@@ -11,7 +11,8 @@
 | `provider/shim/` | Gives the bridge access to the upstream `internal/` package |
 | `provider/cmd/` | The code generator and the plugin. `schema.json` is generated |
 | `sdk/` | Generated SDKs. Do not edit by hand |
-| `examples/` | One program in every language, previewed in CI |
+| `examples/` | One program in every language, previewed in CI. `docs/_index.md` is generated from them |
+| `docs/guides/` | Guides. CI previews every complete program in them |
 | `test/live/` | The program for the live lifecycle test |
 
 Resource behavior lives in the
@@ -39,8 +40,16 @@ pulumi up
 ```
 
 For the other languages, install the package from `sdk/nodejs/bin`,
-`sdk/python/dist`, or `sdk/dotnet/bin/Release`. `scripts/test-examples.sh` shows
+`sdk/python/dist`, `sdk/dotnet/bin/Release`, or `sdk/java/build/repository`. `scripts/test-examples.sh` shows
 how for each one.
+
+### Windows
+
+DuckDB links statically everywhere except on Windows. The static library for
+Windows is built with MinGW, and MotherDuck publishes no extension for that build.
+`scripts/package-plugin.sh` links the official `duckdb.dll` instead and ships it
+next to the plugin. Run it from Git Bash with `gcc` on the `PATH`, then unpack the
+archive from `dist/` into `bin/`.
 
 ## Test
 
@@ -50,6 +59,8 @@ how for each one.
 | `make lint` | Go lint | None |
 | `make check-generated` | The committed schema and SDKs are current | None |
 | `make test_examples` | Every example builds and previews | None |
+| `make test_docs` | The programs and links in the documentation | None |
+| `scripts/check-connection.sh` | The plugin in `bin/` loads the MotherDuck extension and connects | None |
 | `make test_live` | Create, update, replace, import, and destroy | `MOTHERDUCK_TOKEN` |
 
 The live test creates a database and a secret with a unique name and removes
@@ -78,14 +89,14 @@ them. CI runs it only on request, through the Live test workflow.
    and the package ranges in `examples/` for a new minor version. For the first
    release, remove the status note from `README.md`. Merge to `main`.
 2. Wait for CI on `main`, then tag the merge commit `v<version>` and push the tag.
-   The Release workflow builds the plugin for four platforms, tags the Go SDK, and
+   The Release workflow builds the plugin for six platforms, tags the Go SDK, and
    creates the GitHub release.
 
 Re-run the workflow after a failure. It skips what is already published. That is
 also how to publish the packages of a version that was tagged while publishing was
 off.
 
-Publishing to npm, PyPI, and NuGet is off until the repository variable
+Publishing to npm, PyPI, NuGet, and Maven Central is off until the repository variable
 `PUBLISH_PACKAGES` is `true`. One-time setup before turning it on:
 
 - Make the repository public. Pulumi downloads the plugin from its releases.
@@ -94,6 +105,11 @@ Publishing to npm, PyPI, and NuGet is off until the repository variable
   `MotherDuckDB.MotherDuck`. npm needs a first version published by hand, from
   `sdk/nodejs/bin` after `make build_nodejs`.
 - Create the `package-registries` environment and limit it to `v*` tags.
+- For Maven Central, verify the `com.motherduck` namespace in the
+  [Central Portal](https://central.sonatype.com). Add the secrets
+  `MAVEN_CENTRAL_USERNAME` and `MAVEN_CENTRAL_PASSWORD` from a portal user token,
+  and `MAVEN_SIGNING_KEY` and `MAVEN_SIGNING_PASSWORD` for an ASCII-armored GPG key
+  whose public part is on a key server. Add them to the environment.
 - Set the repository variable `NUGET_USER` to the NuGet account name.
 - Add the package to the Pulumi Registry with a pull request to
   [pulumi/registry](https://github.com/pulumi/registry).

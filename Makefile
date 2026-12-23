@@ -11,7 +11,7 @@ PLUGIN    := bin/pulumi-resource-$(PACK)
 SCHEMA    := provider/cmd/pulumi-resource-$(PACK)/schema.json
 LDFLAGS   := -X $(MODULE)/provider/pkg/version.Version=$(VERSION)
 GO_SRC    := $(shell find provider -name '*.go') provider/go.mod provider/shim/go.mod VERSION
-SDK_LANGS := nodejs python go dotnet
+SDK_LANGS := nodejs python go dotnet java
 
 # Keep plugins used by code generation out of the user's Pulumi home.
 export PULUMI_HOME := $(ROOT)/.pulumi
@@ -20,7 +20,7 @@ export PULUMI_SKIP_UPDATE_CHECK := 1
 export CGO_ENABLED := 1
 
 .PHONY: help build schema generate sdks plugin check-generated lint lint_fix test \
-	test_examples test_live package clean \
+	test_examples test_docs test_live package clean \
 	$(addprefix generate_,$(SDK_LANGS)) $(addprefix build_,$(SDK_LANGS))
 
 help:
@@ -30,6 +30,7 @@ help:
 	@echo "make lint             Run golangci-lint"
 	@echo "make test             Run the provider contract tests"
 	@echo "make test_examples    Preview every example against the local build, no credentials"
+	@echo "make test_docs        Preview the programs in docs/guides and check links, no credentials"
 	@echo "make test_live        Run the lifecycle test against MotherDuck, needs MOTHERDUCK_TOKEN"
 	@echo "make package          Package the plugin for this platform into dist/"
 
@@ -49,18 +50,20 @@ $(PLUGIN): $(GO_SRC) $(SCHEMA)
 	cd provider && go build -trimpath -ldflags "-s -w $(LDFLAGS)" -o $(ROOT)/$@ ./cmd/pulumi-resource-$(PACK)
 
 generate: schema
-	$(MAKE) -j4 $(addprefix generate_,$(SDK_LANGS))
+	$(MAKE) -j5 $(addprefix generate_,$(SDK_LANGS))
+	python3 scripts/registry-page.py
 
-generate_nodejs generate_python generate_go generate_dotnet: generate_%: $(CODEGEN)
+$(addprefix generate_,$(SDK_LANGS)): generate_%: $(CODEGEN)
 	$(ROOT)/$(CODEGEN) $* --out sdk/$*/
 	@if [ "$*" = python ]; then cp README.md sdk/python/README.md; fi
 	@if [ "$*" = dotnet ]; then \
 		echo "$(VERSION)" > sdk/dotnet/version.txt; \
 		cp docs/assets/logo.png sdk/dotnet/logo.png; fi
+	@if [ "$*" = java ]; then python3 scripts/java-metadata.py sdk/java/build.gradle; fi
 
 check-generated: generate
-	@if [ -n "$$(git status --porcelain -- sdk provider/cmd)" ]; then \
-		git status --short -- sdk provider/cmd; \
+	@if [ -n "$$(git status --porcelain -- sdk provider/cmd docs/_index.md)" ]; then \
+		git status --short -- sdk provider/cmd docs/_index.md; \
 		echo "Generated files are stale. Run 'make generate' and commit the result." >&2; exit 1; fi
 
 sdks: $(addprefix build_,$(SDK_LANGS))
@@ -80,6 +83,11 @@ build_dotnet:
 	echo "$(VERSION)" > sdk/dotnet/version.txt
 	cd sdk/dotnet && dotnet build -c Release -nologo -v quiet --disable-build-servers
 
+# Installs into a repository inside the checkout, not into ~/.m2.
+build_java:
+	cd sdk/java && PACKAGE_VERSION="$(VERSION)" gradle --no-daemon --quiet \
+		-Dmaven.repo.local="$(ROOT)/sdk/java/build/repository" publishToMavenLocal
+
 lint:
 	cd provider && golangci-lint run -c ../.golangci.yml ./...
 
@@ -92,6 +100,9 @@ test: $(SCHEMA)
 test_examples: plugin
 	./scripts/test-examples.sh
 
+test_docs: plugin
+	./scripts/test-docs.sh
+
 test_live: plugin
 	./scripts/test-live.sh
 
@@ -100,4 +111,5 @@ package:
 
 clean:
 	rm -rf bin dist .pulumi test-results sdk/nodejs/bin sdk/nodejs/node_modules \
-		sdk/python/dist sdk/python/venv sdk/dotnet/bin sdk/dotnet/obj
+		sdk/python/dist sdk/python/venv sdk/dotnet/bin sdk/dotnet/obj \
+		sdk/java/build sdk/java/.gradle

@@ -3,6 +3,7 @@
 /dist/
 /.pulumi/
 /.make/
+/.duckdb/
 /nuget/
 /test-results/
 /provider/coverage.txt
@@ -24,4 +25,7 @@ __pycache__/
 /sdk/dotnet/bin/
 /sdk/dotnet/obj/
 /sdk/dotnet/version.txt
+/sdk/java/build/
+/sdk/java/.gradle/
 /examples/go/go
+/examples/java/target/

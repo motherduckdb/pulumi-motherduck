@@ -9,7 +9,7 @@ source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 umask 077
 name="pulumi_live_$(date +%Y%m%d%H%M%S)_$$"
-work="$(mktemp -d "${TMPDIR:-/tmp}/pulumi-motherduck-live.XXXXXX")"
+work="$(temporary_directory live)"
 isolate_pulumi "${work}/pulumi"
 mkdir "${work}/program"
 cp "${ROOT_DIR}/test/live/Pulumi.yaml" "${work}/program/"
