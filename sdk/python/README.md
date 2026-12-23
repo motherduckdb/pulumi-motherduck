@@ -10,27 +10,28 @@ The provider wraps the
 with the [Pulumi Terraform bridge](https://github.com/pulumi/pulumi-terraform-bridge).
 It covers all of its resources and data sources.
 
-> **Status:** not released yet. The packages below are the planned names. To use
-> the provider today, [build it from source](https://github.com/motherduckdb/pulumi-motherduck/blob/main/CONTRIBUTING.md#build-and-try-it).
-
 ## Install
 
-| Language | Package |
-| --- | --- |
-| TypeScript and JavaScript | `npm install @motherduck/pulumi` |
-| Python | `pip install pulumi-motherduck` |
-| Go | `go get github.com/motherduckdb/pulumi-motherduck/sdk` |
-| C# | `dotnet add package MotherDuckDB.MotherDuck` |
-| Java | `com.motherduck.pulumi:motherduck` on Maven Central |
-| YAML | See below |
+For Go:
 
-Pulumi YAML has no package that tells Pulumi where the plugin is. Install the
-plugin once on each machine, in the version the program should use:
+```shell
+go get github.com/motherduckdb/pulumi-motherduck/sdk
+```
+
+For TypeScript, Python, C#, Java, and YAML, install the plugin, then let Pulumi
+generate the package inside the project. Run both commands in the project
+directory:
 
 ```shell
 pulumi plugin install resource motherduck v0.1.0 \
   --server github://api.github.com/motherduckdb/pulumi-motherduck
+pulumi package add motherduck@0.1.0
 ```
+
+Commit the generated `sdks/` directory. Other machines and CI runners then
+download the plugin on their own. For C# and Java, follow the steps that
+the second command prints. Packages on npm, PyPI, NuGet, and Maven Central are
+planned and will use the same import names.
 
 The plugin runs on Linux, macOS, and Windows, on amd64 and arm64. It embeds the
 DuckDB client and needs glibc 2.34 or later on Linux, so Alpine images do not

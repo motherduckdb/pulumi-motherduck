@@ -12,73 +12,27 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 GITHUB = "https://github.com/motherduckdb/pulumi-motherduck/blob/main/docs"
 
+# Packages on npm, PyPI, NuGet, and Maven Central are not published yet. Pulumi
+# generates them from the plugin, with the same import names.
+GENERATED = """Run this in the project directory:
+
+```bash
+pulumi package add motherduck
+```"""
+
 INSTALL = {
-    "typescript": """npm:
-
-```bash
-npm install @motherduck/pulumi
-```
-
-Yarn:
-
-```bash
-yarn add @motherduck/pulumi
-```
-
-pnpm:
-
-```bash
-pnpm add @motherduck/pulumi
-```
-
-Bun:
-
-```bash
-bun add @motherduck/pulumi
-```""",
-    "python": """pip:
-
-Add `pulumi-motherduck` to `requirements.txt`, then run:
-
-```bash
-pip install -r requirements.txt
-```
-
-uv:
-
-```bash
-uv add pulumi-motherduck
-```
-
-Poetry:
-
-```bash
-poetry add pulumi-motherduck
-```""",
+    "typescript": GENERATED,
+    "python": GENERATED,
     "go": """```bash
 go get github.com/motherduckdb/pulumi-motherduck/sdk
 ```""",
-    "csharp": """```bash
-dotnet add package MotherDuckDB.MotherDuck
-```""",
-    "java": f"""Maven:
+    "csharp": GENERATED + """
 
-```xml
-<dependency>
-    <groupId>com.motherduck.pulumi</groupId>
-    <artifactId>motherduck</artifactId>
-    <version>{VERSION}</version>
-</dependency>
-```
+Add the `DefaultItemExcludes` line that the command prints to the project file.""",
+    "java": GENERATED + """
 
-Gradle:
-
-```groovy
-implementation 'com.motherduck.pulumi:motherduck:{VERSION}'
-```""",
-    "yaml": """```bash
-pulumi package add motherduck
-```""",
+Copy the generated sources and add the dependencies as the command prints.""",
+    "yaml": GENERATED,
     "hcl": f"""Declare the provider in the program, then run `pulumi install`:
 
 ```hcl

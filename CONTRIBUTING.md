@@ -86,8 +86,7 @@ them. CI runs it only on request, through the Live test workflow.
 1. Set the version in `VERSION`, run `make generate`, and add
    `release-notes/v<version>.md` and a `CHANGELOG.md` entry. Update the version in
    the install commands of `README.md` and `docs/installation-configuration.md`,
-   and the package ranges in `examples/` for a new minor version. For the first
-   release, remove the status note from `README.md`. Merge to `main`.
+   and the package ranges in `examples/` for a new minor version. Merge to `main`.
 2. Wait for CI on `main`, then tag the merge commit `v<version>` and push the tag.
    The Release workflow builds the plugin for six platforms, tags the Go SDK, and
    creates the GitHub release.
@@ -111,5 +110,6 @@ Publishing to npm, PyPI, NuGet, and Maven Central is off until the repository va
   and `MAVEN_SIGNING_KEY` and `MAVEN_SIGNING_PASSWORD` for an ASCII-armored GPG key
   whose public part is on a key server. Add them to the environment.
 - Set the repository variable `NUGET_USER` to the NuGet account name.
-- Add the package to the Pulumi Registry with a pull request to
-  [pulumi/registry](https://github.com/pulumi/registry).
+- After the first publish, change the install steps in `README.md`,
+  `docs/installation-configuration.md`, `docs/guides/migrate-from-terraform.md`, and
+  `INSTALL` in `scripts/registry-page.py` to the published packages.

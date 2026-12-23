@@ -21,15 +21,16 @@ pulumi convert --from terraform --language typescript --out ../pulumi --generate
 cd ../pulumi
 ```
 
-The result uses a locally generated package. Switch it to the published one:
+The result uses a package generated from the Terraform provider. Switch it to this
+provider:
 
 1. Delete the `sdks` directory, and remove `@pulumi/motherduck` and
    `allowScripts` from `package.json`.
-2. Run `npm install @motherduck/pulumi`.
+2. Run `pulumi package add motherduck@0.1.0`.
 3. In `index.ts`, import from `@motherduck/pulumi` instead of `@pulumi/motherduck`.
 
-In Python, remove `sdks/motherduck` from `requirements.txt` and add
-`pulumi-motherduck`. The import stays the same.
+In Python, delete `sdks`, remove `sdks/motherduck` from `requirements.txt`, and run
+the same command. The import stays the same.
 
 ## 3. Import the state
 

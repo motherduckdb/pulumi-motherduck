@@ -14,51 +14,19 @@ Duckling configuration, Flights, Dives, and Guides.
 {{< chooser language "typescript,python,go,csharp,java,yaml,hcl" >}}
 {{% choosable language typescript %}}
 
-npm:
+Run this in the project directory:
 
 ```bash
-npm install @motherduck/pulumi
-```
-
-Yarn:
-
-```bash
-yarn add @motherduck/pulumi
-```
-
-pnpm:
-
-```bash
-pnpm add @motherduck/pulumi
-```
-
-Bun:
-
-```bash
-bun add @motherduck/pulumi
+pulumi package add motherduck
 ```
 
 {{% /choosable %}}
 {{% choosable language python %}}
 
-pip:
-
-Add `pulumi-motherduck` to `requirements.txt`, then run:
+Run this in the project directory:
 
 ```bash
-pip install -r requirements.txt
-```
-
-uv:
-
-```bash
-uv add pulumi-motherduck
-```
-
-Poetry:
-
-```bash
-poetry add pulumi-motherduck
+pulumi package add motherduck
 ```
 
 {{% /choosable %}}
@@ -71,31 +39,29 @@ go get github.com/motherduckdb/pulumi-motherduck/sdk
 {{% /choosable %}}
 {{% choosable language csharp %}}
 
+Run this in the project directory:
+
 ```bash
-dotnet add package MotherDuckDB.MotherDuck
+pulumi package add motherduck
 ```
+
+Add the `DefaultItemExcludes` line that the command prints to the project file.
 
 {{% /choosable %}}
 {{% choosable language java %}}
 
-Maven:
+Run this in the project directory:
 
-```xml
-<dependency>
-    <groupId>com.motherduck.pulumi</groupId>
-    <artifactId>motherduck</artifactId>
-    <version>0.1.0</version>
-</dependency>
+```bash
+pulumi package add motherduck
 ```
 
-Gradle:
-
-```groovy
-implementation 'com.motherduck.pulumi:motherduck:0.1.0'
-```
+Copy the generated sources and add the dependencies as the command prints.
 
 {{% /choosable %}}
 {{% choosable language yaml %}}
+
+Run this in the project directory:
 
 ```bash
 pulumi package add motherduck
