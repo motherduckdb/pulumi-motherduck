@@ -95,7 +95,8 @@ for i in "${!languages[@]}"; do
     status=1
     echo "FAIL: ${languages[$i]}" >&2
     tail -40 "${work}/${languages[$i]}.log" >&2
-    [[ ! -s "${work}/${languages[$i]}/preview.json" ]] || tail -c 2000 "${work}/${languages[$i]}/preview.json" >&2
+    # The cause is in the first messages, a stack trace can follow.
+    [[ ! -s "${work}/${languages[$i]}/preview.json" ]] || grep -m 60 '"message"' "${work}/${languages[$i]}/preview.json" >&2 || true
   fi
 done
 exit "${status}"
