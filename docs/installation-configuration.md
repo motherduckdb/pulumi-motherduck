@@ -6,13 +6,10 @@ layout: package
 
 ## Installation
 
-The provider is available in these languages:
-
-- JavaScript and TypeScript: [`@motherduck/pulumi`](https://www.npmjs.com/package/@motherduck/pulumi)
-- Python: [`pulumi-motherduck`](https://pypi.org/project/pulumi-motherduck/)
-- Go: [`github.com/motherduckdb/pulumi-motherduck/sdk/go/motherduck`](https://pkg.go.dev/github.com/motherduckdb/pulumi-motherduck/sdk/go/motherduck)
-- .NET: [`MotherDuckDB.MotherDuck`](https://www.nuget.org/packages/MotherDuckDB.MotherDuck)
-- Java: [`com.motherduck.pulumi:motherduck`](https://central.sonatype.com/artifact/com.motherduck.pulumi/motherduck)
+Go programs use the
+[`github.com/motherduckdb/pulumi-motherduck/sdk/go/motherduck`](https://pkg.go.dev/github.com/motherduckdb/pulumi-motherduck/sdk/go/motherduck)
+module and need no further setup. In TypeScript, Python, C#, Java, and YAML
+projects, Pulumi generates the package from the plugin.
 
 ### Supported platforms
 
@@ -27,13 +24,21 @@ Alpine Linux is not supported.
 
 ### Install the plugin
 
-The language packages download the plugin when it is needed. For Pulumi YAML,
-install it once:
+Run both commands in the project directory:
 
 ```shell
 pulumi plugin install resource motherduck v0.1.0 \
   --server github://api.github.com/motherduckdb/pulumi-motherduck
+pulumi package add motherduck@0.1.0
 ```
+
+Commit the generated `sdks/` directory. It names the plugin version and its
+source, so other machines and CI runners download the plugin on their own.
+
+- For C#, add the `DefaultItemExcludes` line that the second command prints to the
+  project file.
+- For Java, copy the generated sources and add the two dependencies that the
+  second command prints.
 
 ## Credentials
 
