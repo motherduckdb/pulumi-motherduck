@@ -79,7 +79,9 @@ update. Until then, a destroy can drop a schema before the view inside it, and
 fail. For a view, that first update can also show a change in `query`, because
 MotherDuck returns SQL in its own formatting.
 
-Do not manage the same object from Terraform and Pulumi.
+To take over everything in a Terraform state, see
+[Move from the Terraform provider](guides/migrate-from-terraform.md). Do not manage
+the same object from Terraform and Pulumi.
 
 ## Differences from the Terraform provider
 

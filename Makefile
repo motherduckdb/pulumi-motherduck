@@ -20,7 +20,7 @@ export PULUMI_SKIP_UPDATE_CHECK := 1
 export CGO_ENABLED := 1
 
 .PHONY: help build schema generate sdks plugin check-generated lint lint_fix test \
-	test_examples test_live package clean \
+	test_examples test_docs test_live package clean \
 	$(addprefix generate_,$(SDK_LANGS)) $(addprefix build_,$(SDK_LANGS))
 
 help:
@@ -30,6 +30,7 @@ help:
 	@echo "make lint             Run golangci-lint"
 	@echo "make test             Run the provider contract tests"
 	@echo "make test_examples    Preview every example against the local build, no credentials"
+	@echo "make test_docs        Preview the programs in docs/guides and check links, no credentials"
 	@echo "make test_live        Run the lifecycle test against MotherDuck, needs MOTHERDUCK_TOKEN"
 	@echo "make package          Package the plugin for this platform into dist/"
 
@@ -50,6 +51,7 @@ $(PLUGIN): $(GO_SRC) $(SCHEMA)
 
 generate: schema
 	$(MAKE) -j5 $(addprefix generate_,$(SDK_LANGS))
+	python3 scripts/registry-page.py
 
 $(addprefix generate_,$(SDK_LANGS)): generate_%: $(CODEGEN)
 	$(ROOT)/$(CODEGEN) $* --out sdk/$*/
@@ -60,8 +62,8 @@ $(addprefix generate_,$(SDK_LANGS)): generate_%: $(CODEGEN)
 	@if [ "$*" = java ]; then python3 scripts/java-metadata.py sdk/java/build.gradle; fi
 
 check-generated: generate
-	@if [ -n "$$(git status --porcelain -- sdk provider/cmd)" ]; then \
-		git status --short -- sdk provider/cmd; \
+	@if [ -n "$$(git status --porcelain -- sdk provider/cmd docs/_index.md)" ]; then \
+		git status --short -- sdk provider/cmd docs/_index.md; \
 		echo "Generated files are stale. Run 'make generate' and commit the result." >&2; exit 1; fi
 
 sdks: $(addprefix build_,$(SDK_LANGS))
@@ -97,6 +99,9 @@ test: $(SCHEMA)
 
 test_examples: plugin
 	./scripts/test-examples.sh
+
+test_docs: plugin
+	./scripts/test-docs.sh
 
 test_live: plugin
 	./scripts/test-live.sh

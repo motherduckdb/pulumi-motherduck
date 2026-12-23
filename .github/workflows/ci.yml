@@ -76,6 +76,7 @@ jobs:
           key: go-${{ github.job }}-${{ hashFiles('mise.toml', '**/go.sum') }}
       - run: make -j4 build
       - run: ./scripts/check-connection.sh
+      - run: ./scripts/test-docs.sh
       - run: make test_examples
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -130,8 +131,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Windows on Arm runs the amd64 plugin through emulation.
-        runner: [windows-2025, windows-11-arm]
+        include:
+          - runner: windows-2025
+            java: temurin-11
+          # Runs the amd64 plugin through emulation. Java 11 has no build for it.
+          - runner: windows-11-arm
+            java: temurin-21
+    env:
+      MISE_JAVA_VERSION: ${{ matrix.java }}
     defaults:
       run:
         shell: bash
@@ -150,6 +157,6 @@ jobs:
         with:
           name: plugin-windows
           path: dist
-      - run: mkdir bin && tar -xzf dist/*.tar.gz -C bin
+      - run: mkdir bin && tar -xzf dist/*-amd64.tar.gz -C bin
       - run: ./scripts/check-connection.sh
       - run: ./scripts/test-examples.sh

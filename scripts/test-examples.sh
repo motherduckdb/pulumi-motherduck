@@ -19,7 +19,7 @@ unset MOTHERDUCK_ADMIN_TOKEN
 link_sdk() {
   case "$1" in
     typescript)
-      npm install --no-audit --no-fund "${root}/sdk/nodejs/bin" >/dev/null
+      npm install --install-links --no-audit --no-fund "${root}/sdk/nodejs/bin" >/dev/null
       npx tsc
       ;;
     python)

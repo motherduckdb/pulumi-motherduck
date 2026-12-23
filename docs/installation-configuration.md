@@ -12,10 +12,23 @@ The provider is available in these languages:
 - Python: [`pulumi-motherduck`](https://pypi.org/project/pulumi-motherduck/)
 - Go: [`github.com/motherduckdb/pulumi-motherduck/sdk/go/motherduck`](https://pkg.go.dev/github.com/motherduckdb/pulumi-motherduck/sdk/go/motherduck)
 - .NET: [`MotherDuckDB.MotherDuck`](https://www.nuget.org/packages/MotherDuckDB.MotherDuck)
+- Java: [`com.motherduck.pulumi:motherduck`](https://central.sonatype.com/artifact/com.motherduck.pulumi/motherduck)
 
-The plugin runs on Linux with glibc 2.34 or later and on macOS 13 or later, on
-amd64 and arm64. The language packages download it when it is needed. For Pulumi
-YAML, install it once:
+### Supported platforms
+
+| Platform | Requirement |
+| --- | --- |
+| Linux, amd64 and arm64 | glibc 2.34 or later, for example Debian 12, Ubuntu 22.04, or Amazon Linux 2023 |
+| macOS, amd64 and arm64 | macOS 13 or later |
+| Windows, amd64 | None |
+| Windows, arm64 | The amd64 plugin runs through the emulation of Windows 11 |
+
+Alpine Linux is not supported.
+
+### Install the plugin
+
+The language packages download the plugin when it is needed. For Pulumi YAML,
+install it once:
 
 ```shell
 pulumi plugin install resource motherduck v0.1.0 \

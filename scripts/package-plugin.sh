@@ -75,4 +75,9 @@ if [[ "${reported}" != "${VERSION}" ]]; then
 fi
 cp "${ROOT_DIR}/LICENSE" "${ROOT_DIR}/README.md" "${ROOT_DIR}/licenses/DuckDB-LICENSE" "${work}/"
 tar -C "${work}" -czf "${archive}" "${binary}" "${files[@]}"
+if [[ "${os}" == windows ]]; then
+  # Windows on Arm runs the amd64 plugin through emulation, but Pulumi asks for
+  # an arm64 archive there.
+  cp "${archive}" "${archive/-amd64/-arm64}"
+fi
 echo "${archive}"
