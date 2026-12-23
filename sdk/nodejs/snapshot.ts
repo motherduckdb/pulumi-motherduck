@@ -2,8 +2,6 @@
 // *** Do not edit by hand unless you're certain you know what you are doing! ***
 
 import * as pulumi from "@pulumi/pulumi";
-import * as inputs from "./types/input";
-import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
@@ -121,10 +119,6 @@ export class Snapshot extends pulumi.CustomResource {
      * Snapshot name.
      */
     declare public readonly name: pulumi.Output<string>;
-    /**
-     * Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-     */
-    declare public readonly timeouts: pulumi.Output<outputs.SnapshotTimeouts | undefined>;
 
     /**
      * Create a Snapshot resource with the given unique name, arguments, and options.
@@ -142,7 +136,6 @@ export class Snapshot extends pulumi.CustomResource {
             resourceInputs["createdTs"] = state?.createdTs;
             resourceInputs["database"] = state?.database;
             resourceInputs["name"] = state?.name;
-            resourceInputs["timeouts"] = state?.timeouts;
         } else {
             const args = argsOrState as SnapshotArgs | undefined;
             if (args?.database === undefined && !opts.urn) {
@@ -153,7 +146,6 @@ export class Snapshot extends pulumi.CustomResource {
             }
             resourceInputs["database"] = args?.database;
             resourceInputs["name"] = args?.name;
-            resourceInputs["timeouts"] = args?.timeouts;
             resourceInputs["createdTs"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
@@ -177,10 +169,6 @@ export interface SnapshotState {
      * Snapshot name.
      */
     name?: pulumi.Input<string | undefined>;
-    /**
-     * Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-     */
-    timeouts?: pulumi.Input<inputs.SnapshotTimeouts | undefined>;
 }
 
 /**
@@ -195,8 +183,4 @@ export interface SnapshotArgs {
      * Snapshot name.
      */
     name: pulumi.Input<string>;
-    /**
-     * Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-     */
-    timeouts?: pulumi.Input<inputs.SnapshotTimeouts | undefined>;
 }

@@ -8,13 +8,17 @@ config:
     type: string
   viewLimit:
     type: integer
-  secretVersion:
-    type: integer
+  secretRegion:
+    type: string
 resources:
   database:
     type: motherduck:Database
     properties:
       name: ${name}
+    options:
+      customTimeouts:
+        create: 10m
+        delete: 10m
   schema:
     type: motherduck:Schema
     properties:
@@ -42,12 +46,11 @@ resources:
     properties:
       name: ${name}
       type: s3
-      paramsWo:
+      params:
         key_id: AKIAPULUMILIVETEST
         secret: pulumi-live-placeholder
-        region: us-east-1
+        region: ${secretRegion}
         scope: s3://pulumi-live-test/
-      paramsWoVersion: ${secretVersion}
 variables:
   user:
     fn::invoke:

@@ -80,25 +80,6 @@ export interface DatabaseIceberg {
     warehouse?: pulumi.Input<string | undefined>;
 }
 
-export interface DatabaseTimeouts {
-    /**
-     * Optional timeout for creating a MotherDuck database, including DuckLake database setup.
-     */
-    create?: pulumi.Input<string | undefined>;
-    /**
-     * Optional timeout for dropping a MotherDuck database.
-     */
-    delete?: pulumi.Input<string | undefined>;
-    /**
-     * Optional timeout for refreshing MotherDuck database metadata.
-     */
-    read?: pulumi.Input<string | undefined>;
-    /**
-     * Optional timeout for updating database options such as snapshot retention.
-     */
-    update?: pulumi.Input<string | undefined>;
-}
-
 export interface DiveRequiredResource {
     /**
      * Alias exposed to the Dive content.
@@ -173,23 +154,4 @@ export interface GuideReference {
      * Optional view narrowing for a catalog reference.
      */
     view?: pulumi.Input<string | undefined>;
-}
-
-export interface SnapshotTimeouts {
-    /**
-     * Optional timeout for creating a MotherDuck database snapshot.
-     */
-    create?: pulumi.Input<string | undefined>;
-    /**
-     * Optional timeout for removing the managed snapshot name.
-     */
-    delete?: pulumi.Input<string | undefined>;
-    /**
-     * Optional timeout for refreshing MotherDuck snapshot metadata.
-     */
-    read?: pulumi.Input<string | undefined>;
-    /**
-     * Optional timeout for renaming a MotherDuck database snapshot.
-     */
-    update?: pulumi.Input<string | undefined>;
 }

@@ -51,6 +51,18 @@ var deleteBeforeReplace = []string{
 	"motherduck_view",
 }
 
+// omitted lists upstream arguments that Pulumi covers in its own way.
+//
+// Pulumi records every input, encrypted when it is secret, so the write-only
+// arguments would hide a changed credential without keeping it out of the
+// state. The params and flightParams inputs detect changes. Timeouts come from
+// the customTimeouts resource option, see server.go.
+var omitted = map[string][]string{
+	"motherduck_database": {"timeouts"},
+	"motherduck_secret":   {"flight_params_wo", "params_wo", "params_wo_version"},
+	"motherduck_snapshot": {"timeouts"},
+}
+
 // Provider returns the Pulumi metadata for the MotherDuck provider.
 func Provider() tfbridge.ProviderInfo {
 	upstreamLicense := tfbridge.Apache20LicenseType
@@ -109,6 +121,14 @@ func Provider() tfbridge.ProviderInfo {
 	prov.MustComputeTokens(tokens.SingleModule("motherduck_", mainMod, tokens.MakeStandard(mainPkg)))
 	for _, name := range deleteBeforeReplace {
 		prov.Resources[name].DeleteBeforeReplace = true
+	}
+
+	for name, attributes := range omitted {
+		fields := map[string]*tfbridge.SchemaInfo{}
+		for _, attribute := range attributes {
+			fields[attribute] = &tfbridge.SchemaInfo{Omit: true}
+		}
+		prov.Resources[name].Fields = fields
 	}
 
 	// Names stay required, so SetAutonaming is not called. SQL, dbt, and

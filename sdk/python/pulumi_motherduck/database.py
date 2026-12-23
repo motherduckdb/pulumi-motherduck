@@ -28,7 +28,6 @@ class DatabaseArgs:
                  encrypted: pulumi.Input[Optional[_builtins.bool]] = None,
                  iceberg: pulumi.Input[Optional['DatabaseIcebergArgs']] = None,
                  snapshot_retention_days: pulumi.Input[Optional[_builtins.int]] = None,
-                 timeouts: pulumi.Input[Optional['DatabaseTimeoutsArgs']] = None,
                  transient: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a Database resource.
@@ -40,7 +39,6 @@ class DatabaseArgs:
         :param pulumi.Input[_builtins.bool] encrypted: DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
         :param pulumi.Input['DatabaseIcebergArgs'] iceberg: Options for an Iceberg REST catalog database. Required when `database_type = "iceberg"` and invalid otherwise. MotherDuck does not report these options back, so Pulumi keeps the configured values and does not detect changes made outside Pulumi. Removing the whole block together with `database_type` keeps the database and stops managing its options. Catalog credentials belong in a `Secret`, not here.
         :param pulumi.Input[_builtins.int] snapshot_retention_days: Historical snapshot retention in days. Must be nonnegative. MotherDuck enforces any account-specific upper bound.
-        :param pulumi.Input['DatabaseTimeoutsArgs'] timeouts: Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
         :param pulumi.Input[_builtins.bool] transient: Whether to create the database as transient. Omit for the MotherDuck default.
         """
         pulumi.set(__self__, "name", name)
@@ -56,8 +54,6 @@ class DatabaseArgs:
             pulumi.set(__self__, "iceberg", iceberg)
         if snapshot_retention_days is not None:
             pulumi.set(__self__, "snapshot_retention_days", snapshot_retention_days)
-        if timeouts is not None:
-            pulumi.set(__self__, "timeouts", timeouts)
         if transient is not None:
             pulumi.set(__self__, "transient", transient)
 
@@ -147,18 +143,6 @@ class DatabaseArgs:
 
     @_builtins.property
     @pulumi.getter
-    def timeouts(self) -> pulumi.Input[Optional['DatabaseTimeoutsArgs']]:
-        """
-        Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-        """
-        return pulumi.get(self, "timeouts")
-
-    @timeouts.setter
-    def timeouts(self, value: pulumi.Input[Optional['DatabaseTimeoutsArgs']]):
-        pulumi.set(self, "timeouts", value)
-
-    @_builtins.property
-    @pulumi.getter
     def transient(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to create the database as transient. Omit for the MotherDuck default.
@@ -181,7 +165,6 @@ class _DatabaseState:
                  iceberg: pulumi.Input[Optional['DatabaseIcebergArgs']] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  snapshot_retention_days: pulumi.Input[Optional[_builtins.int]] = None,
-                 timeouts: pulumi.Input[Optional['DatabaseTimeoutsArgs']] = None,
                  transient: pulumi.Input[Optional[_builtins.bool]] = None,
                  uuid: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -195,7 +178,6 @@ class _DatabaseState:
         :param pulumi.Input['DatabaseIcebergArgs'] iceberg: Options for an Iceberg REST catalog database. Required when `database_type = "iceberg"` and invalid otherwise. MotherDuck does not report these options back, so Pulumi keeps the configured values and does not detect changes made outside Pulumi. Removing the whole block together with `database_type` keeps the database and stops managing its options. Catalog credentials belong in a `Secret`, not here.
         :param pulumi.Input[_builtins.str] name: Database name. Must be a single MotherDuck SQL identifier of at most 254 characters without a forward slash. MotherDuck compares database names case-insensitively, so changing only the letter case updates state in place instead of replacing the database.
         :param pulumi.Input[_builtins.int] snapshot_retention_days: Historical snapshot retention in days. Must be nonnegative. MotherDuck enforces any account-specific upper bound.
-        :param pulumi.Input['DatabaseTimeoutsArgs'] timeouts: Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
         :param pulumi.Input[_builtins.bool] transient: Whether to create the database as transient. Omit for the MotherDuck default.
         :param pulumi.Input[_builtins.str] uuid: Database UUID reported by MotherDuck.
         """
@@ -215,8 +197,6 @@ class _DatabaseState:
             pulumi.set(__self__, "name", name)
         if snapshot_retention_days is not None:
             pulumi.set(__self__, "snapshot_retention_days", snapshot_retention_days)
-        if timeouts is not None:
-            pulumi.set(__self__, "timeouts", timeouts)
         if transient is not None:
             pulumi.set(__self__, "transient", transient)
         if uuid is not None:
@@ -320,18 +300,6 @@ class _DatabaseState:
 
     @_builtins.property
     @pulumi.getter
-    def timeouts(self) -> pulumi.Input[Optional['DatabaseTimeoutsArgs']]:
-        """
-        Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-        """
-        return pulumi.get(self, "timeouts")
-
-    @timeouts.setter
-    def timeouts(self, value: pulumi.Input[Optional['DatabaseTimeoutsArgs']]):
-        pulumi.set(self, "timeouts", value)
-
-    @_builtins.property
-    @pulumi.getter
     def transient(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to create the database as transient. Omit for the MotherDuck default.
@@ -368,7 +336,6 @@ class Database(pulumi.CustomResource):
                  iceberg: pulumi.Input[Optional[Union['DatabaseIcebergArgs', 'DatabaseIcebergArgsDict', 'outputs.DatabaseIceberg']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  snapshot_retention_days: pulumi.Input[Optional[_builtins.int]] = None,
-                 timeouts: pulumi.Input[Optional[Union['DatabaseTimeoutsArgs', 'DatabaseTimeoutsArgsDict', 'outputs.DatabaseTimeouts']]] = None,
                  transient: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
@@ -512,7 +479,6 @@ class Database(pulumi.CustomResource):
         :param pulumi.Input[Union['DatabaseIcebergArgs', 'DatabaseIcebergArgsDict', 'outputs.DatabaseIceberg']] iceberg: Options for an Iceberg REST catalog database. Required when `database_type = "iceberg"` and invalid otherwise. MotherDuck does not report these options back, so Pulumi keeps the configured values and does not detect changes made outside Pulumi. Removing the whole block together with `database_type` keeps the database and stops managing its options. Catalog credentials belong in a `Secret`, not here.
         :param pulumi.Input[_builtins.str] name: Database name. Must be a single MotherDuck SQL identifier of at most 254 characters without a forward slash. MotherDuck compares database names case-insensitively, so changing only the letter case updates state in place instead of replacing the database.
         :param pulumi.Input[_builtins.int] snapshot_retention_days: Historical snapshot retention in days. Must be nonnegative. MotherDuck enforces any account-specific upper bound.
-        :param pulumi.Input[Union['DatabaseTimeoutsArgs', 'DatabaseTimeoutsArgsDict', 'outputs.DatabaseTimeouts']] timeouts: Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
         :param pulumi.Input[_builtins.bool] transient: Whether to create the database as transient. Omit for the MotherDuck default.
         """
         ...
@@ -675,7 +641,6 @@ class Database(pulumi.CustomResource):
                  iceberg: pulumi.Input[Optional[Union['DatabaseIcebergArgs', 'DatabaseIcebergArgsDict', 'outputs.DatabaseIceberg']]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  snapshot_retention_days: pulumi.Input[Optional[_builtins.int]] = None,
-                 timeouts: pulumi.Input[Optional[Union['DatabaseTimeoutsArgs', 'DatabaseTimeoutsArgsDict', 'outputs.DatabaseTimeouts']]] = None,
                  transient: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -695,7 +660,6 @@ class Database(pulumi.CustomResource):
                 raise TypeError("Missing required property 'name'")
             __props__.__dict__["name"] = name
             __props__.__dict__["snapshot_retention_days"] = snapshot_retention_days
-            __props__.__dict__["timeouts"] = timeouts
             __props__.__dict__["transient"] = transient
             __props__.__dict__["created_ts"] = None
             __props__.__dict__["uuid"] = None
@@ -717,7 +681,6 @@ class Database(pulumi.CustomResource):
             iceberg: pulumi.Input[Optional[Union['DatabaseIcebergArgs', 'DatabaseIcebergArgsDict', 'outputs.DatabaseIceberg']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             snapshot_retention_days: pulumi.Input[Optional[_builtins.int]] = None,
-            timeouts: pulumi.Input[Optional[Union['DatabaseTimeoutsArgs', 'DatabaseTimeoutsArgsDict', 'outputs.DatabaseTimeouts']]] = None,
             transient: pulumi.Input[Optional[_builtins.bool]] = None,
             uuid: pulumi.Input[Optional[_builtins.str]] = None) -> 'Database':
         """
@@ -735,7 +698,6 @@ class Database(pulumi.CustomResource):
         :param pulumi.Input[Union['DatabaseIcebergArgs', 'DatabaseIcebergArgsDict', 'outputs.DatabaseIceberg']] iceberg: Options for an Iceberg REST catalog database. Required when `database_type = "iceberg"` and invalid otherwise. MotherDuck does not report these options back, so Pulumi keeps the configured values and does not detect changes made outside Pulumi. Removing the whole block together with `database_type` keeps the database and stops managing its options. Catalog credentials belong in a `Secret`, not here.
         :param pulumi.Input[_builtins.str] name: Database name. Must be a single MotherDuck SQL identifier of at most 254 characters without a forward slash. MotherDuck compares database names case-insensitively, so changing only the letter case updates state in place instead of replacing the database.
         :param pulumi.Input[_builtins.int] snapshot_retention_days: Historical snapshot retention in days. Must be nonnegative. MotherDuck enforces any account-specific upper bound.
-        :param pulumi.Input[Union['DatabaseTimeoutsArgs', 'DatabaseTimeoutsArgsDict', 'outputs.DatabaseTimeouts']] timeouts: Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
         :param pulumi.Input[_builtins.bool] transient: Whether to create the database as transient. Omit for the MotherDuck default.
         :param pulumi.Input[_builtins.str] uuid: Database UUID reported by MotherDuck.
         """
@@ -751,7 +713,6 @@ class Database(pulumi.CustomResource):
         __props__.__dict__["iceberg"] = iceberg
         __props__.__dict__["name"] = name
         __props__.__dict__["snapshot_retention_days"] = snapshot_retention_days
-        __props__.__dict__["timeouts"] = timeouts
         __props__.__dict__["transient"] = transient
         __props__.__dict__["uuid"] = uuid
         return Database(resource_name, opts=opts, __props__=__props__)
@@ -767,7 +728,6 @@ class Database(pulumi.CustomResource):
             iceberg: pulumi.Input[Optional[Union['DatabaseIcebergArgs', 'DatabaseIcebergArgsDict', 'outputs.DatabaseIceberg']]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             snapshot_retention_days: pulumi.Input[Optional[_builtins.int]] = None,
-            timeouts: pulumi.Input[Optional[Union['DatabaseTimeoutsArgs', 'DatabaseTimeoutsArgsDict', 'outputs.DatabaseTimeouts']]] = None,
             transient: pulumi.Input[Optional[_builtins.bool]] = None,
             uuid: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
@@ -779,7 +739,6 @@ class Database(pulumi.CustomResource):
         __props__["iceberg"] = iceberg
         __props__["name"] = name
         __props__["snapshotRetentionDays"] = snapshot_retention_days
-        __props__["timeouts"] = timeouts
         __props__["transient"] = transient
         __props__["uuid"] = uuid
         return pulumi.runtime.exists_resource(None, 'motherduck:index/database:Database', id, __props__, opts or pulumi.ResourceOptions())
@@ -847,14 +806,6 @@ class Database(pulumi.CustomResource):
         Historical snapshot retention in days. Must be nonnegative. MotherDuck enforces any account-specific upper bound.
         """
         return pulumi.get(self, "snapshot_retention_days")
-
-    @_builtins.property
-    @pulumi.getter
-    def timeouts(self) -> pulumi.Output[Optional['outputs.DatabaseTimeouts']]:
-        """
-        Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-        """
-        return pulumi.get(self, "timeouts")
 
     @_builtins.property
     @pulumi.getter

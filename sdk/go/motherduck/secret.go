@@ -42,59 +42,6 @@ import (
 // `flightParams` are still stored in Pulumi state and saved plans, so protect
 // both.
 //
-// ## Write-only arguments
-//
-// `paramsWo` and `flightParamsWo` are the write-only forms of `params` and
-// `flightParams`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. They take the
-// same keys as `params` and `flightParams`, and each cannot be combined with its
-// stored form.
-//
-// A change in a write-only value alone does not update the secret. Set
-// `paramsWoVersion` to a number and change it whenever the values change. That
-// change plans an in-place update, which writes the current values. To move an
-// existing secret, replace `params` with `paramsWo`, add `paramsWoVersion`,
-// and apply. The update rewrites the secret.
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/motherduckdb/pulumi-motherduck/sdk/go/motherduck"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			cfg := config.New(ctx, "")
-//			awsAccessKeyId := cfg.Require("awsAccessKeyId")
-//			awsSecretAccessKey := cfg.Require("awsSecretAccessKey")
-//			_, err := motherduck.NewSecret(ctx, "s3", &motherduck.SecretArgs{
-//				Name: pulumi.String("analytics_s3"),
-//				Type: pulumi.String("s3"),
-//				ParamsWo: pulumi.StringMap{
-//					"key_id": pulumi.String(awsAccessKeyId),
-//					"secret": pulumi.String(awsSecretAccessKey),
-//					"region": pulumi.String("us-east-1"),
-//					"scope":  pulumi.String("s3://analytics-bucket/"),
-//				},
-//				ParamsWoVersion: pulumi.Int(1),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
-// Import recovers public metadata, not credential values. Supply the intended
-// secret body deliberately before a rotation or update. See
-// state and lifecycle.
-//
 // ## Flights secrets
 //
 // A `flights` secret holds key-value pairs that a Flight reads as environment
@@ -269,18 +216,10 @@ type Secret struct {
 
 	// Sensitive key and value pairs of a `flights` secret, sent as `PARAMS MAP {...}`. Required when `type = "flights"` unless `secretSql` supplies `PARAMS`, and only valid for that type. A Flight that attaches the secret receives each pair as the environment variables `<key>` and `<secret name>_<key>`. MotherDuck redacts the values on read, so import cannot recover them.
 	FlightParams pulumi.StringMapOutput `pulumi:"flightParams"`
-	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// Write-only form of `flightParams`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `flightParams`, and requires `paramsWoVersion`.
-	FlightParamsWo pulumi.StringMapOutput `pulumi:"flightParamsWo"`
 	// Secret name of at most 255 characters. MotherDuck ignores the case of ASCII letters in secret names, so changing only the case of ASCII letters updates the secret in place. Any other change, including the case of a non-ASCII letter such as `Ä`, names a different secret and replaces it.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `flights` secrets, which use `flightParams`.
 	Params pulumi.StringMapOutput `pulumi:"params"`
-	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `paramsWoVersion`.
-	ParamsWo pulumi.StringMapOutput `pulumi:"paramsWo"`
-	// Version of the write-only values. A change in `paramsWo` or `flightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
-	ParamsWoVersion pulumi.IntPtrOutput `pulumi:"paramsWoVersion"`
 	// Secret scope reported by DuckDB.
 	Scope pulumi.StringOutput `pulumi:"scope"`
 	// Optional DuckDB secret provider.
@@ -309,23 +248,15 @@ func NewSecret(ctx *pulumi.Context,
 	if args.FlightParams != nil {
 		args.FlightParams = pulumi.ToSecret(args.FlightParams).(pulumi.StringMapInput)
 	}
-	if args.FlightParamsWo != nil {
-		args.FlightParamsWo = pulumi.ToSecret(args.FlightParamsWo).(pulumi.StringMapInput)
-	}
 	if args.Params != nil {
 		args.Params = pulumi.ToSecret(args.Params).(pulumi.StringMapInput)
-	}
-	if args.ParamsWo != nil {
-		args.ParamsWo = pulumi.ToSecret(args.ParamsWo).(pulumi.StringMapInput)
 	}
 	if args.SecretSql != nil {
 		args.SecretSql = pulumi.ToSecret(args.SecretSql).(pulumi.StringPtrInput)
 	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
 		"flightParams",
-		"flightParamsWo",
 		"params",
-		"paramsWo",
 		"secretSql",
 	})
 	opts = append(opts, secrets)
@@ -354,18 +285,10 @@ func GetSecret(ctx *pulumi.Context,
 type secretState struct {
 	// Sensitive key and value pairs of a `flights` secret, sent as `PARAMS MAP {...}`. Required when `type = "flights"` unless `secretSql` supplies `PARAMS`, and only valid for that type. A Flight that attaches the secret receives each pair as the environment variables `<key>` and `<secret name>_<key>`. MotherDuck redacts the values on read, so import cannot recover them.
 	FlightParams map[string]string `pulumi:"flightParams"`
-	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// Write-only form of `flightParams`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `flightParams`, and requires `paramsWoVersion`.
-	FlightParamsWo map[string]string `pulumi:"flightParamsWo"`
 	// Secret name of at most 255 characters. MotherDuck ignores the case of ASCII letters in secret names, so changing only the case of ASCII letters updates the secret in place. Any other change, including the case of a non-ASCII letter such as `Ä`, names a different secret and replaces it.
 	Name *string `pulumi:"name"`
 	// Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `flights` secrets, which use `flightParams`.
 	Params map[string]string `pulumi:"params"`
-	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `paramsWoVersion`.
-	ParamsWo map[string]string `pulumi:"paramsWo"`
-	// Version of the write-only values. A change in `paramsWo` or `flightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
-	ParamsWoVersion *int `pulumi:"paramsWoVersion"`
 	// Secret scope reported by DuckDB.
 	Scope *string `pulumi:"scope"`
 	// Optional DuckDB secret provider.
@@ -381,18 +304,10 @@ type secretState struct {
 type SecretState struct {
 	// Sensitive key and value pairs of a `flights` secret, sent as `PARAMS MAP {...}`. Required when `type = "flights"` unless `secretSql` supplies `PARAMS`, and only valid for that type. A Flight that attaches the secret receives each pair as the environment variables `<key>` and `<secret name>_<key>`. MotherDuck redacts the values on read, so import cannot recover them.
 	FlightParams pulumi.StringMapInput
-	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// Write-only form of `flightParams`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `flightParams`, and requires `paramsWoVersion`.
-	FlightParamsWo pulumi.StringMapInput
 	// Secret name of at most 255 characters. MotherDuck ignores the case of ASCII letters in secret names, so changing only the case of ASCII letters updates the secret in place. Any other change, including the case of a non-ASCII letter such as `Ä`, names a different secret and replaces it.
 	Name pulumi.StringPtrInput
 	// Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `flights` secrets, which use `flightParams`.
 	Params pulumi.StringMapInput
-	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `paramsWoVersion`.
-	ParamsWo pulumi.StringMapInput
-	// Version of the write-only values. A change in `paramsWo` or `flightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
-	ParamsWoVersion pulumi.IntPtrInput
 	// Secret scope reported by DuckDB.
 	Scope pulumi.StringPtrInput
 	// Optional DuckDB secret provider.
@@ -418,18 +333,10 @@ func SecretExists(ctx *pulumi.Context,
 type secretArgs struct {
 	// Sensitive key and value pairs of a `flights` secret, sent as `PARAMS MAP {...}`. Required when `type = "flights"` unless `secretSql` supplies `PARAMS`, and only valid for that type. A Flight that attaches the secret receives each pair as the environment variables `<key>` and `<secret name>_<key>`. MotherDuck redacts the values on read, so import cannot recover them.
 	FlightParams map[string]string `pulumi:"flightParams"`
-	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// Write-only form of `flightParams`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `flightParams`, and requires `paramsWoVersion`.
-	FlightParamsWo map[string]string `pulumi:"flightParamsWo"`
 	// Secret name of at most 255 characters. MotherDuck ignores the case of ASCII letters in secret names, so changing only the case of ASCII letters updates the secret in place. Any other change, including the case of a non-ASCII letter such as `Ä`, names a different secret and replaces it.
 	Name string `pulumi:"name"`
 	// Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `flights` secrets, which use `flightParams`.
 	Params map[string]string `pulumi:"params"`
-	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `paramsWoVersion`.
-	ParamsWo map[string]string `pulumi:"paramsWo"`
-	// Version of the write-only values. A change in `paramsWo` or `flightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
-	ParamsWoVersion *int `pulumi:"paramsWoVersion"`
 	// Optional DuckDB secret provider.
 	SecretProvider *string `pulumi:"secretProvider"`
 	// Optional raw secret body entries, for advanced provider-specific clauses. Values are inserted inside the CREATE SECRET parentheses after TYPE/PROVIDER.
@@ -442,18 +349,10 @@ type secretArgs struct {
 type SecretArgs struct {
 	// Sensitive key and value pairs of a `flights` secret, sent as `PARAMS MAP {...}`. Required when `type = "flights"` unless `secretSql` supplies `PARAMS`, and only valid for that type. A Flight that attaches the secret receives each pair as the environment variables `<key>` and `<secret name>_<key>`. MotherDuck redacts the values on read, so import cannot recover them.
 	FlightParams pulumi.StringMapInput
-	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// Write-only form of `flightParams`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `flightParams`, and requires `paramsWoVersion`.
-	FlightParamsWo pulumi.StringMapInput
 	// Secret name of at most 255 characters. MotherDuck ignores the case of ASCII letters in secret names, so changing only the case of ASCII letters updates the secret in place. Any other change, including the case of a non-ASCII letter such as `Ä`, names a different secret and replaces it.
 	Name pulumi.StringInput
 	// Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `flights` secrets, which use `flightParams`.
 	Params pulumi.StringMapInput
-	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-	// Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `paramsWoVersion`.
-	ParamsWo pulumi.StringMapInput
-	// Version of the write-only values. A change in `paramsWo` or `flightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
-	ParamsWoVersion pulumi.IntPtrInput
 	// Optional DuckDB secret provider.
 	SecretProvider pulumi.StringPtrInput
 	// Optional raw secret body entries, for advanced provider-specific clauses. Values are inserted inside the CREATE SECRET parentheses after TYPE/PROVIDER.
@@ -554,12 +453,6 @@ func (o SecretOutput) FlightParams() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Secret) pulumi.StringMapOutput { return v.FlightParams }).(pulumi.StringMapOutput)
 }
 
-// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-// Write-only form of `flightParams`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `flightParams`, and requires `paramsWoVersion`.
-func (o SecretOutput) FlightParamsWo() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *Secret) pulumi.StringMapOutput { return v.FlightParamsWo }).(pulumi.StringMapOutput)
-}
-
 // Secret name of at most 255 characters. MotherDuck ignores the case of ASCII letters in secret names, so changing only the case of ASCII letters updates the secret in place. Any other change, including the case of a non-ASCII letter such as `Ä`, names a different secret and replaces it.
 func (o SecretOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Secret) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
@@ -568,17 +461,6 @@ func (o SecretOutput) Name() pulumi.StringOutput {
 // Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `flights` secrets, which use `flightParams`.
 func (o SecretOutput) Params() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Secret) pulumi.StringMapOutput { return v.Params }).(pulumi.StringMapOutput)
-}
-
-// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-// Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `paramsWoVersion`.
-func (o SecretOutput) ParamsWo() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *Secret) pulumi.StringMapOutput { return v.ParamsWo }).(pulumi.StringMapOutput)
-}
-
-// Version of the write-only values. A change in `paramsWo` or `flightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
-func (o SecretOutput) ParamsWoVersion() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *Secret) pulumi.IntPtrOutput { return v.ParamsWoVersion }).(pulumi.IntPtrOutput)
 }
 
 // Secret scope reported by DuckDB.

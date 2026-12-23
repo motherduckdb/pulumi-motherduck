@@ -25,28 +25,37 @@ the `deleteBeforeReplace` resource option and accept a gap without a valid token
 
 - An access token's `token` and a share's `url` are Pulumi secrets, and so are
   secret parameters. Pulumi encrypts them in the state.
-- `paramsWo` and `flightParamsWo` on `Secret` are write-only in Terraform. Pulumi
-  records every resource input, so these values are stored in the state,
-  encrypted, just like `params`. Unlike `params`, a new value alone changes
-  nothing. Pulumi reports no changes and MotherDuck keeps the old credential.
-  Change `paramsWoVersion` whenever a value changes, or use `params`.
+- A changed value in `params` or `flightParams` on `Secret` updates the secret.
+  The write-only arguments of the Terraform provider, such as `params_wo`, are
+  left out. Pulumi records every input, so they would not keep a value out of the
+  state, and Pulumi would not notice when it changes.
 - Function results are plain values. `getDiveEmbedSession` returns a credential
   in `session`, and `rowsJson` can hold sensitive rows. Wrap them with
   `pulumi.secret()` before exporting them or passing them to a resource.
 
 ## Failed updates
 
-Occasionally MotherDuck creates an object and a later step of the same operation
-fails, such as reading the object back. Terraform keeps such an object in its
-state. Pulumi does not record it, so the next `pulumi up` tries to create it again.
+Sometimes MotherDuck creates an object and a later step of the same operation
+fails, such as reading the object back. Pulumi records the object together with
+the error. The next `pulumi up` finishes it and does not create a second one. An
+update that fails halfway is recorded the same way.
 
-- An object identified by name then fails with an "already exists" error. Import
-  it, or drop it, and run the update again.
-- A Flight, Dive, or Guide can be created twice, because its name is not unique.
-  After a failed create, look for a copy in MotherDuck before running the update
-  again.
+- A `FlightRun` that fails is not recorded. The next update starts a new run.
+- If the connection drops before MotherDuck returns the ID of a new Flight, Dive,
+  or Guide, the provider cannot know whether it exists. Look for it in MotherDuck
+  before running the update again, because these names are not unique.
 
-Diagnostics come from the wrapped provider, so some messages name Terraform.
+## Changes made outside Pulumi
+
+`pulumi up` compares the program with the state and does not look at MotherDuck
+first. Run `pulumi up --refresh`, or `pulumi refresh`, when somebody may have
+changed an object in the MotherDuck UI or with SQL.
+
+## Timeouts
+
+`Database` and `Snapshot` support the `customTimeouts` resource option for
+`create`, `update`, and `delete`. The default is 30 minutes. Other resources
+ignore the option.
 
 ## Functions run during preview
 
@@ -80,5 +89,6 @@ Do not manage the same object from Terraform and Pulumi.
 - Ephemeral resources are not available. Use `getDiveEmbedSession` for Dive embed
   sessions. Create short-lived tokens with the
   [MotherDuck REST API](https://api.motherduck.com/docs/specs).
-- Set timeouts with the `timeouts` argument on `Database` and `Snapshot`, not with
-  the `customTimeouts` resource option.
+- `Database` and `Snapshot` take timeouts from the `customTimeouts` resource
+  option instead of a `timeouts` argument.
+- `Secret` has no write-only arguments. Use `params` or `flightParams`.
