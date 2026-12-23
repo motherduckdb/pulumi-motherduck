@@ -1,0 +1,19 @@
+version: 2
+updates:
+  # The Terraform provider pins the DuckDB client that MotherDuck accepts, so
+  # its dependencies follow it instead of moving on their own.
+  - package-ecosystem: gomod
+    # An update of the Terraform provider in the shim needs "make generate"
+    # before its checks pass. See CONTRIBUTING.md.
+    directories: [/provider, /provider/shim]
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3
+    ignore:
+      - dependency-name: "github.com/duckdb/*"
+      - dependency-name: "go.duckdb.org/*"
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 3

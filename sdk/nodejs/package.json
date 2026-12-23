@@ -1,0 +1,30 @@
+{
+    "name": "@motherduck/pulumi",
+    "version": "0.1.0",
+    "description": "A Pulumi package for creating and managing MotherDuck resources.",
+    "keywords": [
+        "pulumi",
+        "motherduck",
+        "duckdb",
+        "category/database"
+    ],
+    "homepage": "https://motherduck.com",
+    "repository": "https://github.com/motherduckdb/pulumi-motherduck",
+    "license": "Apache-2.0",
+    "scripts": {
+        "build": "tsc"
+    },
+    "dependencies": {
+        "@pulumi/pulumi": "^3.269.0"
+    },
+    "devDependencies": {
+        "@types/node": "^20",
+        "typescript": "^4.7.0"
+    },
+    "pulumi": {
+        "resource": true,
+        "name": "motherduck",
+        "version": "0.1.0",
+        "server": "github://api.github.com/motherduckdb/pulumi-motherduck"
+    }
+}

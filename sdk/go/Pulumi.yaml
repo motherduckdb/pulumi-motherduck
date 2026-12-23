@@ -1,0 +1,3 @@
+name: motherduck
+description: A Pulumi resource provider for motherduck.
+language: go

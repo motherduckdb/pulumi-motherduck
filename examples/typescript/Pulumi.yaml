@@ -1,0 +1,3 @@
+name: motherduck-typescript
+description: Create a MotherDuck database, schema, table, and view
+runtime: nodejs

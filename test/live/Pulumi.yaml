@@ -1,0 +1,61 @@
+# Program for scripts/test-live.sh, which changes the config between phases.
+name: motherduck-live
+runtime: yaml
+config:
+  name:
+    type: string
+  labelType:
+    type: string
+  viewLimit:
+    type: integer
+  secretVersion:
+    type: integer
+resources:
+  database:
+    type: motherduck:Database
+    properties:
+      name: ${name}
+  schema:
+    type: motherduck:Schema
+    properties:
+      database: ${database.name}
+      name: app
+  # No deleteBeforeReplace option here. The provider sets the order.
+  facts:
+    type: motherduck:Table
+    properties:
+      database: ${database.name}
+      schema: ${schema.name}
+      name: facts
+      columns:
+        id: INTEGER
+        label: ${labelType}
+  view:
+    type: motherduck:View
+    properties:
+      database: ${database.name}
+      schema: ${schema.name}
+      name: recent_facts
+      query: SELECT id FROM "${database.name}"."${schema.name}"."${facts.name}" LIMIT ${viewLimit}
+  secret:
+    type: motherduck:Secret
+    properties:
+      name: ${name}
+      type: s3
+      paramsWo:
+        key_id: AKIAPULUMILIVETEST
+        secret: pulumi-live-placeholder
+        region: us-east-1
+        scope: s3://pulumi-live-test/
+      paramsWoVersion: ${secretVersion}
+variables:
+  user:
+    fn::invoke:
+      function: motherduck:getCurrentUser
+      arguments: {}
+      return: value
+outputs:
+  databaseName: ${database.name}
+  labelType: ${facts.columns["label"]}
+  user:
+    fn::secret: ${user}

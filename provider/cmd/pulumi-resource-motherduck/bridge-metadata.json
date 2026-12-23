@@ -1,0 +1,489 @@
+{
+    "auto-aliasing": {
+        "resources": {
+            "motherduck_access_token": {
+                "current": "motherduck:index/accessToken:AccessToken"
+            },
+            "motherduck_database": {
+                "current": "motherduck:index/database:Database"
+            },
+            "motherduck_dive": {
+                "current": "motherduck:index/dive:Dive",
+                "fields": {
+                    "required_resources": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_dive_grant": {
+                "current": "motherduck:index/diveGrant:DiveGrant"
+            },
+            "motherduck_duckling_config": {
+                "current": "motherduck:index/ducklingConfig:DucklingConfig"
+            },
+            "motherduck_flight": {
+                "current": "motherduck:index/flight:Flight",
+                "fields": {
+                    "flight_secret_names": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_flight_from_github": {
+                "current": "motherduck:index/flightFromGithub:FlightFromGithub"
+            },
+            "motherduck_flight_grant": {
+                "current": "motherduck:index/flightGrant:FlightGrant"
+            },
+            "motherduck_flight_run": {
+                "current": "motherduck:index/flightRun:FlightRun"
+            },
+            "motherduck_guide": {
+                "current": "motherduck:index/guide:Guide",
+                "fields": {
+                    "references": {
+                        "maxItemsOne": false
+                    },
+                    "role_names": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_guide_grant": {
+                "current": "motherduck:index/guideGrant:GuideGrant"
+            },
+            "motherduck_role": {
+                "current": "motherduck:index/role:Role",
+                "fields": {
+                    "included_roles": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_role_grant": {
+                "current": "motherduck:index/roleGrant:RoleGrant"
+            },
+            "motherduck_schema": {
+                "current": "motherduck:index/schema:Schema"
+            },
+            "motherduck_secret": {
+                "current": "motherduck:index/secret:Secret"
+            },
+            "motherduck_service_account": {
+                "current": "motherduck:index/serviceAccount:ServiceAccount"
+            },
+            "motherduck_share": {
+                "current": "motherduck:index/share:Share",
+                "fields": {
+                    "include_pattern": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_share_grant": {
+                "current": "motherduck:index/shareGrant:ShareGrant"
+            },
+            "motherduck_share_secure_view": {
+                "current": "motherduck:index/shareSecureView:ShareSecureView",
+                "fields": {
+                    "columns": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_snapshot": {
+                "current": "motherduck:index/snapshot:Snapshot"
+            },
+            "motherduck_table": {
+                "current": "motherduck:index/table:Table",
+                "fields": {
+                    "column_order": {
+                        "maxItemsOne": false
+                    },
+                    "not_null": {
+                        "maxItemsOne": false
+                    },
+                    "primary_key": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_view": {
+                "current": "motherduck:index/view:View"
+            }
+        },
+        "datasources": {
+            "motherduck_active_accounts": {
+                "current": "motherduck:index/getActiveAccounts:getActiveAccounts",
+                "fields": {
+                    "accounts": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "ducklings": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "motherduck_agent_usage": {
+                "current": "motherduck:index/getAgentUsage:getAgentUsage",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_attached_databases": {
+                "current": "motherduck:index/getAttachedDatabases:getAttachedDatabases",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_buckets_for_secret": {
+                "current": "motherduck:index/getBucketsForSecret:getBucketsForSecret",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_compute_usage": {
+                "current": "motherduck:index/getComputeUsage:getComputeUsage",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_current_user": {
+                "current": "motherduck:index/getCurrentUser:getCurrentUser"
+            },
+            "motherduck_current_user_tokens": {
+                "current": "motherduck:index/getCurrentUserTokens:getCurrentUserTokens",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_database": {
+                "current": "motherduck:index/getDatabase:getDatabase"
+            },
+            "motherduck_database_snapshots": {
+                "current": "motherduck:index/getDatabaseSnapshots:getDatabaseSnapshots",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_databases": {
+                "current": "motherduck:index/getDatabases:getDatabases",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_dive": {
+                "current": "motherduck:index/getDive:getDive",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_dive_embed_session": {
+                "current": "motherduck:index/getDiveEmbedSession:getDiveEmbedSession",
+                "fields": {
+                    "required_resources": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_dive_grantees": {
+                "current": "motherduck:index/getDiveGrantees:getDiveGrantees",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_dive_versions": {
+                "current": "motherduck:index/getDiveVersions:getDiveVersions",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_dives": {
+                "current": "motherduck:index/getDives:getDives",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_files": {
+                "current": "motherduck:index/getFiles:getFiles",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_flight": {
+                "current": "motherduck:index/getFlight:getFlight",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_flight_grantees": {
+                "current": "motherduck:index/getFlightGrantees:getFlightGrantees",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_flight_logs": {
+                "current": "motherduck:index/getFlightLogs:getFlightLogs",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_flight_runs": {
+                "current": "motherduck:index/getFlightRuns:getFlightRuns",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_flight_usage": {
+                "current": "motherduck:index/getFlightUsage:getFlightUsage",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_flight_versions": {
+                "current": "motherduck:index/getFlightVersions:getFlightVersions",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_flights": {
+                "current": "motherduck:index/getFlights:getFlights",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_github_installations": {
+                "current": "motherduck:index/getGithubInstallations:getGithubInstallations",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_guide": {
+                "current": "motherduck:index/getGuide:getGuide",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_guide_grantees": {
+                "current": "motherduck:index/getGuideGrantees:getGuideGrantees",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_guide_versions": {
+                "current": "motherduck:index/getGuideVersions:getGuideVersions",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_guides": {
+                "current": "motherduck:index/getGuides:getGuides",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_live_duckling_size": {
+                "current": "motherduck:index/getLiveDucklingSize:getLiveDucklingSize"
+            },
+            "motherduck_owned_share": {
+                "current": "motherduck:index/getOwnedShare:getOwnedShare",
+                "fields": {
+                    "include_pattern": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_owned_shares": {
+                "current": "motherduck:index/getOwnedShares:getOwnedShares",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_role_members": {
+                "current": "motherduck:index/getRoleMembers:getRoleMembers",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_roles": {
+                "current": "motherduck:index/getRoles:getRoles",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_roles_for_role": {
+                "current": "motherduck:index/getRolesForRole:getRolesForRole",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_roles_for_user": {
+                "current": "motherduck:index/getRolesForUser:getRolesForUser",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_secret": {
+                "current": "motherduck:index/getSecret:getSecret"
+            },
+            "motherduck_secrets": {
+                "current": "motherduck:index/getSecrets:getSecrets",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_share": {
+                "current": "motherduck:index/getShare:getShare"
+            },
+            "motherduck_share_grants": {
+                "current": "motherduck:index/getShareGrants:getShareGrants",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_share_secure_views": {
+                "current": "motherduck:index/getShareSecureViews:getShareSecureViews",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_shared_with_me": {
+                "current": "motherduck:index/getSharedWithMe:getSharedWithMe",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_storage_info": {
+                "current": "motherduck:index/getStorageInfo:getStorageInfo",
+                "fields": {
+                    "rows": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_user_tokens": {
+                "current": "motherduck:index/getUserTokens:getUserTokens",
+                "fields": {
+                    "tokens": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
+            "motherduck_users": {
+                "current": "motherduck:index/getUsers:getUsers",
+                "fields": {
+                    "users": {
+                        "maxItemsOne": false,
+                        "elem": {
+                            "fields": {
+                                "roles": {
+                                    "maxItemsOne": false
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "motherduck_version": {
+                "current": "motherduck:index/getVersion:getVersion"
+            }
+        }
+    },
+    "auto-settings": {},
+    "default-resource-schema-fixups": {
+        "resources": {
+            "motherduck_access_token": {},
+            "motherduck_database": {},
+            "motherduck_dive": {},
+            "motherduck_dive_grant": {},
+            "motherduck_duckling_config": {},
+            "motherduck_flight": {},
+            "motherduck_flight_from_github": {},
+            "motherduck_flight_grant": {},
+            "motherduck_flight_run": {},
+            "motherduck_guide": {},
+            "motherduck_guide_grant": {},
+            "motherduck_role": {},
+            "motherduck_role_grant": {},
+            "motherduck_schema": {},
+            "motherduck_secret": {},
+            "motherduck_service_account": {},
+            "motherduck_share": {},
+            "motherduck_share_grant": {},
+            "motherduck_share_secure_view": {},
+            "motherduck_snapshot": {},
+            "motherduck_table": {},
+            "motherduck_view": {}
+        }
+    }
+}
