@@ -21,7 +21,7 @@ The provider is available in these languages:
 | Linux, amd64 and arm64 | glibc 2.34 or later, for example Debian 12, Ubuntu 22.04, or Amazon Linux 2023 |
 | macOS, amd64 and arm64 | macOS 13 or later |
 | Windows, amd64 | None |
-| Windows, arm64 | The amd64 plugin runs through the emulation of Windows 11 |
+| Windows, arm64 | Windows 11, which emulates the amd64 plugin. Python programs need the amd64 build of Python, because gRPC has no arm64 package |
 
 Alpine Linux is not supported.
 

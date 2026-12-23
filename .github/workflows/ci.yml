@@ -134,11 +134,14 @@ jobs:
         include:
           - runner: windows-2025
             java: temurin-11
-          # Runs the amd64 plugin through emulation. Java 11 has no build for it.
+          # Runs the amd64 plugin through emulation. Java 11 has no build for it,
+          # and Python has to be the amd64 build, because gRPC has no other.
           - runner: windows-11-arm
             java: temurin-21
+            python: "3.13"
     env:
       MISE_JAVA_VERSION: ${{ matrix.java }}
+      MISE_DISABLE_TOOLS: ${{ matrix.python && 'python' || '' }}
     defaults:
       run:
         shell: bash
@@ -148,7 +151,12 @@ jobs:
           persist-credentials: false
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
-          install_args: go node python dotnet java maven github:pulumi/pulumi
+          install_args: go node ${{ !matrix.python && 'python' || '' }} dotnet java maven github:pulumi/pulumi
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        if: matrix.python
+        with:
+          python-version: ${{ matrix.python }}
+          architecture: x64
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: sdks

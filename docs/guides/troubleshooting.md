@@ -24,6 +24,8 @@ creates no order. Use the output, `database: database.name`, instead of
 
 - On Alpine Linux, use a Debian or Ubuntu image. The plugin needs glibc 2.34.
 - On Windows, keep `duckdb.dll` in the same directory as the plugin.
+- On Windows on Arm, `pip install` can take very long or fail while it compiles
+  `grpcio`. Use the amd64 build of Python.
 - Behind a firewall, allow `extensions.duckdb.org` and `*.motherduck.com`. The
   plugin downloads the MotherDuck extension on first use.
 

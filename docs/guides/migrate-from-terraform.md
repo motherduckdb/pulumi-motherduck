@@ -58,7 +58,7 @@ differs from what exists, so fix the program first. Changes that are safe:
 - The `params` of a secret, because MotherDuck never returns secret values.
 
 Imported resources are protected, but the converted program does not set the
-`protect` option. Pulumi shows that as a change. Add the option to databases and
+`protect` option. The preview marks that with an open lock. Add the option to databases and
 service accounts, and let it go for the rest.
 
 Run `pulumi up` once. It also records the dependencies between resources, which
