@@ -7,9 +7,10 @@ set -euo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
 
 languages=("$@")
-[[ $# -gt 0 ]] || languages=(yaml typescript python go csharp)
+[[ $# -gt 0 ]] || languages=(yaml typescript python go csharp java)
 
-work="$(mktemp -d "${TMPDIR:-/tmp}/pulumi-motherduck-examples.XXXXXX")"
+work="$(temporary_directory examples)"
+root="$(native_path "${ROOT_DIR}")"
 trap 'rm -rf "${work}"' EXIT
 export MOTHERDUCK_TOKEN="not-a-token"
 unset MOTHERDUCK_ADMIN_TOKEN
@@ -18,21 +19,23 @@ unset MOTHERDUCK_ADMIN_TOKEN
 link_sdk() {
   case "$1" in
     typescript)
-      npm install --no-audit --no-fund "${ROOT_DIR}/sdk/nodejs/bin" >/dev/null
+      npm install --no-audit --no-fund "${root}/sdk/nodejs/bin" >/dev/null
       npx tsc
       ;;
     python)
       python3 -m venv venv
-      ./venv/bin/pip install -q "${ROOT_DIR}"/sdk/python/dist/*.whl
+      local bin=venv/bin
+      [[ -d "${bin}" ]] || bin=venv/Scripts
+      "./${bin}/python" -m pip install -q "${root}"/sdk/python/dist/*.whl
       ;;
     go)
-      go mod edit -replace "github.com/motherduckdb/pulumi-motherduck/sdk=${ROOT_DIR}/sdk"
+      go mod edit -replace "github.com/motherduckdb/pulumi-motherduck/sdk=${root}/sdk"
       go mod tidy
       ;;
     csharp)
       cat > nuget.config <<XML
 <configuration><packageSources>
-  <add key="local" value="${ROOT_DIR}/sdk/dotnet/bin/Release" />
+  <add key="local" value="${root}/sdk/dotnet/bin/Release" />
   <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
 </packageSources></configuration>
 XML
@@ -41,6 +44,21 @@ XML
       sed -i.bak "s/\(MotherDuckDB.MotherDuck\" Version=\"\)[^\"]*/\1[$(cat "${ROOT_DIR}/VERSION")]/" ./*.csproj
       # A rebuilt package keeps its version, so do not reuse a cached copy.
       export NUGET_PACKAGES="${work}/nuget"
+      ;;
+    java)
+      python3 - "$(cat "${ROOT_DIR}/VERSION")" <<'PY'
+import re, sys
+
+pom = open("pom.xml", encoding="utf-8").read()
+pattern = r"(<groupId>com.motherduck.pulumi</groupId>\s*<artifactId>motherduck</artifactId>\s*<version>)[^<]*"
+pom, count = re.subn(pattern, lambda match: match.group(1) + sys.argv[1], pom)
+assert count == 1, "pom.xml does not use the MotherDuck package"
+open("pom.xml", "w", encoding="utf-8").write(pom)
+PY
+      # Keep the local build out of ~/.m2.
+      cp -R "${ROOT_DIR}/sdk/java/build/repository" "${work}/maven"
+      export MAVEN_ARGS="-Dmaven.repo.local=${work}/maven"
+      mvn --quiet --batch-mode --no-transfer-progress compile
       ;;
   esac
 }

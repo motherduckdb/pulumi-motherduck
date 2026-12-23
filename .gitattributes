@@ -1,0 +1,3 @@
+# Git Bash on Windows runs the scripts, so keep LF everywhere.
+* text=auto eol=lf
+*.png binary

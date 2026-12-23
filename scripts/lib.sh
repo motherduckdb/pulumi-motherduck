@@ -3,6 +3,17 @@
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
+# native_path <path> prints a path that Windows programs understand. Git Bash
+# uses its own form. It is still needed for PATH.
+native_path() {
+  if command -v cygpath > /dev/null; then cygpath -m "$1"; else echo "$1"; fi
+}
+
+# temporary_directory <name>
+temporary_directory() {
+  native_path "$(mktemp -d "${TMPDIR:-/tmp}/pulumi-motherduck-$1.XXXXXX")"
+}
+
 # isolate_pulumi <dir> keeps the login, plugins, and state of a test run in
 # <dir>, away from the developer's own Pulumi setup.
 isolate_pulumi() {
