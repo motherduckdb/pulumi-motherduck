@@ -35,43 +35,6 @@ import * as utilities from "./utilities";
  * `flightParams` are still stored in Pulumi state and saved plans, so protect
  * both.
  *
- * ## Write-only arguments
- *
- * `paramsWo` and `flightParamsWo` are the write-only forms of `params` and
- * `flightParams`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. They take the
- * same keys as `params` and `flightParams`, and each cannot be combined with its
- * stored form.
- *
- * A change in a write-only value alone does not update the secret. Set
- * `paramsWoVersion` to a number and change it whenever the values change. That
- * change plans an in-place update, which writes the current values. To move an
- * existing secret, replace `params` with `paramsWo`, add `paramsWoVersion`,
- * and apply. The update rewrites the secret.
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as motherduck from "@motherduck/pulumi";
- *
- * const config = new pulumi.Config();
- * const awsAccessKeyId = config.require("awsAccessKeyId");
- * const awsSecretAccessKey = config.require("awsSecretAccessKey");
- * const s3 = new motherduck.Secret("s3", {
- *     name: "analytics_s3",
- *     type: "s3",
- *     paramsWo: {
- *         key_id: awsAccessKeyId,
- *         secret: awsSecretAccessKey,
- *         region: "us-east-1",
- *         scope: "s3://analytics-bucket/",
- *     },
- *     paramsWoVersion: 1,
- * });
- * ```
- *
- * Import recovers public metadata, not credential values. Supply the intended
- * secret body deliberately before a rotation or update. See
- * state and lifecycle.
- *
  * ## Flights secrets
  *
  * A `flights` secret holds key-value pairs that a Flight reads as environment
@@ -216,11 +179,6 @@ export class Secret extends pulumi.CustomResource {
      */
     declare public readonly flightParams: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * Write-only form of `flightParams`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `flightParams`, and requires `paramsWoVersion`.
-     */
-    declare public readonly flightParamsWo: pulumi.Output<{[key: string]: string} | undefined>;
-    /**
      * Secret name of at most 255 characters. MotherDuck ignores the case of ASCII letters in secret names, so changing only the case of ASCII letters updates the secret in place. Any other change, including the case of a non-ASCII letter such as `Ä`, names a different secret and replaces it.
      */
     declare public readonly name: pulumi.Output<string>;
@@ -228,15 +186,6 @@ export class Secret extends pulumi.CustomResource {
      * Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `flights` secrets, which use `flightParams`.
      */
     declare public readonly params: pulumi.Output<{[key: string]: string} | undefined>;
-    /**
-     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `paramsWoVersion`.
-     */
-    declare public readonly paramsWo: pulumi.Output<{[key: string]: string} | undefined>;
-    /**
-     * Version of the write-only values. A change in `paramsWo` or `flightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
-     */
-    declare public readonly paramsWoVersion: pulumi.Output<number | undefined>;
     /**
      * Secret scope reported by DuckDB.
      */
@@ -272,11 +221,8 @@ export class Secret extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as SecretState | undefined;
             resourceInputs["flightParams"] = state?.flightParams;
-            resourceInputs["flightParamsWo"] = state?.flightParamsWo;
             resourceInputs["name"] = state?.name;
             resourceInputs["params"] = state?.params;
-            resourceInputs["paramsWo"] = state?.paramsWo;
-            resourceInputs["paramsWoVersion"] = state?.paramsWoVersion;
             resourceInputs["scope"] = state?.scope;
             resourceInputs["secretProvider"] = state?.secretProvider;
             resourceInputs["secretSql"] = state?.secretSql;
@@ -291,11 +237,8 @@ export class Secret extends pulumi.CustomResource {
                 throw new Error("Missing required property 'type'");
             }
             resourceInputs["flightParams"] = args?.flightParams ? pulumi.secret(args.flightParams) : undefined;
-            resourceInputs["flightParamsWo"] = args?.flightParamsWo ? pulumi.secret(args.flightParamsWo) : undefined;
             resourceInputs["name"] = args?.name;
             resourceInputs["params"] = args?.params ? pulumi.secret(args.params) : undefined;
-            resourceInputs["paramsWo"] = args?.paramsWo ? pulumi.secret(args.paramsWo) : undefined;
-            resourceInputs["paramsWoVersion"] = args?.paramsWoVersion;
             resourceInputs["secretProvider"] = args?.secretProvider;
             resourceInputs["secretSql"] = args?.secretSql ? pulumi.secret(args.secretSql) : undefined;
             resourceInputs["type"] = args?.type;
@@ -303,7 +246,7 @@ export class Secret extends pulumi.CustomResource {
             resourceInputs["storage"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["flightParams", "flightParamsWo", "params", "paramsWo", "secretSql"] };
+        const secretOpts = { additionalSecretOutputs: ["flightParams", "params", "secretSql"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(Secret.__pulumiType, name, resourceInputs, opts);
     }
@@ -318,11 +261,6 @@ export interface SecretState {
      */
     flightParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * Write-only form of `flightParams`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `flightParams`, and requires `paramsWoVersion`.
-     */
-    flightParamsWo?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-    /**
      * Secret name of at most 255 characters. MotherDuck ignores the case of ASCII letters in secret names, so changing only the case of ASCII letters updates the secret in place. Any other change, including the case of a non-ASCII letter such as `Ä`, names a different secret and replaces it.
      */
     name?: pulumi.Input<string | undefined>;
@@ -330,15 +268,6 @@ export interface SecretState {
      * Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `flights` secrets, which use `flightParams`.
      */
     params?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-    /**
-     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `paramsWoVersion`.
-     */
-    paramsWo?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-    /**
-     * Version of the write-only values. A change in `paramsWo` or `flightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
-     */
-    paramsWoVersion?: pulumi.Input<number | undefined>;
     /**
      * Secret scope reported by DuckDB.
      */
@@ -370,11 +299,6 @@ export interface SecretArgs {
      */
     flightParams?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * Write-only form of `flightParams`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `flightParams`, and requires `paramsWoVersion`.
-     */
-    flightParamsWo?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-    /**
      * Secret name of at most 255 characters. MotherDuck ignores the case of ASCII letters in secret names, so changing only the case of ASCII letters updates the secret in place. Any other change, including the case of a non-ASCII letter such as `Ä`, names a different secret and replaces it.
      */
     name: pulumi.Input<string>;
@@ -382,15 +306,6 @@ export interface SecretArgs {
      * Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `flights` secrets, which use `flightParams`.
      */
     params?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-    /**
-     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `paramsWoVersion`.
-     */
-    paramsWo?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
-    /**
-     * Version of the write-only values. A change in `paramsWo` or `flightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
-     */
-    paramsWoVersion?: pulumi.Input<number | undefined>;
     /**
      * Optional DuckDB secret provider.
      */

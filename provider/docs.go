@@ -42,15 +42,7 @@ var docEdits = []docEdit{
 	{"dive_embed_session.md", "# Deprecated. This data source stores the session credential in Terraform\n# state. Use the motherduck_dive_embed_session ephemeral resource instead.\n", ""},
 	{"database.md", "`data.motherduck_database.warehouse.name`", "the `name` it returns"},
 	{"secret.md", "`data.motherduck_secret.catalog.name`", "the `name` it returns"},
-	{"secret.md", "## Keep values out of state\n\nWith Terraform 1.11 or later, set the values in `params_wo` or\n`flight_params_wo` instead. Terraform sends these write-only arguments to\nMotherDuck and stores them in neither the plan nor the state.", "## Write-only arguments\n\n`params_wo` and `flight_params_wo` are the write-only forms of `params` and\n`flight_params`. " + writeOnlyNote},
-	{"secret.md", "Terraform cannot detect a change in a value it does not store. Set", "A change in a write-only value alone does not update the secret. Set"},
-	{"secret.md", "The update rewrites the secret and removes the values from state.\nEarlier state versions kept by the backend still contain them.", "The update rewrites the secret."},
-	{"secret.md", "  # Not stored in the plan or the state. Requires Terraform 1.11 or later.\n", ""},
 }
-
-// writeOnlyNote corrects the upstream claim that write-only values stay out of
-// the state. The Pulumi engine records every input, encrypted when secret.
-const writeOnlyNote = "Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets."
 
 // propertyEdit rewrites a description that comes from the upstream schema
 // rather than from a documentation page. By then the bridge has expanded names
@@ -63,16 +55,6 @@ type propertyEdit struct {
 
 // propertyEdits must all match, like docEdits.
 var propertyEdits = []propertyEdit{
-	{
-		"motherduck:index/secret:Secret",
-		regexp.MustCompile(`Terraform sends the values to MotherDuck and stores them in neither the plan nor the state\. Requires Terraform 1\.11 or later\.`),
-		writeOnlyNote,
-	},
-	{
-		"motherduck:index/secret:Secret",
-		regexp.MustCompile(`Terraform cannot detect a change in (.*?) because it does not store them, so change`),
-		"A change in ${1} alone does not update the secret, so change",
-	},
 	{
 		"motherduck:index/flightRun:FlightRun",
 		regexp.MustCompile(`To gate them on success, add a .*? to each dependent resource that checks .*?\.(\s|$)`),
@@ -98,6 +80,9 @@ func newDocsEditor() *docsEditor {
 // resources, so the function is the supported way to create a session.
 var migrationSection = regexp.MustCompile(`(?s)## Migrating to the ephemeral resource\n.*?(## Example Usage)`)
 
+// writeOnlySection describes arguments that this package omits.
+var writeOnlySection = regexp.MustCompile(`(?s)## Keep values out of state\n.*?\n(## )`)
+
 func (d *docsEditor) editRules(defaults []tfbridge.DocsEdit) []tfbridge.DocsEdit {
 	return append([]tfbridge.DocsEdit{{
 		Path: "*",
@@ -110,6 +95,7 @@ func (d *docsEditor) editRules(defaults []tfbridge.DocsEdit) []tfbridge.DocsEdit
 					d.applied[i] = true
 				}
 			}
+			content = writeOnlySection.ReplaceAll(content, []byte("$1"))
 			return migrationSection.ReplaceAll(content, []byte("$1")), nil
 		},
 	}}, defaults...)

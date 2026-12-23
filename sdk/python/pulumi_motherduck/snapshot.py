@@ -13,8 +13,6 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from . import _utilities
-from . import outputs
-from ._inputs import *
 
 __all__ = ['SnapshotArgs', 'Snapshot']
 
@@ -22,19 +20,15 @@ __all__ = ['SnapshotArgs', 'Snapshot']
 class SnapshotArgs:
     def __init__(__self__, *,
                  database: pulumi.Input[_builtins.str],
-                 name: pulumi.Input[_builtins.str],
-                 timeouts: pulumi.Input[Optional['SnapshotTimeoutsArgs']] = None):
+                 name: pulumi.Input[_builtins.str]):
         """
         The set of arguments for constructing a Snapshot resource.
 
         :param pulumi.Input[_builtins.str] database: Database to snapshot. Changing only the letter case updates state in place.
         :param pulumi.Input[_builtins.str] name: Snapshot name.
-        :param pulumi.Input['SnapshotTimeoutsArgs'] timeouts: Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
         """
         pulumi.set(__self__, "database", database)
         pulumi.set(__self__, "name", name)
-        if timeouts is not None:
-            pulumi.set(__self__, "timeouts", timeouts)
 
     @_builtins.property
     @pulumi.getter
@@ -60,33 +54,19 @@ class SnapshotArgs:
     def name(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "name", value)
 
-    @_builtins.property
-    @pulumi.getter
-    def timeouts(self) -> pulumi.Input[Optional['SnapshotTimeoutsArgs']]:
-        """
-        Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-        """
-        return pulumi.get(self, "timeouts")
-
-    @timeouts.setter
-    def timeouts(self, value: pulumi.Input[Optional['SnapshotTimeoutsArgs']]):
-        pulumi.set(self, "timeouts", value)
-
 
 @pulumi.input_type
 class _SnapshotState:
     def __init__(__self__, *,
                  created_ts: pulumi.Input[Optional[_builtins.str]] = None,
                  database: pulumi.Input[Optional[_builtins.str]] = None,
-                 name: pulumi.Input[Optional[_builtins.str]] = None,
-                 timeouts: pulumi.Input[Optional['SnapshotTimeoutsArgs']] = None):
+                 name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Snapshot resources.
 
         :param pulumi.Input[_builtins.str] created_ts: Snapshot creation timestamp reported by MotherDuck.
         :param pulumi.Input[_builtins.str] database: Database to snapshot. Changing only the letter case updates state in place.
         :param pulumi.Input[_builtins.str] name: Snapshot name.
-        :param pulumi.Input['SnapshotTimeoutsArgs'] timeouts: Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
         """
         if created_ts is not None:
             pulumi.set(__self__, "created_ts", created_ts)
@@ -94,8 +74,6 @@ class _SnapshotState:
             pulumi.set(__self__, "database", database)
         if name is not None:
             pulumi.set(__self__, "name", name)
-        if timeouts is not None:
-            pulumi.set(__self__, "timeouts", timeouts)
 
     @_builtins.property
     @pulumi.getter(name="createdTs")
@@ -133,18 +111,6 @@ class _SnapshotState:
     def name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "name", value)
 
-    @_builtins.property
-    @pulumi.getter
-    def timeouts(self) -> pulumi.Input[Optional['SnapshotTimeoutsArgs']]:
-        """
-        Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-        """
-        return pulumi.get(self, "timeouts")
-
-    @timeouts.setter
-    def timeouts(self, value: pulumi.Input[Optional['SnapshotTimeoutsArgs']]):
-        pulumi.set(self, "timeouts", value)
-
 
 @pulumi.type_token("motherduck:index/snapshot:Snapshot")
 class Snapshot(pulumi.CustomResource):
@@ -154,7 +120,6 @@ class Snapshot(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  database: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 timeouts: pulumi.Input[Optional[Union['SnapshotTimeoutsArgs', 'SnapshotTimeoutsArgsDict', 'outputs.SnapshotTimeouts']]] = None,
                  __props__=None):
         """
         Create a named snapshot of an existing database. A named snapshot is a recovery
@@ -224,7 +189,6 @@ class Snapshot(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] database: Database to snapshot. Changing only the letter case updates state in place.
         :param pulumi.Input[_builtins.str] name: Snapshot name.
-        :param pulumi.Input[Union['SnapshotTimeoutsArgs', 'SnapshotTimeoutsArgsDict', 'outputs.SnapshotTimeouts']] timeouts: Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
         """
         ...
     @overload
@@ -313,7 +277,6 @@ class Snapshot(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  database: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
-                 timeouts: pulumi.Input[Optional[Union['SnapshotTimeoutsArgs', 'SnapshotTimeoutsArgsDict', 'outputs.SnapshotTimeouts']]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
         if not isinstance(opts, pulumi.ResourceOptions):
@@ -329,7 +292,6 @@ class Snapshot(pulumi.CustomResource):
             if name is None and not opts.urn:
                 raise TypeError("Missing required property 'name'")
             __props__.__dict__["name"] = name
-            __props__.__dict__["timeouts"] = timeouts
             __props__.__dict__["created_ts"] = None
         super(Snapshot, __self__).__init__(
             'motherduck:index/snapshot:Snapshot',
@@ -343,8 +305,7 @@ class Snapshot(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             created_ts: pulumi.Input[Optional[_builtins.str]] = None,
             database: pulumi.Input[Optional[_builtins.str]] = None,
-            name: pulumi.Input[Optional[_builtins.str]] = None,
-            timeouts: pulumi.Input[Optional[Union['SnapshotTimeoutsArgs', 'SnapshotTimeoutsArgsDict', 'outputs.SnapshotTimeouts']]] = None) -> 'Snapshot':
+            name: pulumi.Input[Optional[_builtins.str]] = None) -> 'Snapshot':
         """
         Get an existing Snapshot resource's state with the given name, id, and optional extra
         properties used to qualify the lookup.
@@ -355,7 +316,6 @@ class Snapshot(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] created_ts: Snapshot creation timestamp reported by MotherDuck.
         :param pulumi.Input[_builtins.str] database: Database to snapshot. Changing only the letter case updates state in place.
         :param pulumi.Input[_builtins.str] name: Snapshot name.
-        :param pulumi.Input[Union['SnapshotTimeoutsArgs', 'SnapshotTimeoutsArgsDict', 'outputs.SnapshotTimeouts']] timeouts: Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -364,7 +324,6 @@ class Snapshot(pulumi.CustomResource):
         __props__.__dict__["created_ts"] = created_ts
         __props__.__dict__["database"] = database
         __props__.__dict__["name"] = name
-        __props__.__dict__["timeouts"] = timeouts
         return Snapshot(resource_name, opts=opts, __props__=__props__)
 
     @staticmethod
@@ -372,13 +331,11 @@ class Snapshot(pulumi.CustomResource):
             opts: Optional[pulumi.ResourceOptions] = None,
             created_ts: pulumi.Input[Optional[_builtins.str]] = None,
             database: pulumi.Input[Optional[_builtins.str]] = None,
-            name: pulumi.Input[Optional[_builtins.str]] = None,
-            timeouts: pulumi.Input[Optional[Union['SnapshotTimeoutsArgs', 'SnapshotTimeoutsArgsDict', 'outputs.SnapshotTimeouts']]] = None) -> pulumi.Output[bool]:
+            name: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["createdTs"] = created_ts
         __props__["database"] = database
         __props__["name"] = name
-        __props__["timeouts"] = timeouts
         return pulumi.runtime.exists_resource(None, 'motherduck:index/snapshot:Snapshot', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
@@ -404,12 +361,4 @@ class Snapshot(pulumi.CustomResource):
         Snapshot name.
         """
         return pulumi.get(self, "name")
-
-    @_builtins.property
-    @pulumi.getter
-    def timeouts(self) -> pulumi.Output[Optional['outputs.SnapshotTimeouts']]:
-        """
-        Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-        """
-        return pulumi.get(self, "timeouts")
 

@@ -22,10 +22,7 @@ class SecretArgs:
                  name: pulumi.Input[_builtins.str],
                  type: pulumi.Input[_builtins.str],
                  flight_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 flight_params_wo: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 params_wo: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 params_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  secret_provider: pulumi.Input[Optional[_builtins.str]] = None,
                  secret_sql: pulumi.Input[Optional[_builtins.str]] = None):
         """
@@ -34,12 +31,7 @@ class SecretArgs:
         :param pulumi.Input[_builtins.str] name: Secret name of at most 255 characters. MotherDuck ignores the case of ASCII letters in secret names, so changing only the case of ASCII letters updates the secret in place. Any other change, including the case of a non-ASCII letter such as `Ä`, names a different secret and replaces it.
         :param pulumi.Input[_builtins.str] type: DuckDB secret type, such as `s3`, or `flights` for a secret that Flights read as environment variables.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] flight_params: Sensitive key and value pairs of a `flights` secret, sent as `PARAMS MAP {...}`. Required when `type = "flights"` unless `secret_sql` supplies `PARAMS`, and only valid for that type. A Flight that attaches the secret receives each pair as the environment variables `<key>` and `<secret name>_<key>`. MotherDuck redacts the values on read, so import cannot recover them.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] flight_params_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               Write-only form of `flight_params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `flight_params`, and requires `params_wo_version`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] params: Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `flights` secrets, which use `flight_params`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] params_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `params_wo_version`.
-        :param pulumi.Input[_builtins.int] params_wo_version: Version of the write-only values. A change in `params_wo` or `flight_params_wo` alone does not update the secret, so change this number to write new values to MotherDuck.
         :param pulumi.Input[_builtins.str] secret_provider: Optional DuckDB secret provider.
         :param pulumi.Input[_builtins.str] secret_sql: Optional raw secret body entries, for advanced provider-specific clauses. Values are inserted inside the CREATE SECRET parentheses after TYPE/PROVIDER.
         """
@@ -47,14 +39,8 @@ class SecretArgs:
         pulumi.set(__self__, "type", type)
         if flight_params is not None:
             pulumi.set(__self__, "flight_params", flight_params)
-        if flight_params_wo is not None:
-            pulumi.set(__self__, "flight_params_wo", flight_params_wo)
         if params is not None:
             pulumi.set(__self__, "params", params)
-        if params_wo is not None:
-            pulumi.set(__self__, "params_wo", params_wo)
-        if params_wo_version is not None:
-            pulumi.set(__self__, "params_wo_version", params_wo_version)
         if secret_provider is not None:
             pulumi.set(__self__, "secret_provider", secret_provider)
         if secret_sql is not None:
@@ -97,19 +83,6 @@ class SecretArgs:
         pulumi.set(self, "flight_params", value)
 
     @_builtins.property
-    @pulumi.getter(name="flightParamsWo")
-    def flight_params_wo(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        Write-only form of `flight_params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `flight_params`, and requires `params_wo_version`.
-        """
-        return pulumi.get(self, "flight_params_wo")
-
-    @flight_params_wo.setter
-    def flight_params_wo(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "flight_params_wo", value)
-
-    @_builtins.property
     @pulumi.getter
     def params(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
@@ -120,31 +93,6 @@ class SecretArgs:
     @params.setter
     def params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "params", value)
-
-    @_builtins.property
-    @pulumi.getter(name="paramsWo")
-    def params_wo(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `params_wo_version`.
-        """
-        return pulumi.get(self, "params_wo")
-
-    @params_wo.setter
-    def params_wo(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "params_wo", value)
-
-    @_builtins.property
-    @pulumi.getter(name="paramsWoVersion")
-    def params_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
-        """
-        Version of the write-only values. A change in `params_wo` or `flight_params_wo` alone does not update the secret, so change this number to write new values to MotherDuck.
-        """
-        return pulumi.get(self, "params_wo_version")
-
-    @params_wo_version.setter
-    def params_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
-        pulumi.set(self, "params_wo_version", value)
 
     @_builtins.property
     @pulumi.getter(name="secretProvider")
@@ -175,11 +123,8 @@ class SecretArgs:
 class _SecretState:
     def __init__(__self__, *,
                  flight_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 flight_params_wo: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 params_wo: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 params_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  scope: pulumi.Input[Optional[_builtins.str]] = None,
                  secret_provider: pulumi.Input[Optional[_builtins.str]] = None,
                  secret_sql: pulumi.Input[Optional[_builtins.str]] = None,
@@ -189,13 +134,8 @@ class _SecretState:
         Input properties used for looking up and filtering Secret resources.
 
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] flight_params: Sensitive key and value pairs of a `flights` secret, sent as `PARAMS MAP {...}`. Required when `type = "flights"` unless `secret_sql` supplies `PARAMS`, and only valid for that type. A Flight that attaches the secret receives each pair as the environment variables `<key>` and `<secret name>_<key>`. MotherDuck redacts the values on read, so import cannot recover them.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] flight_params_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               Write-only form of `flight_params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `flight_params`, and requires `params_wo_version`.
         :param pulumi.Input[_builtins.str] name: Secret name of at most 255 characters. MotherDuck ignores the case of ASCII letters in secret names, so changing only the case of ASCII letters updates the secret in place. Any other change, including the case of a non-ASCII letter such as `Ä`, names a different secret and replaces it.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] params: Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `flights` secrets, which use `flight_params`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] params_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `params_wo_version`.
-        :param pulumi.Input[_builtins.int] params_wo_version: Version of the write-only values. A change in `params_wo` or `flight_params_wo` alone does not update the secret, so change this number to write new values to MotherDuck.
         :param pulumi.Input[_builtins.str] scope: Secret scope reported by DuckDB.
         :param pulumi.Input[_builtins.str] secret_provider: Optional DuckDB secret provider.
         :param pulumi.Input[_builtins.str] secret_sql: Optional raw secret body entries, for advanced provider-specific clauses. Values are inserted inside the CREATE SECRET parentheses after TYPE/PROVIDER.
@@ -204,16 +144,10 @@ class _SecretState:
         """
         if flight_params is not None:
             pulumi.set(__self__, "flight_params", flight_params)
-        if flight_params_wo is not None:
-            pulumi.set(__self__, "flight_params_wo", flight_params_wo)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if params is not None:
             pulumi.set(__self__, "params", params)
-        if params_wo is not None:
-            pulumi.set(__self__, "params_wo", params_wo)
-        if params_wo_version is not None:
-            pulumi.set(__self__, "params_wo_version", params_wo_version)
         if scope is not None:
             pulumi.set(__self__, "scope", scope)
         if secret_provider is not None:
@@ -238,19 +172,6 @@ class _SecretState:
         pulumi.set(self, "flight_params", value)
 
     @_builtins.property
-    @pulumi.getter(name="flightParamsWo")
-    def flight_params_wo(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        Write-only form of `flight_params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `flight_params`, and requires `params_wo_version`.
-        """
-        return pulumi.get(self, "flight_params_wo")
-
-    @flight_params_wo.setter
-    def flight_params_wo(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "flight_params_wo", value)
-
-    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -273,31 +194,6 @@ class _SecretState:
     @params.setter
     def params(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "params", value)
-
-    @_builtins.property
-    @pulumi.getter(name="paramsWo")
-    def params_wo(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
-        """
-        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `params_wo_version`.
-        """
-        return pulumi.get(self, "params_wo")
-
-    @params_wo.setter
-    def params_wo(self, value: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]):
-        pulumi.set(self, "params_wo", value)
-
-    @_builtins.property
-    @pulumi.getter(name="paramsWoVersion")
-    def params_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
-        """
-        Version of the write-only values. A change in `params_wo` or `flight_params_wo` alone does not update the secret, so change this number to write new values to MotherDuck.
-        """
-        return pulumi.get(self, "params_wo_version")
-
-    @params_wo_version.setter
-    def params_wo_version(self, value: pulumi.Input[Optional[_builtins.int]]):
-        pulumi.set(self, "params_wo_version", value)
 
     @_builtins.property
     @pulumi.getter
@@ -367,11 +263,8 @@ class Secret(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  flight_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 flight_params_wo: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 params_wo: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 params_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  secret_provider: pulumi.Input[Optional[_builtins.str]] = None,
                  secret_sql: pulumi.Input[Optional[_builtins.str]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -406,42 +299,6 @@ class Secret(pulumi.CustomResource):
         MotherDuck redacts secret values on reads. Values set in `params` and
         `flight_params` are still stored in Pulumi state and saved plans, so protect
         both.
-
-        ## Write-only arguments
-
-        `params_wo` and `flight_params_wo` are the write-only forms of `params` and
-        `flight_params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. They take the
-        same keys as `params` and `flight_params`, and each cannot be combined with its
-        stored form.
-
-        A change in a write-only value alone does not update the secret. Set
-        `params_wo_version` to a number and change it whenever the values change. That
-        change plans an in-place update, which writes the current values. To move an
-        existing secret, replace `params` with `params_wo`, add `params_wo_version`,
-        and apply. The update rewrites the secret.
-
-        ```python
-        import pulumi
-        import pulumi_motherduck as motherduck
-
-        config = pulumi.Config()
-        aws_access_key_id = config.require("awsAccessKeyId")
-        aws_secret_access_key = config.require("awsSecretAccessKey")
-        s3 = motherduck.Secret("s3",
-            name="analytics_s3",
-            type="s3",
-            params_wo={
-                "key_id": aws_access_key_id,
-                "secret": aws_secret_access_key,
-                "region": "us-east-1",
-                "scope": "s3://analytics-bucket/",
-            },
-            params_wo_version=1)
-        ```
-
-        Import recovers public metadata, not credential values. Supply the intended
-        secret body deliberately before a rotation or update. See
-        state and lifecycle.
 
         ## Flights secrets
 
@@ -543,13 +400,8 @@ class Secret(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] flight_params: Sensitive key and value pairs of a `flights` secret, sent as `PARAMS MAP {...}`. Required when `type = "flights"` unless `secret_sql` supplies `PARAMS`, and only valid for that type. A Flight that attaches the secret receives each pair as the environment variables `<key>` and `<secret name>_<key>`. MotherDuck redacts the values on read, so import cannot recover them.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] flight_params_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               Write-only form of `flight_params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `flight_params`, and requires `params_wo_version`.
         :param pulumi.Input[_builtins.str] name: Secret name of at most 255 characters. MotherDuck ignores the case of ASCII letters in secret names, so changing only the case of ASCII letters updates the secret in place. Any other change, including the case of a non-ASCII letter such as `Ä`, names a different secret and replaces it.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] params: Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `flights` secrets, which use `flight_params`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] params_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `params_wo_version`.
-        :param pulumi.Input[_builtins.int] params_wo_version: Version of the write-only values. A change in `params_wo` or `flight_params_wo` alone does not update the secret, so change this number to write new values to MotherDuck.
         :param pulumi.Input[_builtins.str] secret_provider: Optional DuckDB secret provider.
         :param pulumi.Input[_builtins.str] secret_sql: Optional raw secret body entries, for advanced provider-specific clauses. Values are inserted inside the CREATE SECRET parentheses after TYPE/PROVIDER.
         :param pulumi.Input[_builtins.str] type: DuckDB secret type, such as `s3`, or `flights` for a secret that Flights read as environment variables.
@@ -590,42 +442,6 @@ class Secret(pulumi.CustomResource):
         MotherDuck redacts secret values on reads. Values set in `params` and
         `flight_params` are still stored in Pulumi state and saved plans, so protect
         both.
-
-        ## Write-only arguments
-
-        `params_wo` and `flight_params_wo` are the write-only forms of `params` and
-        `flight_params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. They take the
-        same keys as `params` and `flight_params`, and each cannot be combined with its
-        stored form.
-
-        A change in a write-only value alone does not update the secret. Set
-        `params_wo_version` to a number and change it whenever the values change. That
-        change plans an in-place update, which writes the current values. To move an
-        existing secret, replace `params` with `params_wo`, add `params_wo_version`,
-        and apply. The update rewrites the secret.
-
-        ```python
-        import pulumi
-        import pulumi_motherduck as motherduck
-
-        config = pulumi.Config()
-        aws_access_key_id = config.require("awsAccessKeyId")
-        aws_secret_access_key = config.require("awsSecretAccessKey")
-        s3 = motherduck.Secret("s3",
-            name="analytics_s3",
-            type="s3",
-            params_wo={
-                "key_id": aws_access_key_id,
-                "secret": aws_secret_access_key,
-                "region": "us-east-1",
-                "scope": "s3://analytics-bucket/",
-            },
-            params_wo_version=1)
-        ```
-
-        Import recovers public metadata, not credential values. Supply the intended
-        secret body deliberately before a rotation or update. See
-        state and lifecycle.
 
         ## Flights secrets
 
@@ -740,11 +556,8 @@ class Secret(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  flight_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 flight_params_wo: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 params_wo: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-                 params_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
                  secret_provider: pulumi.Input[Optional[_builtins.str]] = None,
                  secret_sql: pulumi.Input[Optional[_builtins.str]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -758,13 +571,10 @@ class Secret(pulumi.CustomResource):
             __props__ = SecretArgs.__new__(SecretArgs)
 
             __props__.__dict__["flight_params"] = None if flight_params is None else pulumi.Output.secret(flight_params)
-            __props__.__dict__["flight_params_wo"] = None if flight_params_wo is None else pulumi.Output.secret(flight_params_wo)
             if name is None and not opts.urn:
                 raise TypeError("Missing required property 'name'")
             __props__.__dict__["name"] = name
             __props__.__dict__["params"] = None if params is None else pulumi.Output.secret(params)
-            __props__.__dict__["params_wo"] = None if params_wo is None else pulumi.Output.secret(params_wo)
-            __props__.__dict__["params_wo_version"] = params_wo_version
             __props__.__dict__["secret_provider"] = secret_provider
             __props__.__dict__["secret_sql"] = None if secret_sql is None else pulumi.Output.secret(secret_sql)
             if type is None and not opts.urn:
@@ -772,7 +582,7 @@ class Secret(pulumi.CustomResource):
             __props__.__dict__["type"] = type
             __props__.__dict__["scope"] = None
             __props__.__dict__["storage"] = None
-        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["flightParams", "flightParamsWo", "params", "paramsWo", "secretSql"])
+        secret_opts = pulumi.ResourceOptions(additional_secret_outputs=["flightParams", "params", "secretSql"])
         opts = pulumi.ResourceOptions.merge(opts, secret_opts)
         super(Secret, __self__).__init__(
             'motherduck:index/secret:Secret',
@@ -785,11 +595,8 @@ class Secret(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             flight_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            flight_params_wo: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            params_wo: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            params_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             scope: pulumi.Input[Optional[_builtins.str]] = None,
             secret_provider: pulumi.Input[Optional[_builtins.str]] = None,
             secret_sql: pulumi.Input[Optional[_builtins.str]] = None,
@@ -803,13 +610,8 @@ class Secret(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] flight_params: Sensitive key and value pairs of a `flights` secret, sent as `PARAMS MAP {...}`. Required when `type = "flights"` unless `secret_sql` supplies `PARAMS`, and only valid for that type. A Flight that attaches the secret receives each pair as the environment variables `<key>` and `<secret name>_<key>`. MotherDuck redacts the values on read, so import cannot recover them.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] flight_params_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               Write-only form of `flight_params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `flight_params`, and requires `params_wo_version`.
         :param pulumi.Input[_builtins.str] name: Secret name of at most 255 characters. MotherDuck ignores the case of ASCII letters in secret names, so changing only the case of ASCII letters updates the secret in place. Any other change, including the case of a non-ASCII letter such as `Ä`, names a different secret and replaces it.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] params: Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `flights` secrets, which use `flight_params`.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] params_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-               Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `params_wo_version`.
-        :param pulumi.Input[_builtins.int] params_wo_version: Version of the write-only values. A change in `params_wo` or `flight_params_wo` alone does not update the secret, so change this number to write new values to MotherDuck.
         :param pulumi.Input[_builtins.str] scope: Secret scope reported by DuckDB.
         :param pulumi.Input[_builtins.str] secret_provider: Optional DuckDB secret provider.
         :param pulumi.Input[_builtins.str] secret_sql: Optional raw secret body entries, for advanced provider-specific clauses. Values are inserted inside the CREATE SECRET parentheses after TYPE/PROVIDER.
@@ -821,11 +623,8 @@ class Secret(pulumi.CustomResource):
         __props__ = _SecretState.__new__(_SecretState)
 
         __props__.__dict__["flight_params"] = flight_params
-        __props__.__dict__["flight_params_wo"] = flight_params_wo
         __props__.__dict__["name"] = name
         __props__.__dict__["params"] = params
-        __props__.__dict__["params_wo"] = params_wo
-        __props__.__dict__["params_wo_version"] = params_wo_version
         __props__.__dict__["scope"] = scope
         __props__.__dict__["secret_provider"] = secret_provider
         __props__.__dict__["secret_sql"] = secret_sql
@@ -837,11 +636,8 @@ class Secret(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             flight_params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            flight_params_wo: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             params: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            params_wo: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
-            params_wo_version: pulumi.Input[Optional[_builtins.int]] = None,
             scope: pulumi.Input[Optional[_builtins.str]] = None,
             secret_provider: pulumi.Input[Optional[_builtins.str]] = None,
             secret_sql: pulumi.Input[Optional[_builtins.str]] = None,
@@ -849,11 +645,8 @@ class Secret(pulumi.CustomResource):
             type: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["flightParams"] = flight_params
-        __props__["flightParamsWo"] = flight_params_wo
         __props__["name"] = name
         __props__["params"] = params
-        __props__["paramsWo"] = params_wo
-        __props__["paramsWoVersion"] = params_wo_version
         __props__["scope"] = scope
         __props__["secretProvider"] = secret_provider
         __props__["secretSql"] = secret_sql
@@ -870,15 +663,6 @@ class Secret(pulumi.CustomResource):
         return pulumi.get(self, "flight_params")
 
     @_builtins.property
-    @pulumi.getter(name="flightParamsWo")
-    def flight_params_wo(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
-        """
-        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        Write-only form of `flight_params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `flight_params`, and requires `params_wo_version`.
-        """
-        return pulumi.get(self, "flight_params_wo")
-
-    @_builtins.property
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
@@ -893,23 +677,6 @@ class Secret(pulumi.CustomResource):
         Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `flights` secrets, which use `flight_params`.
         """
         return pulumi.get(self, "params")
-
-    @_builtins.property
-    @pulumi.getter(name="paramsWo")
-    def params_wo(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
-        """
-        **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        Write-only form of `params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `params`, and requires `params_wo_version`.
-        """
-        return pulumi.get(self, "params_wo")
-
-    @_builtins.property
-    @pulumi.getter(name="paramsWoVersion")
-    def params_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
-        """
-        Version of the write-only values. A change in `params_wo` or `flight_params_wo` alone does not update the secret, so change this number to write new values to MotherDuck.
-        """
-        return pulumi.get(self, "params_wo_version")
 
     @_builtins.property
     @pulumi.getter

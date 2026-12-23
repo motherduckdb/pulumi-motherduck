@@ -9,7 +9,9 @@ commands, and the upgrade and release steps.
   except `sdk/go.mod`. Change `provider/`, run `make generate`, and commit the
   result.
 - Resource behavior belongs in `terraform-provider-motherduck`. Do not
-  reimplement or patch it here.
+  reimplement or patch it here. `provider/server.go` and `provider/messages.go`
+  only close gaps between the bridge and Pulumi: failed creates, timeouts, and
+  Terraform wording in messages.
 - `provider/shim` must keep its module path under
   `github.com/motherduckdb/terraform-provider-motherduck`. Go rejects the
   `internal/` import otherwise.

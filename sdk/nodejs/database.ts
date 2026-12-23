@@ -211,10 +211,6 @@ export class Database extends pulumi.CustomResource {
      */
     declare public readonly snapshotRetentionDays: pulumi.Output<number>;
     /**
-     * Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-     */
-    declare public readonly timeouts: pulumi.Output<outputs.DatabaseTimeouts | undefined>;
-    /**
      * Whether to create the database as transient. Omit for the MotherDuck default.
      */
     declare public readonly transient: pulumi.Output<boolean>;
@@ -244,7 +240,6 @@ export class Database extends pulumi.CustomResource {
             resourceInputs["iceberg"] = state?.iceberg;
             resourceInputs["name"] = state?.name;
             resourceInputs["snapshotRetentionDays"] = state?.snapshotRetentionDays;
-            resourceInputs["timeouts"] = state?.timeouts;
             resourceInputs["transient"] = state?.transient;
             resourceInputs["uuid"] = state?.uuid;
         } else {
@@ -259,7 +254,6 @@ export class Database extends pulumi.CustomResource {
             resourceInputs["iceberg"] = args?.iceberg;
             resourceInputs["name"] = args?.name;
             resourceInputs["snapshotRetentionDays"] = args?.snapshotRetentionDays;
-            resourceInputs["timeouts"] = args?.timeouts;
             resourceInputs["transient"] = args?.transient;
             resourceInputs["createdTs"] = undefined /*out*/;
             resourceInputs["uuid"] = undefined /*out*/;
@@ -306,10 +300,6 @@ export interface DatabaseState {
      */
     snapshotRetentionDays?: pulumi.Input<number | undefined>;
     /**
-     * Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-     */
-    timeouts?: pulumi.Input<inputs.DatabaseTimeouts | undefined>;
-    /**
      * Whether to create the database as transient. Omit for the MotherDuck default.
      */
     transient?: pulumi.Input<boolean | undefined>;
@@ -351,10 +341,6 @@ export interface DatabaseArgs {
      * Historical snapshot retention in days. Must be nonnegative. MotherDuck enforces any account-specific upper bound.
      */
     snapshotRetentionDays?: pulumi.Input<number | undefined>;
-    /**
-     * Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-     */
-    timeouts?: pulumi.Input<inputs.DatabaseTimeouts | undefined>;
     /**
      * Whether to create the database as transient. Omit for the MotherDuck default.
      */

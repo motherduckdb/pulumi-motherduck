@@ -103,8 +103,6 @@ type Snapshot struct {
 	Database pulumi.StringOutput `pulumi:"database"`
 	// Snapshot name.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-	Timeouts SnapshotTimeoutsPtrOutput `pulumi:"timeouts"`
 }
 
 // NewSnapshot registers a new resource with the given unique name, arguments, and options.
@@ -149,8 +147,6 @@ type snapshotState struct {
 	Database *string `pulumi:"database"`
 	// Snapshot name.
 	Name *string `pulumi:"name"`
-	// Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-	Timeouts *SnapshotTimeouts `pulumi:"timeouts"`
 }
 
 type SnapshotState struct {
@@ -160,8 +156,6 @@ type SnapshotState struct {
 	Database pulumi.StringPtrInput
 	// Snapshot name.
 	Name pulumi.StringPtrInput
-	// Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-	Timeouts SnapshotTimeoutsPtrInput
 }
 
 func (SnapshotState) ElementType() reflect.Type {
@@ -179,8 +173,6 @@ type snapshotArgs struct {
 	Database string `pulumi:"database"`
 	// Snapshot name.
 	Name string `pulumi:"name"`
-	// Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-	Timeouts *SnapshotTimeouts `pulumi:"timeouts"`
 }
 
 // The set of arguments for constructing a Snapshot resource.
@@ -189,8 +181,6 @@ type SnapshotArgs struct {
 	Database pulumi.StringInput
 	// Snapshot name.
 	Name pulumi.StringInput
-	// Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-	Timeouts SnapshotTimeoutsPtrInput
 }
 
 func (SnapshotArgs) ElementType() reflect.Type {
@@ -293,11 +283,6 @@ func (o SnapshotOutput) Database() pulumi.StringOutput {
 // Snapshot name.
 func (o SnapshotOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Snapshot) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
-}
-
-// Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-func (o SnapshotOutput) Timeouts() SnapshotTimeoutsPtrOutput {
-	return o.ApplyT(func(v *Snapshot) SnapshotTimeoutsPtrOutput { return v.Timeouts }).(SnapshotTimeoutsPtrOutput)
 }
 
 type SnapshotArrayOutput struct{ *pulumi.OutputState }

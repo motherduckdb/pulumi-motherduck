@@ -5,6 +5,8 @@
 | Path | Contents |
 | --- | --- |
 | `provider/resources.go` | The mapping: package metadata, replacement order, names |
+| `provider/server.go` | Wraps the bridge: records failed creates and applies `customTimeouts` |
+| `provider/messages.go` | Rewrites error messages and warnings for Pulumi |
 | `provider/docs.go` | Rewrites upstream documentation for Pulumi |
 | `provider/shim/` | Gives the bridge access to the upstream `internal/` package |
 | `provider/cmd/` | The code generator and the plugin. `schema.json` is generated |
@@ -61,6 +63,8 @@ them. CI runs it only on request, through the Live test workflow.
 3. Run `make generate` and `make test`.
    - A panic about documentation edits means upstream reworded a passage. Update
      `docEdits` in `provider/docs.go`.
+   - A failure in `TestMessagesNamePulumi` lists new messages that name Terraform.
+     Add the wording to `messageEdits` in `provider/messages.go`.
    - A new resource must be added to `deleteBeforeReplace` in
      `provider/resources.go`, or to `createBeforeDelete` in its test. Use the first
      one when MotherDuck identifies the object by name.

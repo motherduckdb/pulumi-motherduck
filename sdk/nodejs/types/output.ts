@@ -80,25 +80,6 @@ export interface DatabaseIceberg {
     warehouse?: string;
 }
 
-export interface DatabaseTimeouts {
-    /**
-     * Optional timeout for creating a MotherDuck database, including DuckLake database setup.
-     */
-    create?: string;
-    /**
-     * Optional timeout for dropping a MotherDuck database.
-     */
-    delete?: string;
-    /**
-     * Optional timeout for refreshing MotherDuck database metadata.
-     */
-    read?: string;
-    /**
-     * Optional timeout for updating database options such as snapshot retention.
-     */
-    update?: string;
-}
-
 export interface DiveRequiredResource {
     /**
      * Alias exposed to the Dive content.
@@ -1388,24 +1369,5 @@ export interface GuideReference {
      * Optional view narrowing for a catalog reference.
      */
     view?: string;
-}
-
-export interface SnapshotTimeouts {
-    /**
-     * Optional timeout for creating a MotherDuck database snapshot.
-     */
-    create?: string;
-    /**
-     * Optional timeout for removing the managed snapshot name.
-     */
-    delete?: string;
-    /**
-     * Optional timeout for refreshing MotherDuck snapshot metadata.
-     */
-    read?: string;
-    /**
-     * Optional timeout for renaming a MotherDuck database snapshot.
-     */
-    update?: string;
 }
 

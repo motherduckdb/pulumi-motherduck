@@ -102,7 +102,7 @@ func TestSensitivePropertiesAreSecret(t *testing.T) {
 	prov.P.ResourcesMap().Range(func(name string, res tfResource) bool {
 		info := prov.Resources[name]
 		res.Schema().Range(func(attribute string, attr tfSchema) bool {
-			if !attr.Sensitive() {
+			if !attr.Sensitive() || slices.Contains(omitted[name], attribute) {
 				return true
 			}
 			key := tfbridge.TerraformToPulumiNameV2(attribute, res.Schema(), info.Fields)
@@ -175,47 +175,25 @@ func TestForPulumiKeepsCode(t *testing.T) {
 	}
 }
 
-// A changed write-only value is invisible to the diff. The documentation tells
-// users to change the version, so this has to keep working.
-func TestWriteOnlyChangeNeedsVersion(t *testing.T) {
-	ctx := context.Background()
-	packageSchema, _ := readSchema(t)
+func TestOmittedArgumentsStayOut(t *testing.T) {
 	prov := Provider()
-	server, err := pfbridge.NewProvider(ctx, prov, pfbridge.ProviderMetadata{PackageSchema: packageSchema})
-	if err != nil {
-		t.Fatal(err)
-	}
-	config := resource.PropertyMap{"token": resource.NewStringProperty("not-a-token")}
-	if _, err := server.Configure(ctx, plugin.ConfigureRequest{Inputs: config}); err != nil {
-		t.Fatal(err)
-	}
-	inputs := func(value string, version float64) resource.PropertyMap {
-		return resource.NewPropertyMapFromMap(map[string]any{
-			"name": "s", "type": "s3", "paramsWoVersion": version,
-			"paramsWo": map[string]any{"key_id": "k", "secret": value},
-		})
-	}
-	state := inputs("old", 1)
-	delete(state, "paramsWo")
-	state["id"] = resource.NewStringProperty("s")
-	state["__meta"] = resource.NewStringProperty(fmt.Sprintf(`{"schema_version":"%d"}`,
-		prov.P.ResourcesMap().Get("motherduck_secret").SchemaVersion()))
-	for _, tt := range []struct {
-		name    string
-		version float64
-		want    plugin.DiffChanges
-	}{{"value only", 1, plugin.DiffNone}, {"value and version", 2, plugin.DiffSome}} {
-		diff, err := server.Diff(ctx, plugin.DiffRequest{
-			URN: resource.NewURN("test", "test", "", "motherduck:index/secret:Secret", "s"), Name: "s",
-			Type: "motherduck:index/secret:Secret", ID: "s",
-			OldInputs: inputs("old", 1), OldOutputs: state, NewInputs: inputs("new", tt.version),
-		})
-		if err != nil {
-			t.Fatal(err)
+	data, spec := readSchema(t)
+	for name, attributes := range omitted {
+		res := prov.P.ResourcesMap().Get(name)
+		generated := spec.Resources[string(prov.Resources[name].Tok)]
+		for _, attribute := range attributes {
+			if _, ok := res.Schema().GetOk(attribute); !ok {
+				t.Errorf("%s.%s no longer exists upstream, remove it from omitted", name, attribute)
+			}
+			key := tfbridge.TerraformToPulumiNameV2(attribute, res.Schema(), nil)
+			if _, ok := generated.InputProperties[key]; ok {
+				t.Errorf("%s.%s must not be an input", name, key)
+			}
 		}
-		if diff.Changes != tt.want {
-			t.Errorf("%s: changes = %v, want %v", tt.name, diff.Changes, tt.want)
-		}
+	}
+	// A new write-only or timeouts argument upstream needs the same decision.
+	if match := regexp.MustCompile(`"\w+Wo(Version)?"|"timeouts"|[Ww]rite-only (form|argument)`).Find(data); match != nil {
+		t.Errorf("schema.json contains %s, add the argument to omitted", match)
 	}
 }
 

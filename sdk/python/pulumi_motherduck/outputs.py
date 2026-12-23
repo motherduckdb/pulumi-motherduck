@@ -17,10 +17,8 @@ from . import outputs
 
 __all__ = [
     'DatabaseIceberg',
-    'DatabaseTimeouts',
     'DiveRequiredResource',
     'GuideReference',
-    'SnapshotTimeouts',
     'GetActiveAccountsAccountResult',
     'GetActiveAccountsAccountDucklingResult',
     'GetAgentUsageRowResult',
@@ -329,61 +327,6 @@ class DatabaseIceberg(dict):
 
 
 @pulumi.output_type
-class DatabaseTimeouts(dict):
-    def __init__(__self__, *,
-                 create: Optional[_builtins.str] = None,
-                 delete: Optional[_builtins.str] = None,
-                 read: Optional[_builtins.str] = None,
-                 update: Optional[_builtins.str] = None):
-        """
-        :param _builtins.str create: Optional timeout for creating a MotherDuck database, including DuckLake database setup.
-        :param _builtins.str delete: Optional timeout for dropping a MotherDuck database.
-        :param _builtins.str read: Optional timeout for refreshing MotherDuck database metadata.
-        :param _builtins.str update: Optional timeout for updating database options such as snapshot retention.
-        """
-        if create is not None:
-            pulumi.set(__self__, "create", create)
-        if delete is not None:
-            pulumi.set(__self__, "delete", delete)
-        if read is not None:
-            pulumi.set(__self__, "read", read)
-        if update is not None:
-            pulumi.set(__self__, "update", update)
-
-    @_builtins.property
-    @pulumi.getter
-    def create(self) -> Optional[_builtins.str]:
-        """
-        Optional timeout for creating a MotherDuck database, including DuckLake database setup.
-        """
-        return pulumi.get(self, "create")
-
-    @_builtins.property
-    @pulumi.getter
-    def delete(self) -> Optional[_builtins.str]:
-        """
-        Optional timeout for dropping a MotherDuck database.
-        """
-        return pulumi.get(self, "delete")
-
-    @_builtins.property
-    @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
-        """
-        Optional timeout for refreshing MotherDuck database metadata.
-        """
-        return pulumi.get(self, "read")
-
-    @_builtins.property
-    @pulumi.getter
-    def update(self) -> Optional[_builtins.str]:
-        """
-        Optional timeout for updating database options such as snapshot retention.
-        """
-        return pulumi.get(self, "update")
-
-
-@pulumi.output_type
 class DiveRequiredResource(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -553,61 +496,6 @@ class GuideReference(dict):
         Optional view narrowing for a catalog reference.
         """
         return pulumi.get(self, "view")
-
-
-@pulumi.output_type
-class SnapshotTimeouts(dict):
-    def __init__(__self__, *,
-                 create: Optional[_builtins.str] = None,
-                 delete: Optional[_builtins.str] = None,
-                 read: Optional[_builtins.str] = None,
-                 update: Optional[_builtins.str] = None):
-        """
-        :param _builtins.str create: Optional timeout for creating a MotherDuck database snapshot.
-        :param _builtins.str delete: Optional timeout for removing the managed snapshot name.
-        :param _builtins.str read: Optional timeout for refreshing MotherDuck snapshot metadata.
-        :param _builtins.str update: Optional timeout for renaming a MotherDuck database snapshot.
-        """
-        if create is not None:
-            pulumi.set(__self__, "create", create)
-        if delete is not None:
-            pulumi.set(__self__, "delete", delete)
-        if read is not None:
-            pulumi.set(__self__, "read", read)
-        if update is not None:
-            pulumi.set(__self__, "update", update)
-
-    @_builtins.property
-    @pulumi.getter
-    def create(self) -> Optional[_builtins.str]:
-        """
-        Optional timeout for creating a MotherDuck database snapshot.
-        """
-        return pulumi.get(self, "create")
-
-    @_builtins.property
-    @pulumi.getter
-    def delete(self) -> Optional[_builtins.str]:
-        """
-        Optional timeout for removing the managed snapshot name.
-        """
-        return pulumi.get(self, "delete")
-
-    @_builtins.property
-    @pulumi.getter
-    def read(self) -> Optional[_builtins.str]:
-        """
-        Optional timeout for refreshing MotherDuck snapshot metadata.
-        """
-        return pulumi.get(self, "read")
-
-    @_builtins.property
-    @pulumi.getter
-    def update(self) -> Optional[_builtins.str]:
-        """
-        Optional timeout for renaming a MotherDuck database snapshot.
-        """
-        return pulumi.get(self, "update")
 
 
 @pulumi.output_type

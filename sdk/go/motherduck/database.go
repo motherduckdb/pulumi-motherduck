@@ -192,8 +192,6 @@ type Database struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Historical snapshot retention in days. Must be nonnegative. MotherDuck enforces any account-specific upper bound.
 	SnapshotRetentionDays pulumi.IntOutput `pulumi:"snapshotRetentionDays"`
-	// Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-	Timeouts DatabaseTimeoutsPtrOutput `pulumi:"timeouts"`
 	// Whether to create the database as transient. Omit for the MotherDuck default.
 	Transient pulumi.BoolOutput `pulumi:"transient"`
 	// Database UUID reported by MotherDuck.
@@ -249,8 +247,6 @@ type databaseState struct {
 	Name *string `pulumi:"name"`
 	// Historical snapshot retention in days. Must be nonnegative. MotherDuck enforces any account-specific upper bound.
 	SnapshotRetentionDays *int `pulumi:"snapshotRetentionDays"`
-	// Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-	Timeouts *DatabaseTimeouts `pulumi:"timeouts"`
 	// Whether to create the database as transient. Omit for the MotherDuck default.
 	Transient *bool `pulumi:"transient"`
 	// Database UUID reported by MotherDuck.
@@ -274,8 +270,6 @@ type DatabaseState struct {
 	Name pulumi.StringPtrInput
 	// Historical snapshot retention in days. Must be nonnegative. MotherDuck enforces any account-specific upper bound.
 	SnapshotRetentionDays pulumi.IntPtrInput
-	// Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-	Timeouts DatabaseTimeoutsPtrInput
 	// Whether to create the database as transient. Omit for the MotherDuck default.
 	Transient pulumi.BoolPtrInput
 	// Database UUID reported by MotherDuck.
@@ -307,8 +301,6 @@ type databaseArgs struct {
 	Name string `pulumi:"name"`
 	// Historical snapshot retention in days. Must be nonnegative. MotherDuck enforces any account-specific upper bound.
 	SnapshotRetentionDays *int `pulumi:"snapshotRetentionDays"`
-	// Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-	Timeouts *DatabaseTimeouts `pulumi:"timeouts"`
 	// Whether to create the database as transient. Omit for the MotherDuck default.
 	Transient *bool `pulumi:"transient"`
 }
@@ -329,8 +321,6 @@ type DatabaseArgs struct {
 	Name pulumi.StringInput
 	// Historical snapshot retention in days. Must be nonnegative. MotherDuck enforces any account-specific upper bound.
 	SnapshotRetentionDays pulumi.IntPtrInput
-	// Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-	Timeouts DatabaseTimeoutsPtrInput
 	// Whether to create the database as transient. Omit for the MotherDuck default.
 	Transient pulumi.BoolPtrInput
 }
@@ -460,11 +450,6 @@ func (o DatabaseOutput) Name() pulumi.StringOutput {
 // Historical snapshot retention in days. Must be nonnegative. MotherDuck enforces any account-specific upper bound.
 func (o DatabaseOutput) SnapshotRetentionDays() pulumi.IntOutput {
 	return o.ApplyT(func(v *Database) pulumi.IntOutput { return v.SnapshotRetentionDays }).(pulumi.IntOutput)
-}
-
-// Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-func (o DatabaseOutput) Timeouts() DatabaseTimeoutsPtrOutput {
-	return o.ApplyT(func(v *Database) DatabaseTimeoutsPtrOutput { return v.Timeouts }).(DatabaseTimeoutsPtrOutput)
 }
 
 // Whether to create the database as transient. Omit for the MotherDuck default.

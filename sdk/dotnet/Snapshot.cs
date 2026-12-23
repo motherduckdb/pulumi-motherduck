@@ -106,12 +106,6 @@ namespace MotherDuckDB.MotherDuck
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
-        /// <summary>
-        /// Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-        /// </summary>
-        [Output("timeouts")]
-        public Output<Outputs.SnapshotTimeouts?> Timeouts { get; private set; } = null!;
-
 
         /// <summary>
         /// Create a Snapshot resource with the given unique name, arguments, and options.
@@ -171,12 +165,6 @@ namespace MotherDuckDB.MotherDuck
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
 
-        /// <summary>
-        /// Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-        /// </summary>
-        [Input("timeouts")]
-        public Input<Inputs.SnapshotTimeoutsArgs>? Timeouts { get; set; }
-
         public SnapshotArgs()
         {
         }
@@ -202,12 +190,6 @@ namespace MotherDuckDB.MotherDuck
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
-
-        /// <summary>
-        /// Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-        /// </summary>
-        [Input("timeouts")]
-        public Input<Inputs.SnapshotTimeoutsGetArgs>? Timeouts { get; set; }
 
         public SnapshotState()
         {

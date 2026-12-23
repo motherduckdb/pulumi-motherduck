@@ -41,7 +41,7 @@ expect() {
 
 run stack init live
 trap finish EXIT
-configure name "${name}" labelType VARCHAR viewLimit 1 secretVersion 1
+configure name "${name}" labelType VARCHAR viewLimit 1 secretRegion us-east-1
 
 run up --yes --skip-preview
 expect '6 created'
@@ -51,7 +51,7 @@ echo "PASS: create, then refresh with no changes"
 # Secret inputs are kept in the state. They must be encrypted there.
 pulumi stack export --non-interactive > "${work}/state.json" 2> "${work}/last.log"
 if grep -q 'pulumi-live-placeholder' "${work}/state.json"; then
-  echo "A write-only secret value is in the state as plain text" >&2
+  echo "A secret parameter is in the state as plain text" >&2
   exit 1
 fi
 python3 - "${work}/state.json" <<'PY'
@@ -59,13 +59,15 @@ import json, sys
 
 resources = json.load(open(sys.argv[1]))["deployment"]["resources"]
 secret = next(r for r in resources if r["type"].endswith(":Secret"))
-assert "ciphertext" in secret["inputs"]["paramsWo"], "paramsWo is expected as an encrypted input"
+assert "ciphertext" in secret["inputs"]["params"], "params is expected as an encrypted input"
 PY
-echo "PASS: write-only values are encrypted in the state"
+echo "PASS: secret parameters are encrypted in the state"
 
-configure labelType INTEGER viewLimit 2 secretVersion 2
+configure labelType INTEGER viewLimit 2 secretRegion eu-central-1
 run up --yes --skip-preview --diff
 expect '1 replaced'
+# The view and the secret. A changed credential has to reach MotherDuck.
+expect '2 updated'
 run preview --expect-no-changes --refresh
 [[ "$(pulumi stack output labelType)" == "INTEGER" ]]
 echo "PASS: in-place updates and replacement under the same name"

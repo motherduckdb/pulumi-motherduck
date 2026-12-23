@@ -210,12 +210,6 @@ namespace MotherDuckDB.MotherDuck
         public Output<int> SnapshotRetentionDays { get; private set; } = null!;
 
         /// <summary>
-        /// Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-        /// </summary>
-        [Output("timeouts")]
-        public Output<Outputs.DatabaseTimeouts?> Timeouts { get; private set; } = null!;
-
-        /// <summary>
         /// Whether to create the database as transient. Omit for the MotherDuck default.
         /// </summary>
         [Output("transient")]
@@ -317,12 +311,6 @@ namespace MotherDuckDB.MotherDuck
         public Input<int>? SnapshotRetentionDays { get; set; }
 
         /// <summary>
-        /// Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-        /// </summary>
-        [Input("timeouts")]
-        public Input<Inputs.DatabaseTimeoutsArgs>? Timeouts { get; set; }
-
-        /// <summary>
         /// Whether to create the database as transient. Omit for the MotherDuck default.
         /// </summary>
         [Input("transient")]
@@ -383,12 +371,6 @@ namespace MotherDuckDB.MotherDuck
         /// </summary>
         [Input("snapshotRetentionDays")]
         public Input<int>? SnapshotRetentionDays { get; set; }
-
-        /// <summary>
-        /// Optional operation timeouts. Values use Go duration syntax such as `30s`, `10m`, or `1h`.
-        /// </summary>
-        [Input("timeouts")]
-        public Input<Inputs.DatabaseTimeoutsGetArgs>? Timeouts { get; set; }
 
         /// <summary>
         /// Whether to create the database as transient. Omit for the MotherDuck default.

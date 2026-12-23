@@ -41,51 +41,6 @@ namespace MotherDuckDB.MotherDuck
     /// `FlightParams` are still stored in Pulumi state and saved plans, so protect
     /// both.
     /// 
-    /// ## Write-only arguments
-    /// 
-    /// `ParamsWo` and `FlightParamsWo` are the write-only forms of `Params` and
-    /// `FlightParams`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. They take the
-    /// same keys as `Params` and `FlightParams`, and each cannot be combined with its
-    /// stored form.
-    /// 
-    /// A change in a write-only value alone does not update the secret. Set
-    /// `ParamsWoVersion` to a number and change it whenever the values change. That
-    /// change plans an in-place update, which writes the current values. To move an
-    /// existing secret, replace `Params` with `ParamsWo`, add `ParamsWoVersion`,
-    /// and apply. The update rewrites the secret.
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using MotherDuck = MotherDuckDB.MotherDuck;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var config = new Config();
-    ///     var awsAccessKeyId = config.Require("awsAccessKeyId");
-    ///     var awsSecretAccessKey = config.Require("awsSecretAccessKey");
-    ///     var s3 = new MotherDuck.Secret("s3", new()
-    ///     {
-    ///         Name = "analytics_s3",
-    ///         Type = "s3",
-    ///         ParamsWo = 
-    ///         {
-    ///             { "key_id", awsAccessKeyId },
-    ///             { "secret", awsSecretAccessKey },
-    ///             { "region", "us-east-1" },
-    ///             { "scope", "s3://analytics-bucket/" },
-    ///         },
-    ///         ParamsWoVersion = 1,
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// Import recovers public metadata, not credential values. Supply the intended
-    /// secret body deliberately before a rotation or update. See
-    /// state and lifecycle.
-    /// 
     /// ## Flights secrets
     /// 
     /// A `Flights` secret holds key-value pairs that a Flight reads as environment
@@ -228,13 +183,6 @@ namespace MotherDuckDB.MotherDuck
         public Output<ImmutableDictionary<string, string>?> FlightParams { get; private set; } = null!;
 
         /// <summary>
-        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// Write-only form of `FlightParams`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `FlightParams`, and requires `ParamsWoVersion`.
-        /// </summary>
-        [Output("flightParamsWo")]
-        public Output<ImmutableDictionary<string, string>?> FlightParamsWo { get; private set; } = null!;
-
-        /// <summary>
         /// Secret name of at most 255 characters. MotherDuck ignores the case of ASCII letters in secret names, so changing only the case of ASCII letters updates the secret in place. Any other change, including the case of a non-ASCII letter such as `Ä`, names a different secret and replaces it.
         /// </summary>
         [Output("name")]
@@ -245,19 +193,6 @@ namespace MotherDuckDB.MotherDuck
         /// </summary>
         [Output("params")]
         public Output<ImmutableDictionary<string, string>?> Params { get; private set; } = null!;
-
-        /// <summary>
-        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// Write-only form of `Params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `Params`, and requires `ParamsWoVersion`.
-        /// </summary>
-        [Output("paramsWo")]
-        public Output<ImmutableDictionary<string, string>?> ParamsWo { get; private set; } = null!;
-
-        /// <summary>
-        /// Version of the write-only values. A change in `ParamsWo` or `FlightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
-        /// </summary>
-        [Output("paramsWoVersion")]
-        public Output<int?> ParamsWoVersion { get; private set; } = null!;
 
         /// <summary>
         /// Secret scope reported by DuckDB.
@@ -316,9 +251,7 @@ namespace MotherDuckDB.MotherDuck
                 AdditionalSecretOutputs =
                 {
                     "flightParams",
-                    "flightParamsWo",
                     "params",
-                    "paramsWo",
                     "secretSql",
                 },
             };
@@ -360,23 +293,6 @@ namespace MotherDuckDB.MotherDuck
             }
         }
 
-        [Input("flightParamsWo")]
-        private InputMap<string>? _flightParamsWo;
-
-        /// <summary>
-        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// Write-only form of `FlightParams`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `FlightParams`, and requires `ParamsWoVersion`.
-        /// </summary>
-        public InputMap<string> FlightParamsWo
-        {
-            get => _flightParamsWo ?? (_flightParamsWo = new InputMap<string>());
-            set
-            {
-                var emptySecret = Output.CreateSecret(ImmutableDictionary.Create<string, string>());
-                _flightParamsWo = Output.All(value, emptySecret).Apply(v => v[0]);
-            }
-        }
-
         /// <summary>
         /// Secret name of at most 255 characters. MotherDuck ignores the case of ASCII letters in secret names, so changing only the case of ASCII letters updates the secret in place. Any other change, including the case of a non-ASCII letter such as `Ä`, names a different secret and replaces it.
         /// </summary>
@@ -398,29 +314,6 @@ namespace MotherDuckDB.MotherDuck
                 _params = Output.All(value, emptySecret).Apply(v => v[0]);
             }
         }
-
-        [Input("paramsWo")]
-        private InputMap<string>? _paramsWo;
-
-        /// <summary>
-        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// Write-only form of `Params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `Params`, and requires `ParamsWoVersion`.
-        /// </summary>
-        public InputMap<string> ParamsWo
-        {
-            get => _paramsWo ?? (_paramsWo = new InputMap<string>());
-            set
-            {
-                var emptySecret = Output.CreateSecret(ImmutableDictionary.Create<string, string>());
-                _paramsWo = Output.All(value, emptySecret).Apply(v => v[0]);
-            }
-        }
-
-        /// <summary>
-        /// Version of the write-only values. A change in `ParamsWo` or `FlightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
-        /// </summary>
-        [Input("paramsWoVersion")]
-        public Input<int>? ParamsWoVersion { get; set; }
 
         /// <summary>
         /// Optional DuckDB secret provider.
@@ -474,23 +367,6 @@ namespace MotherDuckDB.MotherDuck
             }
         }
 
-        [Input("flightParamsWo")]
-        private InputMap<string>? _flightParamsWo;
-
-        /// <summary>
-        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// Write-only form of `FlightParams`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `FlightParams`, and requires `ParamsWoVersion`.
-        /// </summary>
-        public InputMap<string> FlightParamsWo
-        {
-            get => _flightParamsWo ?? (_flightParamsWo = new InputMap<string>());
-            set
-            {
-                var emptySecret = Output.CreateSecret(ImmutableDictionary.Create<string, string>());
-                _flightParamsWo = Output.All(value, emptySecret).Apply(v => v[0]);
-            }
-        }
-
         /// <summary>
         /// Secret name of at most 255 characters. MotherDuck ignores the case of ASCII letters in secret names, so changing only the case of ASCII letters updates the secret in place. Any other change, including the case of a non-ASCII letter such as `Ä`, names a different secret and replaces it.
         /// </summary>
@@ -512,29 +388,6 @@ namespace MotherDuckDB.MotherDuck
                 _params = Output.All(value, emptySecret).Apply(v => v[0]);
             }
         }
-
-        [Input("paramsWo")]
-        private InputMap<string>? _paramsWo;
-
-        /// <summary>
-        /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-        /// Write-only form of `Params`. Pulumi records resource inputs, so the values are still stored in the Pulumi state, encrypted as secrets. Cannot be combined with `Params`, and requires `ParamsWoVersion`.
-        /// </summary>
-        public InputMap<string> ParamsWo
-        {
-            get => _paramsWo ?? (_paramsWo = new InputMap<string>());
-            set
-            {
-                var emptySecret = Output.CreateSecret(ImmutableDictionary.Create<string, string>());
-                _paramsWo = Output.All(value, emptySecret).Apply(v => v[0]);
-            }
-        }
-
-        /// <summary>
-        /// Version of the write-only values. A change in `ParamsWo` or `FlightParamsWo` alone does not update the secret, so change this number to write new values to MotherDuck.
-        /// </summary>
-        [Input("paramsWoVersion")]
-        public Input<int>? ParamsWoVersion { get; set; }
 
         /// <summary>
         /// Secret scope reported by DuckDB.
