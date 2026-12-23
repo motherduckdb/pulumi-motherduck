@@ -17,7 +17,7 @@ Duckling configuration, Flights, Dives, and Guides.
 Run this in the project directory:
 
 ```bash
-pulumi package add motherduck
+pulumi package add motherduck/motherduck
 ```
 
 {{% /choosable %}}
@@ -26,7 +26,7 @@ pulumi package add motherduck
 Run this in the project directory:
 
 ```bash
-pulumi package add motherduck
+pulumi package add motherduck/motherduck
 ```
 
 {{% /choosable %}}
@@ -42,7 +42,7 @@ go get github.com/motherduckdb/pulumi-motherduck/sdk
 Run this in the project directory:
 
 ```bash
-pulumi package add motherduck
+pulumi package add motherduck/motherduck
 ```
 
 Add the `DefaultItemExcludes` line that the command prints to the project file.
@@ -53,7 +53,7 @@ Add the `DefaultItemExcludes` line that the command prints to the project file.
 Run this in the project directory:
 
 ```bash
-pulumi package add motherduck
+pulumi package add motherduck/motherduck
 ```
 
 Copy the generated sources and add the dependencies as the command prints.
@@ -64,11 +64,17 @@ Copy the generated sources and add the dependencies as the command prints.
 Run this in the project directory:
 
 ```bash
-pulumi package add motherduck
+pulumi package add motherduck/motherduck
 ```
 
 {{% /choosable %}}
 {{% choosable language hcl %}}
+
+Install the plugin:
+
+```bash
+pulumi plugin install resource motherduck v0.1.0 --server github://api.github.com/motherduckdb/pulumi-motherduck
+```
 
 Declare the provider in the program, then run `pulumi install`:
 

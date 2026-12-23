@@ -13,11 +13,12 @@ VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 GITHUB = "https://github.com/motherduckdb/pulumi-motherduck/blob/main/docs"
 
 # Packages on npm, PyPI, NuGet, and Maven Central are not published yet. Pulumi
-# generates them from the plugin, with the same import names.
+# generates them from the plugin, with the same import names. The CLI finds a
+# package that Pulumi does not maintain only by publisher and name.
 GENERATED = """Run this in the project directory:
 
 ```bash
-pulumi package add motherduck
+pulumi package add motherduck/motherduck
 ```"""
 
 INSTALL = {
@@ -33,7 +34,13 @@ Add the `DefaultItemExcludes` line that the command prints to the project file."
 
 Copy the generated sources and add the dependencies as the command prints.""",
     "yaml": GENERATED,
-    "hcl": f"""Declare the provider in the program, then run `pulumi install`:
+    "hcl": f"""Install the plugin:
+
+```bash
+pulumi plugin install resource motherduck v{VERSION} --server github://api.github.com/motherduckdb/pulumi-motherduck
+```
+
+Declare the provider in the program, then run `pulumi install`:
 
 ```hcl
 terraform {{
