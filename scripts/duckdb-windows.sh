@@ -7,8 +7,8 @@
 # its extension only for the official build, which reports another platform.
 set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-module="$(cd "${ROOT_DIR}/provider" && go list -m -f '{{.Dir}}' github.com/duckdb/duckdb-go-bindings)"
-release="${module}/duckdb-release.json"
+module="$(cd "${ROOT_DIR}/provider" && go mod download -json github.com/duckdb/duckdb-go-bindings | jq -er .Dir | tr -d '\r')"
+release="${module//\\//}/duckdb-release.json"
 field() { jq -er "$1" "${release}" | tr -d '\r'; }
 
 target="${ROOT_DIR}/.duckdb/$(field .duckdb_version)-windows-amd64"
