@@ -1,54 +1,94 @@
 name: Release
 
-# Builds the plugin on every supported platform and publishes a GitHub release.
+# Releases the version in VERSION once CI has passed on main. The run does
+# nothing when that version already has a tag. It builds the plugin on every
+# supported platform, pushes the tags, and publishes a GitHub release.
 # The package registry jobs run only when the PUBLISH_PACKAGES repository
 # variable is "true". See CONTRIBUTING.md for the one-time registry setup.
 # Every step can run again, so a failed or partial release is fixed by
-# re-running the workflow for the same tag.
+# re-running the workflow, or by starting it by hand for the same commit.
 on:
-  push:
-    tags: ["v[0-9]+.[0-9]+.[0-9]+", "v[0-9]+.[0-9]+.[0-9]+-*"]
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Full SHA of the commit on main to release. Defaults to the latest one.
+        type: string
 
 permissions:
   contents: read
 
+# One release at a time, in the order in which they start.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: ${{ github.workflow }}
 
 jobs:
   preflight:
+    # A pull request from a branch of a fork that is named main also matches the
+    # branch filter, so check the event.
+    if: >-
+      github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: read
       actions: read
+    outputs:
+      commit: ${{ steps.check.outputs.commit }}
+      version: ${{ steps.check.outputs.version }}
+      release: ${{ steps.check.outputs.release }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: main
           fetch-depth: 0
           persist-credentials: false
-      - name: Check the tag, version, release notes, and CI
+      - name: Check the commit, version, release notes, and CI
+        id: check
         env:
           GH_TOKEN: ${{ github.token }}
+          COMMIT: ${{ github.event.workflow_run.head_sha || inputs.commit || github.sha }}
         run: |
-          version="${GITHUB_REF_NAME#v}"
-          if [[ "$(cat VERSION)" != "${version}" ]]; then
-            echo "VERSION is $(cat VERSION), the tag is ${version}" >&2; exit 1
+          if [[ ! "${COMMIT}" =~ ^[0-9a-f]{40}$ ]]; then
+            echo "Not a full commit SHA: ${COMMIT}" >&2; exit 1
           fi
-          if [[ ! -s "release-notes/v${version}.md" ]]; then
+          if ! git merge-base --is-ancestor "${COMMIT}" origin/main; then
+            echo "${COMMIT} is not on main" >&2; exit 1
+          fi
+          version="$(git show "${COMMIT}:VERSION")"
+          if [[ ! "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+            echo "VERSION is not a version: ${version}" >&2; exit 1
+          fi
+          tagged="$(git rev-parse --verify --quiet "refs/tags/v${version}^{commit}" || true)"
+          if [[ -n "${tagged}" && "${tagged}" != "${COMMIT}" ]]; then
+            if [[ "${GITHUB_EVENT_NAME}" == workflow_dispatch ]]; then
+              echo "v${version} is already tagged on ${tagged}" >&2; exit 1
+            fi
+            echo "v${version} is already released, nothing to do"
+            echo "release=false" >> "${GITHUB_OUTPUT}"
+            exit 0
+          fi
+          if [[ -z "$(git show "${COMMIT}:release-notes/v${version}.md")" ]]; then
             echo "release-notes/v${version}.md is required" >&2; exit 1
           fi
-          if ! git merge-base --is-ancestor "${GITHUB_SHA}" origin/main; then
-            echo "The tagged commit is not on main" >&2; exit 1
-          fi
-          passed="$(gh run list --workflow ci.yml --commit "${GITHUB_SHA}" --status success --json databaseId --jq length)"
+          passed="$(gh run list --workflow ci.yml --branch main --event push --commit "${COMMIT}" --status success --json databaseId --jq length)"
           if [[ "${passed}" -eq 0 ]]; then
-            echo "CI has not passed for ${GITHUB_SHA}" >&2; exit 1
+            echo "CI has not passed on main for ${COMMIT}" >&2; exit 1
           fi
+          {
+            echo "commit=${COMMIT}"
+            echo "version=${version}"
+            echo "release=true"
+          } >> "${GITHUB_OUTPUT}"
 
   plugin:
     name: Plugin ${{ matrix.runner }}
     needs: preflight
+    if: needs.preflight.outputs.release == 'true'
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 30
     strategy:
@@ -62,6 +102,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.preflight.outputs.commit }}
           persist-credentials: false
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
@@ -81,23 +122,26 @@ jobs:
           if-no-files-found: error
 
   release:
-    needs: plugin
+    needs: [preflight, plugin]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.preflight.outputs.commit }}
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: dist
           pattern: plugin-*
           merge-multiple: true
-      - name: Create the GitHub release and the Go module tag
+      - name: Create the tags and the GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
+          version: ${{ needs.preflight.outputs.version }}
+          commit: ${{ needs.preflight.outputs.commit }}
         run: |
-          version="${GITHUB_REF_NAME#v}"
           cd dist
           files=(pulumi-resource-motherduck-v"${version}"-*.tar.gz)
           if [[ "${#files[@]}" -ne 6 ]]; then
@@ -107,10 +151,12 @@ jobs:
           flags=()
           [[ "${version}" != *-* ]] || flags+=(--prerelease)
           # Go resolves the SDK in the sdk/ directory through its own tag.
-          if [[ -z "$(git ls-remote --tags origin "refs/tags/sdk/v${version}")" ]]; then
-            git tag "sdk/v${version}" "${GITHUB_SHA}"
-            git push origin "sdk/v${version}"
-          fi
+          for tag in "v${version}" "sdk/v${version}"; do
+            if [[ -z "$(git ls-remote --tags origin "refs/tags/${tag}")" ]]; then
+              git tag "${tag}" "${commit}"
+              git push origin "refs/tags/${tag}"
+            fi
+          done
           # Published archives are never replaced. Their checksums are public.
           if ! gh release view "v${version}" >/dev/null 2>&1; then
             gh release create "v${version}" ./* --verify-tag --title "v${version}" \
@@ -119,7 +165,7 @@ jobs:
 
   packages:
     name: Publish ${{ matrix.sdk }}
-    needs: release
+    needs: [preflight, release]
     if: vars.PUBLISH_PACKAGES == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -134,6 +180,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ needs.preflight.outputs.commit }}
           persist-credentials: false
       - uses: jdx/mise-action@409a78585f16b1cb5a75497118d8054c35839b01 # v5.6.2
         with:
@@ -142,13 +189,14 @@ jobs:
       - name: Publish to npm
         if: matrix.sdk == 'nodejs'
         working-directory: sdk/nodejs/bin
+        env:
+          version: ${{ needs.preflight.outputs.version }}
         run: |
-          version="${GITHUB_REF_NAME#v}"
           if npm view "@motherduck/pulumi@${version}" version >/dev/null 2>&1; then
             echo "@motherduck/pulumi@${version} is already published"; exit 0
           fi
           tag=latest
-          [[ "${GITHUB_REF_NAME}" != *-* ]] || tag=next
+          [[ "${version}" != *-* ]] || tag=next
           npm publish --access public --provenance --tag "${tag}"
       - name: Publish to PyPI
         if: matrix.sdk == 'python'
@@ -171,12 +219,12 @@ jobs:
         if: matrix.sdk == 'java'
         working-directory: sdk/java
         env:
+          PACKAGE_VERSION: ${{ needs.preflight.outputs.version }}
           PUBLISH_REPO_USERNAME: ${{ secrets.MAVEN_CENTRAL_USERNAME }}
           PUBLISH_REPO_PASSWORD: ${{ secrets.MAVEN_CENTRAL_PASSWORD }}
           SIGNING_KEY: ${{ secrets.MAVEN_SIGNING_KEY }}
           SIGNING_PASSWORD: ${{ secrets.MAVEN_SIGNING_PASSWORD }}
         run: |
-          export PACKAGE_VERSION="${GITHUB_REF_NAME#v}"
           pom="https://repo1.maven.org/maven2/com/motherduck/pulumi/motherduck/${PACKAGE_VERSION}/motherduck-${PACKAGE_VERSION}.pom"
           if curl -fsIL "${pom}" >/dev/null; then
             echo "com.motherduck.pulumi:motherduck:${PACKAGE_VERSION} is already published"; exit 0

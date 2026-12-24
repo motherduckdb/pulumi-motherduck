@@ -87,11 +87,15 @@ them. CI runs it only on request, through the Live test workflow.
    `release-notes/v<version>.md` and a `CHANGELOG.md` entry. Update the version in
    the install commands of `README.md` and `docs/installation-configuration.md`,
    and the package ranges in `examples/` for a new minor version. Merge to `main`.
-2. Wait for CI on `main`, then tag the merge commit `v<version>` and push the tag.
-   The Release workflow builds the plugin for six platforms, tags the Go SDK, and
-   creates the GitHub release.
+2. The Release workflow starts when CI passes on `main`. If the version has no tag
+   yet, it builds the plugin for six platforms, tags the commit `v<version>` and
+   `sdk/v<version>`, and creates the GitHub release. Do not push the tags by hand.
 
-Re-run the workflow after a failure. It skips what is already published. That is
+Merging a new `VERSION` therefore publishes it. Change `VERSION` only in a pull
+request that is ready to be released.
+
+Re-run the workflow after a failure. It skips what is already published. To release
+an earlier commit on `main`, start the workflow by hand with its full SHA. That is
 also how to publish the packages of a version that was tagged while publishing was
 off.
 
@@ -103,7 +107,8 @@ Publishing to npm, PyPI, NuGet, and Maven Central is off until the repository va
   publisher for `@motherduck/pulumi`, `pulumi-motherduck`, and
   `MotherDuckDB.MotherDuck`. npm needs a first version published by hand, from
   `sdk/nodejs/bin` after `make build_nodejs`.
-- Create the `package-registries` environment and limit it to `v*` tags.
+- Create the `package-registries` environment and limit it to the
+  `main` branch.
 - For Maven Central, verify the `com.motherduck` namespace in the
   [Central Portal](https://central.sonatype.com). Add the secrets
   `MAVEN_CENTRAL_USERNAME` and `MAVEN_CENTRAL_PASSWORD` from a portal user token,
