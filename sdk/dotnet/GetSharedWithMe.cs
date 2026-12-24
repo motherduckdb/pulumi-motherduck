@@ -18,10 +18,10 @@ namespace MotherDuckDB.MotherDuck
         /// Rows mirror `MD_INFORMATION_SCHEMA.SHARED_WITH_ME`. MotherDuck does not report
         /// the source database of a received share in that catalog, so
         /// `rows[*].source_database` is deprecated and always null. Pass a row's `Url` to
-        /// the motherduck.Share data source to read the source database and
+        /// the `getShare` function to read the source database and
         /// its UUID.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
         /// them. See authentication.
         /// 
@@ -54,10 +54,10 @@ namespace MotherDuckDB.MotherDuck
         /// Rows mirror `MD_INFORMATION_SCHEMA.SHARED_WITH_ME`. MotherDuck does not report
         /// the source database of a received share in that catalog, so
         /// `rows[*].source_database` is deprecated and always null. Pass a row's `Url` to
-        /// the motherduck.Share data source to read the source database and
+        /// the `getShare` function to read the source database and
         /// its UUID.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
         /// them. See authentication.
         /// 
@@ -90,10 +90,10 @@ namespace MotherDuckDB.MotherDuck
         /// Rows mirror `MD_INFORMATION_SCHEMA.SHARED_WITH_ME`. MotherDuck does not report
         /// the source database of a received share in that catalog, so
         /// `rows[*].source_database` is deprecated and always null. Pass a row's `Url` to
-        /// the motherduck.Share data source to read the source database and
+        /// the `getShare` function to read the source database and
         /// its UUID.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
         /// them. See authentication.
         /// 

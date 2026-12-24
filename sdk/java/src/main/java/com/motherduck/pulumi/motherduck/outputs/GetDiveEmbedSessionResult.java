@@ -27,7 +27,7 @@ public final class GetDiveEmbedSessionResult {
      */
     private String diveId;
     /**
-     * @return Optional JSON object that seeds the embedded Dive&#39;s UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with `jsonencode()`. The JSON encoding must be at most 64 KiB.
+     * @return Optional JSON object that seeds the embedded Dive&#39;s UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with the JSON function of your language. The JSON encoding must be at most 64 KiB.
      * 
      */
     private @Nullable String initialState;
@@ -81,7 +81,7 @@ public final class GetDiveEmbedSessionResult {
         return this.diveId;
     }
     /**
-     * @return Optional JSON object that seeds the embedded Dive&#39;s UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with `jsonencode()`. The JSON encoding must be at most 64 KiB.
+     * @return Optional JSON object that seeds the embedded Dive&#39;s UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with the JSON function of your language. The JSON encoding must be at most 64 KiB.
      * 
      */
     public Optional<String> initialState() {

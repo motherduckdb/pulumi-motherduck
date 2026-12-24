@@ -25,7 +25,7 @@ class ServiceAccountArgs:
         The set of arguments for constructing a ServiceAccount resource.
 
         :param pulumi.Input[_builtins.str] username: Unique service account username. Must be 3-255 UTF-16 code units, start with a letter, and contain only letters, ASCII digits, and underscores. An existing service account with a legacy username that also contains `-`, `@`, or `.`, such as `mdw-writer@motherduck-com`, can be imported and managed, but MotherDuck does not create new accounts with these characters, so a plan that would create one fails. MotherDuck compares usernames case-insensitively, so a change in letter case updates the resource in place. Any other change replaces the account.
-        :param pulumi.Input[_builtins.str] description: Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails at plan time instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
+        :param pulumi.Input[_builtins.str] description: Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails in the preview instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
         """
         pulumi.set(__self__, "username", username)
         if description is not None:
@@ -47,7 +47,7 @@ class ServiceAccountArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails at plan time instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
+        Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails in the preview instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
         """
         return pulumi.get(self, "description")
 
@@ -64,7 +64,7 @@ class _ServiceAccountState:
         """
         Input properties used for looking up and filtering ServiceAccount resources.
 
-        :param pulumi.Input[_builtins.str] description: Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails at plan time instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
+        :param pulumi.Input[_builtins.str] description: Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails in the preview instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
         :param pulumi.Input[_builtins.str] username: Unique service account username. Must be 3-255 UTF-16 code units, start with a letter, and contain only letters, ASCII digits, and underscores. An existing service account with a legacy username that also contains `-`, `@`, or `.`, such as `mdw-writer@motherduck-com`, can be imported and managed, but MotherDuck does not create new accounts with these characters, so a plan that would create one fails. MotherDuck compares usernames case-insensitively, so a change in letter case updates the resource in place. Any other change replaces the account.
         """
         if description is not None:
@@ -76,7 +76,7 @@ class _ServiceAccountState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails at plan time instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
+        Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails in the preview instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
         """
         return pulumi.get(self, "description")
 
@@ -125,7 +125,7 @@ class ServiceAccount(pulumi.CustomResource):
         characters, so a plan that would create or rename to one fails.
 
         `description` is sent only when MotherDuck creates the account. MotherDuck has
-        no API to read or change it, so the provider fails the plan when the configured
+        no API to read or change it, so the provider fails the preview when the configured
         description changes instead of replacing the account and deleting its data. A
         rename still replaces the account, and the new account gets the configured
         description. An imported account adopts the configured description once,
@@ -193,7 +193,7 @@ class ServiceAccount(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] description: Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails at plan time instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
+        :param pulumi.Input[_builtins.str] description: Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails in the preview instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
         :param pulumi.Input[_builtins.str] username: Unique service account username. Must be 3-255 UTF-16 code units, start with a letter, and contain only letters, ASCII digits, and underscores. An existing service account with a legacy username that also contains `-`, `@`, or `.`, such as `mdw-writer@motherduck-com`, can be imported and managed, but MotherDuck does not create new accounts with these characters, so a plan that would create one fails. MotherDuck compares usernames case-insensitively, so a change in letter case updates the resource in place. Any other change replaces the account.
         """
         ...
@@ -221,7 +221,7 @@ class ServiceAccount(pulumi.CustomResource):
         characters, so a plan that would create or rename to one fails.
 
         `description` is sent only when MotherDuck creates the account. MotherDuck has
-        no API to read or change it, so the provider fails the plan when the configured
+        no API to read or change it, so the provider fails the preview when the configured
         description changes instead of replacing the account and deleting its data. A
         rename still replaces the account, and the new account gets the configured
         description. An imported account adopts the configured description once,
@@ -336,7 +336,7 @@ class ServiceAccount(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] description: Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails at plan time instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
+        :param pulumi.Input[_builtins.str] description: Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails in the preview instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
         :param pulumi.Input[_builtins.str] username: Unique service account username. Must be 3-255 UTF-16 code units, start with a letter, and contain only letters, ASCII digits, and underscores. An existing service account with a legacy username that also contains `-`, `@`, or `.`, such as `mdw-writer@motherduck-com`, can be imported and managed, but MotherDuck does not create new accounts with these characters, so a plan that would create one fails. MotherDuck compares usernames case-insensitively, so a change in letter case updates the resource in place. Any other change replaces the account.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -361,7 +361,7 @@ class ServiceAccount(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails at plan time instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
+        Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails in the preview instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
         """
         return pulumi.get(self, "description")
 

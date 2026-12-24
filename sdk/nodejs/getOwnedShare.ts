@@ -7,7 +7,7 @@ import * as utilities from "./utilities";
 /**
  * Reads one MotherDuck share owned by the current account.
  *
- * This data source inspects existing objects without taking lifecycle ownership.
+ * This function inspects existing objects without taking lifecycle ownership.
  * Use it after the referenced objects exist and with credentials that can read
  * them. See authentication.
  *
@@ -83,7 +83,7 @@ export interface GetOwnedShareResult {
 /**
  * Reads one MotherDuck share owned by the current account.
  *
- * This data source inspects existing objects without taking lifecycle ownership.
+ * This function inspects existing objects without taking lifecycle ownership.
  * Use it after the referenced objects exist and with credentials that can read
  * them. See authentication.
  *

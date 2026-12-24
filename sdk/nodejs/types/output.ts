@@ -90,7 +90,7 @@ export interface DiveRequiredResource {
      */
     resourceType: string;
     /**
-     * MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `motherduck_share.url`. This value is sensitive.
+     * MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `share.url`. This value is sensitive.
      */
     url: string;
 }
@@ -346,7 +346,7 @@ export interface GetDiveEmbedSessionRequiredResource {
      */
     alias?: string;
     /**
-     * MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `motherduck_share.url`. Must be non-blank.
+     * MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `share.url`. Must be non-blank.
      */
     url: string;
 }
@@ -1200,9 +1200,9 @@ export interface GetSharedWithMeRow {
      */
     owner: string;
     /**
-     * Always null. MotherDuck does not report the source database for received shares. Read it with the `motherduck.Share` data source and the share `url`.
+     * Always null. MotherDuck does not report the source database for received shares. Read it with the `getShare` function and the share `url`.
      *
-     * @deprecated MotherDuck does not report the source database for received shares, so this attribute is always null. Use the motherduck.Share data source with the share url instead.
+     * @deprecated MotherDuck does not report the source database for received shares, so this attribute is always null. Use the `getShare` function with the share url instead.
      */
     sourceDatabase: string;
     /**

@@ -23,7 +23,7 @@ import * as utilities from "./utilities";
  * characters, so a plan that would create or rename to one fails.
  *
  * `description` is sent only when MotherDuck creates the account. MotherDuck has
- * no API to read or change it, so the provider fails the plan when the configured
+ * no API to read or change it, so the provider fails the preview when the configured
  * description changes instead of replacing the account and deleting its data. A
  * rename still replaces the account, and the new account gets the configured
  * description. An imported account adopts the configured description once,
@@ -128,7 +128,7 @@ export class ServiceAccount extends pulumi.CustomResource {
     }
 
     /**
-     * Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails at plan time instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
+     * Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails in the preview instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
@@ -169,7 +169,7 @@ export class ServiceAccount extends pulumi.CustomResource {
  */
 export interface ServiceAccountState {
     /**
-     * Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails at plan time instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
+     * Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails in the preview instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -183,7 +183,7 @@ export interface ServiceAccountState {
  */
 export interface ServiceAccountArgs {
     /**
-     * Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails at plan time instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
+     * Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails in the preview instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
      */
     description?: pulumi.Input<string | undefined>;
     /**

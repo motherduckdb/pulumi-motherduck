@@ -20,7 +20,7 @@ import * as utilities from "./utilities";
  * motherduck.AccessToken with an organization
  * admin token over the REST API.
  *
- * This data source inspects existing objects without taking lifecycle ownership.
+ * This function inspects existing objects without taking lifecycle ownership.
  * Use it after the referenced objects exist and with credentials that can read
  * them. See authentication.
  *
@@ -67,7 +67,7 @@ export interface GetCurrentUserTokensResult {
  * motherduck.AccessToken with an organization
  * admin token over the REST API.
  *
- * This data source inspects existing objects without taking lifecycle ownership.
+ * This function inspects existing objects without taking lifecycle ownership.
  * Use it after the referenced objects exist and with credentials that can read
  * them. See authentication.
  *

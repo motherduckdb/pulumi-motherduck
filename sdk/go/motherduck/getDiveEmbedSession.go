@@ -16,7 +16,7 @@ import (
 // Business plan or an active free trial, and `username` must be a service account
 // in the same organization that can read the Dive. Share the Dive with the service
 // account, or with a role it belongs to, before creating a session, for example
-// with motherduck_dive_grant. MotherDuck
+// with `DiveGrant`. MotherDuck
 // returns a 403 error if the service account cannot read the Dive.
 //
 // ## Example Usage
@@ -62,7 +62,7 @@ type GetDiveEmbedSessionArgs struct {
 	Context map[string]string `pulumi:"context"`
 	// Dive ID. Must be a UUID with no leading or trailing whitespace.
 	DiveId string `pulumi:"diveId"`
-	// Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with `jsonencode()`. The JSON encoding must be at most 64 KiB.
+	// Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with the JSON function of your language. The JSON encoding must be at most 64 KiB.
 	InitialState *string `pulumi:"initialState"`
 	// Optional override for the databases and shares the Dive renders against. When set, it replaces the Dive's declared required resources for this session. An empty list declares no resources, so the Dive attaches the whole workspace of the session user. The JSON encoding of the list must be at most 8192 bytes.
 	RequiredResources []GetDiveEmbedSessionRequiredResource `pulumi:"requiredResources"`
@@ -84,7 +84,7 @@ type GetDiveEmbedSessionResult struct {
 	Context map[string]string `pulumi:"context"`
 	// Dive ID. Must be a UUID with no leading or trailing whitespace.
 	DiveId string `pulumi:"diveId"`
-	// Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with `jsonencode()`. The JSON encoding must be at most 64 KiB.
+	// Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with the JSON function of your language. The JSON encoding must be at most 64 KiB.
 	InitialState *string `pulumi:"initialState"`
 	// Optional override for the databases and shares the Dive renders against. When set, it replaces the Dive's declared required resources for this session. An empty list declares no resources, so the Dive attaches the whole workspace of the session user. The JSON encoding of the list must be at most 8192 bytes.
 	RequiredResources []GetDiveEmbedSessionRequiredResource `pulumi:"requiredResources"`
@@ -113,7 +113,7 @@ type GetDiveEmbedSessionOutputArgs struct {
 	Context pulumi.StringMapInput `pulumi:"context"`
 	// Dive ID. Must be a UUID with no leading or trailing whitespace.
 	DiveId pulumi.StringInput `pulumi:"diveId"`
-	// Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with `jsonencode()`. The JSON encoding must be at most 64 KiB.
+	// Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with the JSON function of your language. The JSON encoding must be at most 64 KiB.
 	InitialState pulumi.StringPtrInput `pulumi:"initialState"`
 	// Optional override for the databases and shares the Dive renders against. When set, it replaces the Dive's declared required resources for this session. An empty list declares no resources, so the Dive attaches the whole workspace of the session user. The JSON encoding of the list must be at most 8192 bytes.
 	RequiredResources GetDiveEmbedSessionRequiredResourceArrayInput `pulumi:"requiredResources"`
@@ -158,7 +158,7 @@ func (o GetDiveEmbedSessionResultOutput) DiveId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiveEmbedSessionResult) string { return v.DiveId }).(pulumi.StringOutput)
 }
 
-// Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with `jsonencode()`. The JSON encoding must be at most 64 KiB.
+// Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with the JSON function of your language. The JSON encoding must be at most 64 KiB.
 func (o GetDiveEmbedSessionResultOutput) InitialState() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDiveEmbedSessionResult) *string { return v.InitialState }).(pulumi.StringPtrOutput)
 }

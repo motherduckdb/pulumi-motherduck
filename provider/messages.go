@@ -40,10 +40,35 @@ var messageEdits = []struct{ old, new string }{
 	{"In the same configuration", "In the same program"},
 	{"in the same configuration", "in the same program"},
 	{"Restore the previous description in the configuration", "Restore the previous description in the program"},
+	{"jsonencode({ region = \"emea\" })", "`{\"region\": \"emea\"}`"},
+	// Property names outside backticks. The code span rule translates them.
+	{"do not support cooldown_seconds", "do not support a cooldown"},
+	{"Remove read_write_cooldown_seconds or choose a non-Pulse read_write_instance_size", "Remove `read_write_cooldown_seconds` or choose a non-Pulse `read_write_instance_size`"},
+	{"Remove read_scaling_cooldown_seconds or choose a non-Pulse read_scaling_instance_size", "Remove `read_scaling_cooldown_seconds` or choose a non-Pulse `read_scaling_instance_size`"},
+	{"quoting in secret_sql.", "quoting in `secret_sql`."},
+	{"Check link_state and", "Check `link_state` and"},
+	{"clear operation for access_token_name.", "clear operation for `access_token_name`."},
+	{"Flight instance_type ", "Flight `instance_type` "},
+	{"does not accept role_names in this session. Omit role_names and", "does not accept `role_names` in this session. Omit `role_names` and"},
+	{"with grantee_type = \"role\" per role. Set access = \"user\" to", "with `grantee_type = \"role\"` per role. Set `access = \"user\"` to"},
+	{"filter and after_line_number cannot be combined with offset. Use after_line_number to", "`filter` and `after_line_number` cannot be combined with `offset`. Use `after_line_number` to"},
+	{"filter and after_line_number read forward, so they cannot be combined with order = \"desc\"", "`filter` and `after_line_number` read forward, so they cannot be combined with `order = \"desc\"`"},
+	{"flight_id and run_number are required", "`flight_id` and `run_number` are required"},
+	{"end_time %s must be later than start_time %s", "`end_time` %s must be later than `start_time` %s"},
+	{"ignores session_name and session_hint when", "ignores `session_name` and `session_hint` when"},
+	{"set session_name or session_hint, not both", "set `session_name` or `session_hint`, not both"},
+	{"conflicts with session_name and session_hint", "conflicts with `session_name` and `session_hint`"},
+	{"Use session_name instead. MotherDuck treats session_hint as a deprecated alias for session_name.", "Use `session_name` instead. MotherDuck treats `session_hint` as a deprecated alias for `session_name`."},
+	{"initial_state could", "`initial_state` could"},
+	{"initial_state encodes", "`initial_state` encodes"},
+	{"initial_state must", "`initial_state` must"},
+	{"required_resources encodes", "`required_resources` encodes"},
+	{"unable to read required_resources", "unable to read `required_resources`"},
 	{" data source", " function"},
 }
 
 var (
+	requiredName  = regexp.MustCompile(`^([a-z]+(?:_[a-z]+)+) is required$`)
 	codeSpan      = regexp.MustCompile("`[^`\n]+`")
 	snakeCase     = regexp.MustCompile(`\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b`)
 	terraformType = regexp.MustCompile(`(^|[^"\w])(motherduck_[a-z0-9_]+)(\.<name>)?( data source)?`)
@@ -53,7 +78,7 @@ var (
 type messages struct {
 	resources  map[string]string            // motherduck_role_grant to RoleGrant
 	functions  map[string]string            // motherduck_database to getDatabase
-	properties map[string]map[string]string // names per Terraform type, "" for the provider
+	properties map[string]map[string]string // names per Terraform type, "" for the provider, nested ones included
 }
 
 func newMessages(info tfbridge.ProviderInfo) *messages {
@@ -64,6 +89,19 @@ func newMessages(info tfbridge.ProviderInfo) *messages {
 		}
 		schema.Range(func(name string, _ shimapi.Schema) bool {
 			m.properties[typ][name] = tfbridge.TerraformToPulumiNameV2(name, schema, fields)
+			return true
+		})
+		// A nested property can share its name with one of the resource, such as
+		// the name of a table column. The resource's own spelling wins.
+		schema.Range(func(_ string, property shimapi.Schema) bool {
+			if nested := nestedSchema(property); nested != nil {
+				nested.Range(func(name string, _ shimapi.Schema) bool {
+					if m.properties[typ][name] == "" {
+						m.properties[typ][name] = tfbridge.TerraformToPulumiNameV2(name, nested, nil)
+					}
+					return true
+				})
+			}
 			return true
 		})
 	}
@@ -79,6 +117,18 @@ func newMessages(info tfbridge.ProviderInfo) *messages {
 	})
 	add("", info.P.Schema(), info.Config)
 	return m
+}
+
+// nestedSchema returns the schema of the objects in a property, or nil when
+// the property holds plain values.
+func nestedSchema(property shimapi.Schema) shimapi.SchemaMap {
+	switch elem := property.Elem().(type) {
+	case shimapi.Resource:
+		return elem.Schema()
+	case shimapi.Schema:
+		return nestedSchema(elem)
+	}
+	return nil
 }
 
 // rewrite translates the text and moves the attribute into it. The bridge
@@ -126,6 +176,7 @@ func (m *messages) translate(typ, text string) string {
 	for _, edit := range messageEdits {
 		text = strings.ReplaceAll(text, edit.old, edit.new)
 	}
+	text = requiredName.ReplaceAllString(text, "`$1` is required")
 	text = codeSpan.ReplaceAllStringFunc(text, func(span string) string {
 		return snakeCase.ReplaceAllStringFunc(span, func(name string) string { return m.property(typ, name) })
 	})

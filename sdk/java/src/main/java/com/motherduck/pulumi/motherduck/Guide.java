@@ -54,7 +54,7 @@ import javax.annotation.Nullable;
  * grants. Set `access = &#34;organization&#34;` to share with everyone. Removing
  * `access` from configuration leaves the current setting in place. Omit it
  * if another resource or tool manages the organization grant. Review all
- * direct grants with motherduck_guide_grantees.
+ * direct grants with `getGuideGrantees`.
  * 
  * The experimental combination of `access = &#34;role&#34;` and `roleNames` requires
  * a session whose `MD_SET_GUIDE_ACCESS` accepts `roleNames`. For standard

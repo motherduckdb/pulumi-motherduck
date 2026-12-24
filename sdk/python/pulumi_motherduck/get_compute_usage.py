@@ -143,15 +143,15 @@ def get_compute_usage(end_time: Optional[_builtins.str] = None,
     timestamps with a time zone offset, such as `2026-11-01T00:00:00Z`. MotherDuck
     reports uptime as a decimal string. Use `tonumber()` to sum it.
 
-    This data source requires a MotherDuck client that exposes
+    This function requires a MotherDuck client that exposes
     `md_compute_usage`. When the connected client does not, the read fails with a
     `MotherDuck SQL function unavailable` error instead of returning no rows.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it with credentials that can read them. See
     authentication.
 
-    For per-run Flight hours, see motherduck_flight_usage.
+    For per-run Flight hours, see `getFlightUsage`.
 
 
     :param _builtins.str end_time: Optional RFC 3339 timestamp, for example `2026-11-02T00:00:00Z`. Returns only usage windows that end at or before it. Must be later than `start_time` when both are set.
@@ -198,15 +198,15 @@ def get_compute_usage_output(end_time: pulumi.Input[Optional[Optional[_builtins.
     timestamps with a time zone offset, such as `2026-11-01T00:00:00Z`. MotherDuck
     reports uptime as a decimal string. Use `tonumber()` to sum it.
 
-    This data source requires a MotherDuck client that exposes
+    This function requires a MotherDuck client that exposes
     `md_compute_usage`. When the connected client does not, the read fails with a
     `MotherDuck SQL function unavailable` error instead of returning no rows.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it with credentials that can read them. See
     authentication.
 
-    For per-run Flight hours, see motherduck_flight_usage.
+    For per-run Flight hours, see `getFlightUsage`.
 
 
     :param _builtins.str end_time: Optional RFC 3339 timestamp, for example `2026-11-02T00:00:00Z`. Returns only usage windows that end at or before it. Must be later than `start_time` when both are set.

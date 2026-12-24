@@ -9,7 +9,7 @@ import * as utilities from "./utilities";
 /**
  * Lists files and folders for an object-storage path through MotherDuck SQL. Rows are sorted by name. Set `limit` and `offset` to page through large listings. Paging follows object key order, where a folder sorts as its name followed by a slash, so pages are stable. MotherDuck stops listing once it has returned one entry more than `limit` plus `offset`, or lists everything when that sum exceeds 4294967294.
  *
- * This data source inspects existing objects without taking lifecycle ownership.
+ * This function inspects existing objects without taking lifecycle ownership.
  * Use it after the referenced objects exist and with credentials that can read
  * them. See authentication.
  *
@@ -79,7 +79,7 @@ export interface GetFilesResult {
 /**
  * Lists files and folders for an object-storage path through MotherDuck SQL. Rows are sorted by name. Set `limit` and `offset` to page through large listings. Paging follows object key order, where a folder sorts as its name followed by a slash, so pages are stable. MotherDuck stops listing once it has returned one entry more than `limit` plus `offset`, or lists everything when that sum exceeds 4294967294.
  *
- * This data source inspects existing objects without taking lifecycle ownership.
+ * This function inspects existing objects without taking lifecycle ownership.
  * Use it after the referenced objects exist and with credentials that can read
  * them. See authentication.
  *

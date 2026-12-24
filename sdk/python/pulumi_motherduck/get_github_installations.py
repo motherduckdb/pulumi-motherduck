@@ -94,7 +94,7 @@ def get_github_installations(limit: Optional[_builtins.int] = None,
 
     Check for an active installation and the intended repository before deploying
     a Flight from GitHub. The list can be
-    empty when the integration is unavailable. This data source cannot install the
+    empty when the integration is unavailable. This function cannot install the
     app or change its permissions.
 
     Decode each installation's `repositories` with `jsondecode()`. Repositories
@@ -135,7 +135,7 @@ def get_github_installations_output(limit: pulumi.Input[Optional[Optional[_built
 
     Check for an active installation and the intended repository before deploying
     a Flight from GitHub. The list can be
-    empty when the integration is unavailable. This data source cannot install the
+    empty when the integration is unavailable. This function cannot install the
     app or change its permissions.
 
     Decode each installation's `repositories` with `jsondecode()`. Repositories

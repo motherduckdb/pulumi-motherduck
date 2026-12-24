@@ -244,14 +244,14 @@ public final class FlightRunState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `motherduck.getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run&#39;s status in the program before creating them.
+     * Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the update without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `motherduck.getFlightLogs`. If `timeoutSeconds` passes or the update is interrupted first, the provider stops waiting with a warning and the update succeeds. The run keeps running, `status` holds the last observed value, and the next update does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run&#39;s status in the program before creating them.
      * 
      */
     @Import(name="waitForStatus")
     private @Nullable Output<String> waitForStatus;
 
     /**
-     * @return Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `motherduck.getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run&#39;s status in the program before creating them.
+     * @return Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the update without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `motherduck.getFlightLogs`. If `timeoutSeconds` passes or the update is interrupted first, the provider stops waiting with a warning and the update succeeds. The run keeps running, `status` holds the last observed value, and the next update does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run&#39;s status in the program before creating them.
      * 
      */
     public Optional<Output<String>> waitForStatus() {
@@ -613,7 +613,7 @@ public final class FlightRunState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param waitForStatus Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `motherduck.getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run&#39;s status in the program before creating them.
+         * @param waitForStatus Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the update without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `motherduck.getFlightLogs`. If `timeoutSeconds` passes or the update is interrupted first, the provider stops waiting with a warning and the update succeeds. The run keeps running, `status` holds the last observed value, and the next update does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run&#39;s status in the program before creating them.
          * 
          * @return builder
          * 
@@ -624,7 +624,7 @@ public final class FlightRunState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param waitForStatus Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `motherduck.getFlightLogs`. If `timeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run&#39;s status in the program before creating them.
+         * @param waitForStatus Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the update without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `motherduck.getFlightLogs`. If `timeoutSeconds` passes or the update is interrupted first, the provider stops waiting with a warning and the update succeeds. The run keeps running, `status` holds the last observed value, and the next update does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run&#39;s status in the program before creating them.
          * 
          * @return builder
          * 

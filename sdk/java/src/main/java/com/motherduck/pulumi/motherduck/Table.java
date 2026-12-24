@@ -19,7 +19,7 @@ import javax.annotation.Nullable;
  * Manage a table&#39;s column definitions while a pipeline manages its rows. Use this
  * for stable landing or serving tables whose schema belongs in Pulumi.
  * 
- * ## Review the plan before applying
+ * ## Review the preview before updating
  * 
  * | Change | Pulumi action | Data impact |
  * | --- | --- | --- |
@@ -34,13 +34,13 @@ import javax.annotation.Nullable;
  * the addition before the type is known. The provider checks the resolved
  * type before changing the table. For an existing table, the column names and
  * the types of retained columns must be known during planning. Resolve those
- * inputs first if the plan cannot compare them.
+ * inputs first if the preview cannot compare them.
  * 
  * Before an in-place update, the provider checks the live table against the
  * saved plan. For example, if someone added another column after you planned,
  * the provider stops before it can drop that column. Review a new plan and
  * include the extra column in `columns` if you want to keep it. Avoid concurrent
- * schema edits during apply. The checks do not lock the table between statements.
+ * schema edits during the update. The checks do not lock the table between statements.
  * 
  * For a rename that must preserve values, plan a data migration before changing
  * the configuration. Give one tool ownership of the table definition.
@@ -54,17 +54,17 @@ import javax.annotation.Nullable;
  * `columns` is a map from column name to DuckDB type, so it does not carry an
  * order. Three optional arguments describe the rest of the table:
  * 
- * - `column_order` lists every column in the order the table should have. When
+ * - `columnOrders` lists every column in the order the table should have. When
  *   it is omitted, a new table gets its columns in alphabetical order. A column
  *   added later is always appended, so add its name at the end of the list.
- * - `primary_key` lists the key columns. It is set when the table is created.
+ * - `primaryKeys` lists the key columns. It is set when the table is created.
  *   DuckLake databases do not support primary keys.
- * - `not_null` lists the columns that reject `NULL`. It can change in place.
+ * - `notNulls` lists the columns that reject `NULL`. It can change in place.
  *   MotherDuck rejects `SET NOT NULL` when the column already holds a `NULL`.
  * 
  * When one of these arguments is omitted, Pulumi records what MotherDuck
  * reports and does not change it, so an imported table keeps its constraints.
- * Use explicit column lists in inserts unless `column_order` is set. Equivalent
+ * Use explicit column lists in inserts unless `columnOrders` is set. Equivalent
  * type aliases, such as `INT` and `INTEGER`, are compared semantically.
  * Respelling a type with an alias, for example after an import that recorded
  * `INTEGER`, updates state in place and does not replace the table.
@@ -86,7 +86,7 @@ import javax.annotation.Nullable;
  * names a different table and replaces it.
  * 
  * If the provider cannot compare column types during planning, for example after
- * a connection error, the plan fails instead of replacing the table. The provider
+ * a connection error, the preview fails instead of replacing the table. The provider
  * resolves column types in the current database of its connection, not in the
  * table&#39;s database. Qualify a type created with `CREATE TYPE` with its database
  * and schema, such as `analytics.main.mood`, or write out its definition, such as

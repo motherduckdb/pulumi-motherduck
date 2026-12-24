@@ -9,7 +9,7 @@ import * as utilities from "./utilities";
 /**
  * Lists versions for one MotherDuck Flight. MotherDuck returns up to 5,000 versions when `limit` is omitted. Set `limit` and `offset` to page through more. Rows in the returned page are sorted newest version first and include the `instanceType` of each version.
  *
- * This data source inspects existing objects without taking lifecycle ownership.
+ * This function inspects existing objects without taking lifecycle ownership.
  * Use it after the referenced objects exist and with credentials that can read
  * them. See authentication.
  *
@@ -80,7 +80,7 @@ export interface GetFlightVersionsResult {
 /**
  * Lists versions for one MotherDuck Flight. MotherDuck returns up to 5,000 versions when `limit` is omitted. Set `limit` and `offset` to page through more. Rows in the returned page are sorted newest version first and include the `instanceType` of each version.
  *
- * This data source inspects existing objects without taking lifecycle ownership.
+ * This function inspects existing objects without taking lifecycle ownership.
  * Use it after the referenced objects exist and with credentials that can read
  * them. See authentication.
  *

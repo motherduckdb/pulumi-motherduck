@@ -25,7 +25,7 @@ import javax.annotation.Nullable;
  * not found.
  * 
  * During refresh, the provider reads the grants from `MD_LIST_DIVE_GRANTEES`. If
- * the grant is revoked outside Pulumi, the next plan recreates it. If the Dive
+ * the grant is revoked outside Pulumi, the next update recreates it. If the Dive
  * is deleted, the grant is removed from state. MotherDuck resolves principal
  * names case-insensitively, so a change in the letter case of `granteeName` only
  * updates state and does not revoke the grant.
@@ -42,7 +42,7 @@ import javax.annotation.Nullable;
  *   already exists.
  * - To make a Dive private, import the existing organization grant as
  *   `&lt;dive_id&gt;/organization`, then remove the resource from the configuration.
- *   The next apply revokes it. Destroying an organization grant always revokes
+ *   The next update revokes it. Destroying an organization grant always revokes
  *   it, including one that MotherDuck created with the Dive.
  * 
  * ## Embedding

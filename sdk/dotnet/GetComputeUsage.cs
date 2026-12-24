@@ -27,15 +27,15 @@ namespace MotherDuckDB.MotherDuck
         /// timestamps with a time zone offset, such as `2026-11-01T00:00:00Z`. MotherDuck
         /// reports uptime as a decimal string. Use `tonumber()` to sum it.
         /// 
-        /// This data source requires a MotherDuck client that exposes
+        /// This function requires a MotherDuck client that exposes
         /// `md_compute_usage`. When the connected client does not, the read fails with a
         /// `MotherDuck SQL function unavailable` error instead of returning no rows.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it with credentials that can read them. See
         /// authentication.
         /// 
-        /// For per-run Flight hours, see motherduck_flight_usage.
+        /// For per-run Flight hours, see `getFlightUsage`.
         /// </summary>
         public static Task<GetComputeUsageResult> InvokeAsync(GetComputeUsageArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetComputeUsageResult>("motherduck:index/getComputeUsage:getComputeUsage", args ?? new GetComputeUsageArgs(), options.WithDefaults());
@@ -55,15 +55,15 @@ namespace MotherDuckDB.MotherDuck
         /// timestamps with a time zone offset, such as `2026-11-01T00:00:00Z`. MotherDuck
         /// reports uptime as a decimal string. Use `tonumber()` to sum it.
         /// 
-        /// This data source requires a MotherDuck client that exposes
+        /// This function requires a MotherDuck client that exposes
         /// `md_compute_usage`. When the connected client does not, the read fails with a
         /// `MotherDuck SQL function unavailable` error instead of returning no rows.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it with credentials that can read them. See
         /// authentication.
         /// 
-        /// For per-run Flight hours, see motherduck_flight_usage.
+        /// For per-run Flight hours, see `getFlightUsage`.
         /// </summary>
         public static Output<GetComputeUsageResult> Invoke(GetComputeUsageInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetComputeUsageResult>("motherduck:index/getComputeUsage:getComputeUsage", args ?? new GetComputeUsageInvokeArgs(), options.WithDefaults());
@@ -83,15 +83,15 @@ namespace MotherDuckDB.MotherDuck
         /// timestamps with a time zone offset, such as `2026-11-01T00:00:00Z`. MotherDuck
         /// reports uptime as a decimal string. Use `tonumber()` to sum it.
         /// 
-        /// This data source requires a MotherDuck client that exposes
+        /// This function requires a MotherDuck client that exposes
         /// `md_compute_usage`. When the connected client does not, the read fails with a
         /// `MotherDuck SQL function unavailable` error instead of returning no rows.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it with credentials that can read them. See
         /// authentication.
         /// 
-        /// For per-run Flight hours, see motherduck_flight_usage.
+        /// For per-run Flight hours, see `getFlightUsage`.
         /// </summary>
         public static Output<GetComputeUsageResult> Invoke(GetComputeUsageInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetComputeUsageResult>("motherduck:index/getComputeUsage:getComputeUsage", args ?? new GetComputeUsageInvokeArgs(), options.WithDefaults());

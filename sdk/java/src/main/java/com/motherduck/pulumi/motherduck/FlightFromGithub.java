@@ -20,10 +20,10 @@ import javax.annotation.Nullable;
  * Manages one MotherDuck Flight from a GitHub folder. MotherDuck reads the folder on create and update. Refresh reads the deployed version without contacting GitHub. Set `link` to let MotherDuck sync the Flight when the folder changes.
  * 
  * Use Pulumi as the only deployment owner of this Flight. For Python supplied
- * directly in Pulumi, use motherduck_flight. Never declare the
+ * directly in Pulumi, use `Flight`. Never declare the
  * same Flight in both resources.
  * 
- * ## Before you apply
+ * ## Before you update
  * 
  * 1. Give the MotherDuck GitHub App access to the repository. Check the
  *    organization&#39;s installations.
@@ -83,14 +83,14 @@ import javax.annotation.Nullable;
  * ## Updates and drift
  * 
  * Change `github` to deploy a different revision in place. A branch or tag is
- * resolved at apply time. A push alone does not produce a Pulumi change.
+ * resolved during the update. A push alone does not produce a Pulumi change.
  * Change `syncRevision` to reread the same ref, for example from a CI run.
  * This value does not pin the commit. A rename or other update also reads the
  * folder. A sync can keep the current version if the folder is unchanged.
  * 
  * Refresh reads the Flight and its recorded source. A direct edit that creates a
  * version without a GitHub origin plans an in-place sync. Inspect the
- * version history before applying it.
+ * version history before updating.
  * Pulumi stores the source location and version metadata. This resource does
  * not store the Python files or runtime configuration.
  * 
@@ -121,7 +121,7 @@ import javax.annotation.Nullable;
  * - A change to `name` or `syncRevision` syncs from the link. A change to
  *   `github` or the include options removes the link and creates a new one. If the
  *   new folder cannot be read, the Flight keeps its version without a link, and
- *   the next plan links it again.
+ *   the next update links it again.
  * - `linkState` reports `sync_failed`, `folder_not_found` or `broken` when
  *   pushes stop reaching the Flight, and `linkError` gives the reason. Pulumi
  *   does not fail on these states. Check them in the program if a failed

@@ -66,7 +66,7 @@ def get_active_accounts(opts: Optional[pulumi.InvokeOptions] = None) -> Awaitabl
     """
     Reads preview active account and active Duckling metadata from the MotherDuck REST API.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 
@@ -90,7 +90,7 @@ def get_active_accounts_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi
     """
     Reads preview active account and active Duckling metadata from the MotherDuck REST API.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 

@@ -21,21 +21,21 @@ namespace MotherDuckDB.MotherDuck
         ///   not resolve the name of a share received from another account.
         /// - `Url` reads any share the caller can access, including a received share.
         ///   The URL is sensitive, so pass it through a sensitive variable or another
-        ///   sensitive value and keep it out of logs. The data source redacts share
+        ///   sensitive value and keep it out of logs. The function redacts share
         ///   URLs from error messages.
         /// 
-        /// The data source keeps the configured spelling of `Name` or `Url` instead of
+        /// The function keeps the configured spelling of `Name` or `Url` instead of
         /// the canonical value MotherDuck reports, so references to it stay stable.
         /// 
         /// `motherduck.getSharedWithMe` does not report the source database of received
-        /// shares. Use this data source with the share URL to read `SourceDatabase` and
+        /// shares. Use this function with the share URL to read `SourceDatabase` and
         /// `SourceDatabaseUuid` for a received share.
         /// 
         /// `Access`, `Visibility`, and `UpdateMode` are lowercase so they compare
         /// directly with the motherduck.Share resource arguments.
         /// A share that does not exist or is not visible to the caller fails the read.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
         /// them. See authentication.
         /// 
@@ -81,21 +81,21 @@ namespace MotherDuckDB.MotherDuck
         ///   not resolve the name of a share received from another account.
         /// - `Url` reads any share the caller can access, including a received share.
         ///   The URL is sensitive, so pass it through a sensitive variable or another
-        ///   sensitive value and keep it out of logs. The data source redacts share
+        ///   sensitive value and keep it out of logs. The function redacts share
         ///   URLs from error messages.
         /// 
-        /// The data source keeps the configured spelling of `Name` or `Url` instead of
+        /// The function keeps the configured spelling of `Name` or `Url` instead of
         /// the canonical value MotherDuck reports, so references to it stay stable.
         /// 
         /// `motherduck.getSharedWithMe` does not report the source database of received
-        /// shares. Use this data source with the share URL to read `SourceDatabase` and
+        /// shares. Use this function with the share URL to read `SourceDatabase` and
         /// `SourceDatabaseUuid` for a received share.
         /// 
         /// `Access`, `Visibility`, and `UpdateMode` are lowercase so they compare
         /// directly with the motherduck.Share resource arguments.
         /// A share that does not exist or is not visible to the caller fails the read.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
         /// them. See authentication.
         /// 
@@ -141,21 +141,21 @@ namespace MotherDuckDB.MotherDuck
         ///   not resolve the name of a share received from another account.
         /// - `Url` reads any share the caller can access, including a received share.
         ///   The URL is sensitive, so pass it through a sensitive variable or another
-        ///   sensitive value and keep it out of logs. The data source redacts share
+        ///   sensitive value and keep it out of logs. The function redacts share
         ///   URLs from error messages.
         /// 
-        /// The data source keeps the configured spelling of `Name` or `Url` instead of
+        /// The function keeps the configured spelling of `Name` or `Url` instead of
         /// the canonical value MotherDuck reports, so references to it stay stable.
         /// 
         /// `motherduck.getSharedWithMe` does not report the source database of received
-        /// shares. Use this data source with the share URL to read `SourceDatabase` and
+        /// shares. Use this function with the share URL to read `SourceDatabase` and
         /// `SourceDatabaseUuid` for a received share.
         /// 
         /// `Access`, `Visibility`, and `UpdateMode` are lowercase so they compare
         /// directly with the motherduck.Share resource arguments.
         /// A share that does not exist or is not visible to the caller fails the read.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
         /// them. See authentication.
         /// 

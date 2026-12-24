@@ -13,15 +13,15 @@ namespace MotherDuckDB.MotherDuck
     /// <summary>
     /// Grant one user, service account, or role `READ` on a restricted share.
     /// Apply as the **share owner**. Use one resource per direct grant. Refresh
-    /// checks `MD_LIST_SHARE_GRANTEES` and restores a revoked grant on the next apply.
+    /// checks `MD_LIST_SHARE_GRANTEES` and restores a revoked grant on the next update.
     /// 
     /// | Recipient | `GranteeType` | `Username` |
     /// | --- | --- | --- |
     /// | User or service account | `user` (default) | MotherDuck username |
-    /// | Role | `role` | Role name, for example `motherduck_role.analytics_readers.name` |
+    /// | Role | `role` | Role name, for example `role.name` |
     /// 
     /// MotherDuck SQL decides which principals are grantable. A session name,
-    /// email address, or `motherduck_current_user.value` may not be the recipient's
+    /// email address, or `getCurrentUser.value` may not be the recipient's
     /// username. Check users if you have admin access.
     /// Changing only the letter case of `Share` or `Username` updates state in place.
     /// 
@@ -90,7 +90,7 @@ namespace MotherDuckDB.MotherDuck
     /// 
     /// ## Audit the full audience
     /// 
-    /// This resource owns one grant. To review direct grants and the whole-organization or public audience created by the share's `Access` mode, read motherduck_share_grants.
+    /// This resource owns one grant. To review direct grants and the whole-organization or public audience created by the share's `Access` mode, read `getShareGrants`.
     /// 
     /// ## Import
     /// 

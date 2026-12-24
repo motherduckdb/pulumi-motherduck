@@ -30,8 +30,9 @@ the `deleteBeforeReplace` resource option and accept a gap without a valid token
   left out. Pulumi records every input, so they would not keep a value out of the
   state, and Pulumi would not notice when it changes.
 - Function results are plain values. `getDiveEmbedSession` returns a credential
-  in `session`, and `rowsJson` can hold sensitive rows. Wrap them with
-  `pulumi.secret()` before exporting them or passing them to a resource.
+  in `session`, `rowsJson` can hold sensitive rows, and `githubLink` can identify
+  private code. Wrap them with `pulumi.secret()` before exporting them or passing
+  them to a resource.
 
 ## Failed updates
 
@@ -41,6 +42,9 @@ the error. The next `pulumi up` finishes it and does not create a second one. An
 update that fails halfway is recorded the same way.
 
 - A `FlightRun` that fails is not recorded. The next update starts a new run.
+- Interrupting `pulumi up` once stops the running operation. A `FlightRun` that
+  waits for its run is recorded with a warning, and the run continues in
+  MotherDuck.
 - If the connection drops before MotherDuck returns the ID of a new Flight, Dive,
   or Guide, the provider cannot know whether it exists. Look for it in MotherDuck
   before running the update again, because these names are not unique.

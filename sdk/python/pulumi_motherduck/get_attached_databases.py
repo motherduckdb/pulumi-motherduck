@@ -66,7 +66,7 @@ def get_attached_databases(opts: Optional[pulumi.InvokeOptions] = None) -> Await
     """
     Reads databases attached to the current MotherDuck SQL session. Rows are sorted by alias and name.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 
@@ -90,7 +90,7 @@ def get_attached_databases_output(opts: Optional[Union[pulumi.InvokeOptions, pul
     """
     Reads databases attached to the current MotherDuck SQL session. Rows are sorted by alias and name.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 

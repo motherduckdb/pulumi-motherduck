@@ -80,14 +80,14 @@ public final class DiveArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the apply keeps the Dive with a warning and the next plan retries the status in place. Removing a configured value keeps the last applied status.
+     * Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the update keeps the Dive with a warning and the next update retries the status in place. Removing a configured value keeps the last applied status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the apply keeps the Dive with a warning and the next plan retries the status in place. Removing a configured value keeps the last applied status.
+     * @return Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the update keeps the Dive with a warning and the next update retries the status in place. Removing a configured value keeps the last applied status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -249,7 +249,7 @@ public final class DiveArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the apply keeps the Dive with a warning and the next plan retries the status in place. Removing a configured value keeps the last applied status.
+         * @param status Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the update keeps the Dive with a warning and the next update retries the status in place. Removing a configured value keeps the last applied status.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class DiveArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the apply keeps the Dive with a warning and the next plan retries the status in place. Removing a configured value keeps the last applied status.
+         * @param status Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the update keeps the Dive with a warning and the next update retries the status in place. Removing a configured value keeps the last applied status.
          * 
          * @return builder
          * 

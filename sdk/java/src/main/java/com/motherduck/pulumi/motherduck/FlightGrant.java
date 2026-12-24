@@ -32,13 +32,13 @@ import javax.annotation.Nullable;
  * started by such a principal behaves in Pulumi.
  * 
  * During refresh, the provider reads the grants from `MD_LIST_FLIGHT_GRANTEES`.
- * If the grant is revoked outside Pulumi, the next plan recreates it. If the
+ * If the grant is revoked outside Pulumi, the next update recreates it. If the
  * Flight is deleted, the grant is removed from state. MotherDuck resolves
  * principal names case-insensitively, so a change in the letter case of
  * `granteeName` only updates state and does not revoke the grant.
  * 
  * To review all principals that can run a Flight, read
- * motherduck_flight_grantees.
+ * `getFlightGrantees`.
  * 
  * ## Example Usage
  * 

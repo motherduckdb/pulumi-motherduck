@@ -143,7 +143,7 @@ func TestCredentialsHaveNoDefault(t *testing.T) {
 func TestDescriptionsNamePulumi(t *testing.T) {
 	_, spec := readSchema(t)
 	span := regexp.MustCompile(`(?s)<span[^>]*>(.*?)</span>`)
-	forbidden := regexp.MustCompile(`\bTerraform\b|\bterraform (init|plan|apply|state|import)\b|prevent_destroy|precondition`)
+	forbidden := regexp.MustCompile(`\bTerraform\b|\bterraform (init|plan|apply|state|import)\b|prevent_destroy|precondition|\bmotherduck_[a-z]|\bdata\s+source\b|\b(the|next|first|at|on|until)\s+apply\b|\btaint|jsonencode|templatefile|\breplaceTriggeredBy\b`)
 	check := func(token, text string) {
 		for i, part := range strings.Split(span.ReplaceAllString(text, "$1"), "```") {
 			if match := forbidden.FindString(part); i%2 == 0 && match != "" {
@@ -163,6 +163,59 @@ func TestDescriptionsNamePulumi(t *testing.T) {
 	for token, function := range spec.Functions {
 		if !strings.HasPrefix(token, "pulumi:") {
 			check(token, function.Description)
+			if function.Inputs != nil {
+				for name, property := range function.Inputs.Properties {
+					check(token+"."+name, property.Description)
+				}
+			}
+		}
+	}
+	for token, typ := range spec.Types {
+		for name, property := range typ.Properties {
+			check(token+"."+name, property.Description)
+		}
+	}
+}
+
+// TestPluralNamesAreDocumented finds properties that Pulumi names differently
+// from Terraform. The prose has to use the name that a program can set.
+func TestPluralNamesAreDocumented(t *testing.T) {
+	renamed := map[string]bool{}
+	for _, properties := range newMessages(Provider()).properties {
+		for upstream, name := range properties {
+			if name != tfbridge.TerraformToPulumiNameV2(upstream, nil, nil) {
+				renamed[upstream] = true
+			}
+		}
+	}
+	delete(renamed, "filter") // see propertyEdits
+	for _, name := range pluralNames {
+		if !renamed[name] {
+			t.Errorf("%s is in pluralNames but keeps its name", name)
+		}
+		delete(renamed, name)
+	}
+	for name := range renamed {
+		t.Errorf("Pulumi renames %s, add it to pluralNames in docs.go", name)
+	}
+	_, spec := readSchema(t)
+	description := spec.Resources["motherduck:index/table:Table"].Description
+	if !strings.Contains(description, "`primaryKeys`") || strings.Contains(description, "`primary_key`") {
+		t.Error("the Table description does not name the primaryKeys property")
+	}
+}
+
+func TestNameTypes(t *testing.T) {
+	upstream := newMessages(Provider())
+	for in, want := range map[string]string{
+		"Review them with motherduck_dive_grantees.":                                              "Review them with `getDiveGrantees`.",
+		"For example `motherduck_share.url`.":                                                     "For example `share.url`.",
+		"Use motherduck_flight.\n```hcl\nmotherduck_flight\n```\n":                                "Use `Flight`.\n```hcl\nmotherduck_flight\n```\n",
+		"See <span pulumi-lang-hcl=\"`motherduck_share`\">`motherduck.Share`</span> data source.": "See `getShare` function.",
+		"See <span pulumi-lang-hcl=\"`motherduck_share`\">`motherduck.Share`</span>.":             "See <span pulumi-lang-hcl=\"`motherduck_share`\">`motherduck.Share`</span>.",
+	} {
+		if got := nameTypes(in, upstream); got != want {
+			t.Errorf("nameTypes(%q)\n got %q\nwant %q", in, got, want)
 		}
 	}
 }

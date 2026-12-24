@@ -15,7 +15,7 @@ namespace MotherDuckDB.MotherDuck
         /// <summary>
         /// Lists runs for one MotherDuck Flight, newest first. MotherDuck skips `Offset` runs and returns up to `Limit` runs, defaulting to 50. New runs can shift the results between page requests.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
         /// them. See authentication.
         /// 
@@ -52,7 +52,7 @@ namespace MotherDuckDB.MotherDuck
         /// <summary>
         /// Lists runs for one MotherDuck Flight, newest first. MotherDuck skips `Offset` runs and returns up to `Limit` runs, defaulting to 50. New runs can shift the results between page requests.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
         /// them. See authentication.
         /// 
@@ -89,7 +89,7 @@ namespace MotherDuckDB.MotherDuck
         /// <summary>
         /// Lists runs for one MotherDuck Flight, newest first. MotherDuck skips `Offset` runs and returns up to `Limit` runs, defaulting to 50. New runs can shift the results between page requests.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
         /// them. See authentication.
         /// 

@@ -15,7 +15,7 @@ namespace MotherDuckDB.MotherDuck
         /// <summary>
         /// Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `Limit`, MotherDuck returns only the most recent 100 lines. Set `Limit` to read a window of lines from the start of the log, add `Offset` to skip lines, and set `order = "desc"` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `Offset` without `Limit` skips lines within the most recent 100. Set `Limit` to read more of a long log. Set `Filters` or `AfterLineNumber` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `WithMarkers` reveals.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
         /// them. See authentication.
         /// 
@@ -59,7 +59,7 @@ namespace MotherDuckDB.MotherDuck
         /// <summary>
         /// Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `Limit`, MotherDuck returns only the most recent 100 lines. Set `Limit` to read a window of lines from the start of the log, add `Offset` to skip lines, and set `order = "desc"` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `Offset` without `Limit` skips lines within the most recent 100. Set `Limit` to read more of a long log. Set `Filters` or `AfterLineNumber` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `WithMarkers` reveals.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
         /// them. See authentication.
         /// 
@@ -103,7 +103,7 @@ namespace MotherDuckDB.MotherDuck
         /// <summary>
         /// Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `Limit`, MotherDuck returns only the most recent 100 lines. Set `Limit` to read a window of lines from the start of the log, add `Offset` to skip lines, and set `order = "desc"` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `Offset` without `Limit` skips lines within the most recent 100. Set `Limit` to read more of a long log. Set `Filters` or `AfterLineNumber` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `WithMarkers` reveals.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
         /// them. See authentication.
         /// 

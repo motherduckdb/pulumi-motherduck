@@ -47,14 +47,14 @@ public final class DiveRequiredResourceArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `motherduck_share.url`. This value is sensitive.
+     * MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `share.url`. This value is sensitive.
      * 
      */
     @Import(name="url", required=true)
     private Output<String> url;
 
     /**
-     * @return MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `motherduck_share.url`. This value is sensitive.
+     * @return MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `share.url`. This value is sensitive.
      * 
      */
     public Output<String> url() {
@@ -130,7 +130,7 @@ public final class DiveRequiredResourceArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param url MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `motherduck_share.url`. This value is sensitive.
+         * @param url MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `share.url`. This value is sensitive.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class DiveRequiredResourceArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param url MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `motherduck_share.url`. This value is sensitive.
+         * @param url MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `share.url`. This value is sensitive.
          * 
          * @return builder
          * 

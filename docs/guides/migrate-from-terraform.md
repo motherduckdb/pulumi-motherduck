@@ -8,7 +8,7 @@ deleted in MotherDuck. The steps below use TypeScript.
 The Terraform converter needs the plugin to translate resource names:
 
 ```shell
-pulumi plugin install resource motherduck v0.1.1 \
+pulumi plugin install resource motherduck v0.1.2 \
   --server github://api.github.com/motherduckdb/pulumi-motherduck
 ```
 
@@ -26,7 +26,7 @@ provider:
 
 1. Delete the `sdks` directory, and remove `@pulumi/motherduck` and
    `allowScripts` from `package.json`.
-2. Run `pulumi package add motherduck@0.1.1`.
+2. Run `pulumi package add motherduck@0.1.2`.
 3. In `index.ts`, import from `@motherduck/pulumi` instead of `@pulumi/motherduck`.
 
 In Python, delete `sdks`, remove `sdks/motherduck` from `requirements.txt`, and run

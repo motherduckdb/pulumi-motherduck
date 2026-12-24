@@ -18,7 +18,7 @@ namespace MotherDuckDB.MotherDuck
         /// Business plan or an active free trial, and `Username` must be a service account
         /// in the same organization that can read the Dive. Share the Dive with the service
         /// account, or with a role it belongs to, before creating a session, for example
-        /// with motherduck_dive_grant. MotherDuck
+        /// with `DiveGrant`. MotherDuck
         /// returns a 403 error if the service account cannot read the Dive.
         /// 
         /// ## Example Usage
@@ -50,7 +50,7 @@ namespace MotherDuckDB.MotherDuck
         /// Business plan or an active free trial, and `Username` must be a service account
         /// in the same organization that can read the Dive. Share the Dive with the service
         /// account, or with a role it belongs to, before creating a session, for example
-        /// with motherduck_dive_grant. MotherDuck
+        /// with `DiveGrant`. MotherDuck
         /// returns a 403 error if the service account cannot read the Dive.
         /// 
         /// ## Example Usage
@@ -82,7 +82,7 @@ namespace MotherDuckDB.MotherDuck
         /// Business plan or an active free trial, and `Username` must be a service account
         /// in the same organization that can read the Dive. Share the Dive with the service
         /// account, or with a role it belongs to, before creating a session, for example
-        /// with motherduck_dive_grant. MotherDuck
+        /// with `DiveGrant`. MotherDuck
         /// returns a 403 error if the service account cannot read the Dive.
         /// 
         /// ## Example Usage
@@ -131,7 +131,7 @@ namespace MotherDuckDB.MotherDuck
         public string DiveId { get; set; } = null!;
 
         /// <summary>
-        /// Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with `jsonencode()`. The JSON encoding must be at most 64 KiB.
+        /// Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with the JSON function of your language. The JSON encoding must be at most 64 KiB.
         /// </summary>
         [Input("initialState")]
         public string? InitialState { get; set; }
@@ -200,7 +200,7 @@ namespace MotherDuckDB.MotherDuck
         public Input<string> DiveId { get; set; } = null!;
 
         /// <summary>
-        /// Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with `jsonencode()`. The JSON encoding must be at most 64 KiB.
+        /// Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with the JSON function of your language. The JSON encoding must be at most 64 KiB.
         /// </summary>
         [Input("initialState")]
         public Input<string>? InitialState { get; set; }
@@ -261,7 +261,7 @@ namespace MotherDuckDB.MotherDuck
         /// </summary>
         public readonly string DiveId;
         /// <summary>
-        /// Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with `jsonencode()`. The JSON encoding must be at most 64 KiB.
+        /// Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with the JSON function of your language. The JSON encoding must be at most 64 KiB.
         /// </summary>
         public readonly string? InitialState;
         /// <summary>

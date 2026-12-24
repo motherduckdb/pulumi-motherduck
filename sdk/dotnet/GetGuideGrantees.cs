@@ -20,9 +20,9 @@ namespace MotherDuckDB.MotherDuck
         /// or an organization admin to see names. Other readers can see grant types
         /// with null names.
         /// 
-        /// Earlier experimental versions of this data source expected only roles.
+        /// Earlier experimental versions of this function expected only roles.
         /// To select roles from the full listing, filter on `row.grantee_type == "role"`.
-        /// To manage a grant, use motherduck_guide_grant.
+        /// To manage a grant, use `GuideGrant`.
         /// 
         /// ## Example Usage
         /// 
@@ -63,9 +63,9 @@ namespace MotherDuckDB.MotherDuck
         /// or an organization admin to see names. Other readers can see grant types
         /// with null names.
         /// 
-        /// Earlier experimental versions of this data source expected only roles.
+        /// Earlier experimental versions of this function expected only roles.
         /// To select roles from the full listing, filter on `row.grantee_type == "role"`.
-        /// To manage a grant, use motherduck_guide_grant.
+        /// To manage a grant, use `GuideGrant`.
         /// 
         /// ## Example Usage
         /// 
@@ -106,9 +106,9 @@ namespace MotherDuckDB.MotherDuck
         /// or an organization admin to see names. Other readers can see grant types
         /// with null names.
         /// 
-        /// Earlier experimental versions of this data source expected only roles.
+        /// Earlier experimental versions of this function expected only roles.
         /// To select roles from the full listing, filter on `row.grantee_type == "role"`.
-        /// To manage a grant, use motherduck_guide_grant.
+        /// To manage a grant, use `GuideGrant`.
         /// 
         /// ## Example Usage
         /// 

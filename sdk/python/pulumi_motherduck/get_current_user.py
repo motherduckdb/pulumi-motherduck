@@ -125,7 +125,7 @@ def get_current_user(opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGe
     """
     Reads the MotherDuck user for the current SQL session. `value` is the session user from `md_user()`. The other attributes come from `md_user_info()` and are null when the session does not expose them. When `md_user_info()` fails, they are null and the read adds a warning instead of failing.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 
@@ -154,7 +154,7 @@ def get_current_user_output(opts: Optional[Union[pulumi.InvokeOptions, pulumi.In
     """
     Reads the MotherDuck user for the current SQL session. `value` is the session user from `md_user()`. The other attributes come from `md_user_info()` and are null when the session does not expose them. When `md_user_info()` fails, they are null and the read adds a warning instead of failing.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 

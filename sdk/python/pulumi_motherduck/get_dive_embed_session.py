@@ -77,7 +77,7 @@ class GetDiveEmbedSessionResult:
     @pulumi.getter(name="initialState")
     def initial_state(self) -> Optional[_builtins.str]:
         """
-        Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with `jsonencode()`. The JSON encoding must be at most 64 KiB.
+        Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with the JSON function of your language. The JSON encoding must be at most 64 KiB.
         """
         return pulumi.get(self, "initial_state")
 
@@ -163,7 +163,7 @@ def get_dive_embed_session(context: Optional[Mapping[str, _builtins.str]] = None
     Business plan or an active free trial, and `username` must be a service account
     in the same organization that can read the Dive. Share the Dive with the service
     account, or with a role it belongs to, before creating a session, for example
-    with motherduck_dive_grant. MotherDuck
+    with `DiveGrant`. MotherDuck
     returns a 403 error if the service account cannot read the Dive.
 
     ## Example Usage
@@ -180,7 +180,7 @@ def get_dive_embed_session(context: Optional[Mapping[str, _builtins.str]] = None
 
     :param Mapping[str, _builtins.str] context: Optional key/value context that the session's token carries. Secure view policies read a value with `session_context('key')`, which returns NULL for a key the context does not set. Keys may contain letters, digits, `_` and `.`. MotherDuck lowercases them, so two keys that differ only in letter case are rejected. At most 64 keys and 4096 bytes of keys and values in total. Values must not contain a NUL character. The key `name` sets the session name and routes the session's requests, so it conflicts with `session_name` and `session_hint`. Its value must be 1 to 64 characters of letters, digits, `.`, `_` and `-`, starting with a letter or digit.
     :param _builtins.str dive_id: Dive ID. Must be a UUID with no leading or trailing whitespace.
-    :param _builtins.str initial_state: Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with `jsonencode()`. The JSON encoding must be at most 64 KiB.
+    :param _builtins.str initial_state: Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with the JSON function of your language. The JSON encoding must be at most 64 KiB.
     :param Sequence[Union['GetDiveEmbedSessionRequiredResourceArgs', 'GetDiveEmbedSessionRequiredResourceArgsDict', 'outputs.GetDiveEmbedSessionRequiredResourceResult']] required_resources: Optional override for the databases and shares the Dive renders against. When set, it replaces the Dive's declared required resources for this session. An empty list declares no resources, so the Dive attaches the whole workspace of the session user. The JSON encoding of the list must be at most 8192 bytes.
     :param _builtins.str session_hint: Deprecated alias for `session_name`. Must be non-blank when set.
     :param _builtins.str session_name: Optional name used to reuse the same read-scaling session across embed requests. Must be non-blank when set. Conflicts with `session_hint` and with the `name` key of `context`.
@@ -224,7 +224,7 @@ def get_dive_embed_session_output(context: pulumi.Input[Optional[Optional[Mappin
     Business plan or an active free trial, and `username` must be a service account
     in the same organization that can read the Dive. Share the Dive with the service
     account, or with a role it belongs to, before creating a session, for example
-    with motherduck_dive_grant. MotherDuck
+    with `DiveGrant`. MotherDuck
     returns a 403 error if the service account cannot read the Dive.
 
     ## Example Usage
@@ -241,7 +241,7 @@ def get_dive_embed_session_output(context: pulumi.Input[Optional[Optional[Mappin
 
     :param Mapping[str, _builtins.str] context: Optional key/value context that the session's token carries. Secure view policies read a value with `session_context('key')`, which returns NULL for a key the context does not set. Keys may contain letters, digits, `_` and `.`. MotherDuck lowercases them, so two keys that differ only in letter case are rejected. At most 64 keys and 4096 bytes of keys and values in total. Values must not contain a NUL character. The key `name` sets the session name and routes the session's requests, so it conflicts with `session_name` and `session_hint`. Its value must be 1 to 64 characters of letters, digits, `.`, `_` and `-`, starting with a letter or digit.
     :param _builtins.str dive_id: Dive ID. Must be a UUID with no leading or trailing whitespace.
-    :param _builtins.str initial_state: Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with `jsonencode()`. The JSON encoding must be at most 64 KiB.
+    :param _builtins.str initial_state: Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with the JSON function of your language. The JSON encoding must be at most 64 KiB.
     :param Sequence[Union['GetDiveEmbedSessionRequiredResourceArgs', 'GetDiveEmbedSessionRequiredResourceArgsDict', 'outputs.GetDiveEmbedSessionRequiredResourceResult']] required_resources: Optional override for the databases and shares the Dive renders against. When set, it replaces the Dive's declared required resources for this session. An empty list declares no resources, so the Dive attaches the whole workspace of the session user. The JSON encoding of the list must be at most 8192 bytes.
     :param _builtins.str session_hint: Deprecated alias for `session_name`. Must be non-blank when set.
     :param _builtins.str session_name: Optional name used to reuse the same read-scaling session across embed requests. Must be non-blank when set. Conflicts with `session_hint` and with the `name` key of `context`.

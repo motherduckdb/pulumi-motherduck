@@ -77,7 +77,7 @@ def get_current_user_tokens(opts: Optional[pulumi.InvokeOptions] = None) -> Awai
     AccessToken with an organization
     admin token over the REST API.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 
@@ -113,7 +113,7 @@ def get_current_user_tokens_output(opts: Optional[Union[pulumi.InvokeOptions, pu
     AccessToken with an organization
     admin token over the REST API.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 

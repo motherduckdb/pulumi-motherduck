@@ -18,7 +18,7 @@ public final class GetDiveEmbedSessionRequiredResource {
      */
     private @Nullable String alias;
     /**
-     * @return MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `motherduck_share.url`. Must be non-blank.
+     * @return MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `share.url`. Must be non-blank.
      * 
      */
     private String url;
@@ -32,7 +32,7 @@ public final class GetDiveEmbedSessionRequiredResource {
         return Optional.ofNullable(this.alias);
     }
     /**
-     * @return MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `motherduck_share.url`. Must be non-blank.
+     * @return MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `share.url`. Must be non-blank.
      * 
      */
     public String url() {

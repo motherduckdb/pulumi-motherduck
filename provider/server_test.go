@@ -8,13 +8,18 @@ import (
 	"go/ast"
 	"go/parser"
 	"go/token"
+	"io"
 	"io/fs"
+	"net/http"
+	"net/http/httptest"
 	"os/exec"
 	"path/filepath"
 	"regexp"
 	"strconv"
 	"strings"
+	"sync"
 	"testing"
+	"time"
 
 	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
@@ -22,6 +27,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/rpcutil/rpcerror"
 	pulumirpc "github.com/pulumi/pulumi/sdk/v3/proto/go"
+	"google.golang.org/protobuf/types/known/emptypb"
 	"google.golang.org/protobuf/types/known/structpb"
 )
 
@@ -265,6 +271,130 @@ func TestFailedUpdateRecordsWhatChanged(t *testing.T) {
 	}
 }
 
+// The engine updates an object once more after a recorded failure, even when
+// nothing is left to change. Role rejects every update, so that update used to
+// fail on each run.
+func TestUpdateWithoutChangesReadsTheObject(t *testing.T) {
+	urn := "urn:pulumi:test::test::motherduck:index/role:Role::r"
+	role := map[string]tftypes.Value{
+		"id": str("readers"), "name": str("readers"), "role_type": str("custom"), "created_at": str("today"),
+	}
+	created := map[string]any{"id": "readers", "name": "readers", "roleType": "custom", "createdAt": "today",
+		"__meta": fmt.Sprintf(`{"schema_version":"%d"}`, Provider().P.ResourcesMap().Get("motherduck_role").SchemaVersion())}
+	for _, tt := range []struct {
+		name    string
+		read    map[string]tftypes.Value
+		wantErr string
+	}{
+		{"object can be read", role, ""},
+		{"object cannot be read", nil, "connection lost"},
+	} {
+		t.Run(tt.name, func(t *testing.T) {
+			fake := &fakeMotherDuck{read: tt.read}
+			server := startFake(t, fake)
+			resp, err := server.Update(context.Background(), &pulumirpc.UpdateRequest{
+				Id: "readers", Urn: urn, Olds: object(t, created),
+				OldInputs: object(t, map[string]any{"name": "readers"}), News: object(t, map[string]any{"name": "readers"}),
+			})
+			if fake.calls != 0 {
+				t.Errorf("MotherDuck received %d updates, want none", fake.calls)
+			}
+			if tt.wantErr != "" {
+				if err == nil || !strings.Contains(err.Error(), tt.wantErr) {
+					t.Errorf("error = %v, want %q", err, tt.wantErr)
+				}
+				return
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got := resp.GetProperties().GetFields()["name"].GetStringValue(); got != "readers" {
+				t.Errorf("name = %q, want readers", got)
+			}
+		})
+	}
+}
+
+// Interrupting an update has to end the call that is waiting for MotherDuck.
+func TestCancelEndsARunningCall(t *testing.T) {
+	started := make(chan struct{})
+	var once sync.Once
+	api := httptest.NewServer(http.HandlerFunc(func(_ http.ResponseWriter, req *http.Request) {
+		_, _ = io.Copy(io.Discard, req.Body)
+		once.Do(func() { close(started) })
+		<-req.Context().Done()
+	}))
+	defer api.Close()
+
+	packageSchema, _ := readSchema(t)
+	server, err := newServer(context.Background(), testSink{t}, packageSchema, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	config := object(t, map[string]any{"adminToken": "not-a-token", "apiBaseUrl": api.URL, "requestTimeoutSeconds": 60})
+	if _, err := server.Configure(context.Background(), &pulumirpc.ConfigureRequest{Args: config, AcceptSecrets: true}); err != nil {
+		t.Fatal(err)
+	}
+	done := make(chan error, 1)
+	go func() {
+		_, err := server.Create(context.Background(), &pulumirpc.CreateRequest{
+			Urn:        "urn:pulumi:test::test::motherduck:index/serviceAccount:ServiceAccount::a",
+			Properties: object(t, map[string]any{"username": "svc_test"}),
+		})
+		done <- err
+	}()
+	select {
+	case <-started:
+	case err := <-done:
+		t.Fatalf("the create ended before it was cancelled: %v", err)
+	}
+	if _, err := server.Cancel(context.Background(), &emptypb.Empty{}); err != nil {
+		t.Fatal(err)
+	}
+	select {
+	case err := <-done:
+		if err == nil {
+			t.Error("the cancelled create reports success")
+		}
+	case <-time.After(20 * time.Second):
+		api.CloseClientConnections()
+		t.Fatal("the create goes on after the cancellation")
+	}
+}
+
+// MotherDuck reports the kind of each resource that a Dive mounts. The provider
+// rejects that value in a program, so an import must not suggest it.
+func TestImportLeavesOutReadOnlyValues(t *testing.T) {
+	fake := &fakeMotherDuck{}
+	server := startFake(t, fake)
+	typ := fake.typeOf("motherduck_dive").AttributeTypes["required_resources"]
+	mount := typ.(tftypes.List).ElementType
+	fake.read = map[string]tftypes.Value{
+		"id": str("0f6c9c1e-6c1f-4a35-9d5e-0d1f2a3b4c5d"), "title": str("Dive"), "content": str("text"),
+		"required_resources": tftypes.NewValue(typ, []tftypes.Value{tftypes.NewValue(mount, map[string]tftypes.Value{
+			"url": str("md:db"), "alias": str("db"), "resource_type": str("database"),
+		})}),
+	}
+	urn := "urn:pulumi:test::test::motherduck:index/dive:Dive::d"
+	resp, err := server.Read(context.Background(), &pulumirpc.ReadRequest{Id: "0f6c9c1e-6c1f-4a35-9d5e-0d1f2a3b4c5d", Urn: urn})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(resp.GetProperties().String(), "resourceType") {
+		t.Error("the state lost resourceType")
+	}
+	if inputs := resp.GetInputs().String(); strings.Contains(inputs, "resourceType") || !strings.Contains(inputs, "md:db") {
+		t.Errorf("imported inputs are %s", inputs)
+	}
+	check, err := server.Check(context.Background(), &pulumirpc.CheckRequest{Urn: urn, News: resp.GetInputs()})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if failures := check.GetFailures(); len(failures) > 0 {
+		t.Errorf("the imported inputs are not valid: %v", failures)
+	}
+}
+
 func TestCustomTimeouts(t *testing.T) {
 	var got string
 	timeout := func(typ tftypes.Type, state *tfprotov6.DynamicValue, operation string) string {
@@ -296,12 +426,12 @@ func TestCustomTimeouts(t *testing.T) {
 	server := startFake(t, fake)
 	urn := "urn:pulumi:test::test::motherduck:index/database:Database::db"
 	created, err := server.Create(context.Background(), &pulumirpc.CreateRequest{
-		Urn: urn, Properties: object(t, map[string]any{"name": "db"}), Timeout: 5400})
+		Urn: urn, Properties: object(t, map[string]any{"name": "db"}), Timeout: 1080000})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got != "5400s" {
-		t.Errorf("create timeout = %q, want 5400s", got)
+	if got != "1080000s" {
+		t.Errorf("create timeout = %q, want 1080000s", got)
 	}
 	if v := created.GetProperties().GetFields()["timeouts"]; v != nil && v.GetStructValue() != nil {
 		t.Errorf("the timeout was recorded in the state: %v", v)
@@ -327,6 +457,9 @@ func TestTranslateMessages(t *testing.T) {
 		{"motherduck_flight_run", "Inspect logs with the sensitive motherduck_flight_logs data source.",
 			"Inspect logs with the sensitive getFlightLogs function."},
 		{"motherduck_database", "Set its `source_database` to the name.", "Set its `sourceDatabase` to the name."},
+		{"motherduck_database", "`iceberg` requires `default_schema`.", "`iceberg` requires `defaultSchema`."},
+		{"motherduck_duckling_config", "MotherDuck Pulse instances do not support cooldown_seconds. Remove read_write_cooldown_seconds or choose a non-Pulse read_write_instance_size.",
+			"MotherDuck Pulse instances do not support a cooldown. Remove `readWriteCooldownSeconds` or choose a non-Pulse `readWriteInstanceSize`."},
 		// Names of the user's own objects stay as they are.
 		{"motherduck_view", `Catalog Error: Table "motherduck_share" or my_table or terraform_state does not exist`,
 			`Catalog Error: Table "motherduck_share" or my_table or terraform_state does not exist`},
@@ -334,6 +467,13 @@ func TestTranslateMessages(t *testing.T) {
 		if got := m.translate(tt.typ, tt.in); got != tt.want {
 			t.Errorf("translate(%q)\n got %q\nwant %q", tt.in, got, tt.want)
 		}
+	}
+
+	path := tftypes.NewAttributePath().WithAttributeName("iceberg").WithAttributeName("endpoint_type")
+	nested := []*tfprotov6.Diagnostic{{Attribute: path, Detail: "Invalid."}}
+	m.rewrite("motherduck_database", nested)
+	if want := "Property `iceberg.endpointType`: Invalid."; nested[0].Detail != want {
+		t.Errorf("nested property\n got %q\nwant %q", nested[0].Detail, want)
 	}
 }
 
@@ -353,6 +493,8 @@ func TestMessagesNamePulumi(t *testing.T) {
 	// Not messages: identifiers, the user agent, SQL settings, and schema
 	// descriptions, which docs.go covers.
 	ignored := regexp.MustCompile(`^\S*$|^terraform-provider-|^SET `)
+	// SQL, and messages about inputs that this package never sends.
+	notProse := regexp.MustCompile(`^\S*$|::VARCHAR|:= |ORDER BY|SELECT|^catalog Guide|Guide reference filters|^reference_type |run_finished_ts|MD_LIST_FLIGHT_RUNS|^token_type must|ALTER |FROM |WHERE|^[a-z_]+ [<>=]+|^lower\(|^SHOW SECURE VIEWS`)
 	count := 0
 	err = filepath.WalkDir(filepath.Join(module.Dir, "internal"), func(path string, entry fs.DirEntry, err error) error {
 		if err != nil || entry.IsDir() || !strings.HasSuffix(path, ".go") || strings.HasSuffix(path, "_test.go") || strings.Contains(filepath.ToSlash(path), "/dev/") {
@@ -378,6 +520,9 @@ func TestMessagesNamePulumi(t *testing.T) {
 				return true
 			}
 			count++
+			if match := bareProperty(m, text); match != "" && !notProse.MatchString(text) {
+				t.Errorf("%s names %s without backticks, add it to messageEdits: %s", fset.Position(node.Pos()), match, text)
+			}
 			if got := m.translate("", text); !ignored.MatchString(text) {
 				if match := leftover.FindString(got); match != "" {
 					t.Errorf("%s still says %q: %s", fset.Position(node.Pos()), match, got)
@@ -393,6 +538,18 @@ func TestMessagesNamePulumi(t *testing.T) {
 	if count < 500 {
 		t.Errorf("found only %d strings in the upstream provider", count)
 	}
+}
+
+// bareProperty finds a property name that the translated text still has outside
+// of backticks. Those stay in Terraform spelling.
+func bareProperty(m *messages, text string) string {
+	bare := codeSpan.ReplaceAllString(m.translate("", text), "")
+	for _, name := range snakeCase.FindAllString(bare, -1) {
+		if m.property("", name) != name {
+			return name
+		}
+	}
+	return ""
 }
 
 // joinStrings evaluates a string literal or a concatenation that contains one.

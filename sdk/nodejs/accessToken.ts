@@ -62,10 +62,10 @@ import * as utilities from "./utilities";
  *
  * The generated secret is stored in Pulumi state. A sensitive output, as in
  * the example, masks normal CLI display but does not encrypt state. If a token
- * disappears from the API listing, refresh removes its state so the next apply
+ * disappears from the API listing, refresh removes its state so the next update
  * can create a new one. The provider warns when the recorded expiry does not
  * explain the absence.
- * The listing, and the `motherduck.getUserTokens` data source, include only
+ * The listing, and the `motherduck.getUserTokens` function, include only
  * unexpired tokens.
  *
  * See authentication and rotation and

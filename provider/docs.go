@@ -43,6 +43,9 @@ var docEdits = []docEdit{
 	{"database.md", "`data.motherduck_database.warehouse.name`", "the `name` it returns"},
 	{"secret.md", "`data.motherduck_secret.catalog.name`", "the `name` it returns"},
 	{"flight_from_github.md", "Check them with a `postcondition` if a failed\n  sync must stop a run.", "Check them in the program if a failed\n  sync must stop a run."},
+	{"share.md", "`replace_triggered_by = [motherduck_share.<name>.created_ts]`", "the `replacement_trigger` resource option set to the share's `created_ts`"},
+	{"flight.md", "with\n`file(...)`", "from the\nprogram"},
+	{"view.md", "Use `templatefile` for longer SQL and pass resource names as template inputs.", "For longer SQL, read a file in the program and insert the resource names."},
 	{"flight_logs.md", "Set `filter` or `after_line_number`", "Set `filters` or `after_line_number`"},
 }
 
@@ -80,6 +83,47 @@ var propertyEdits = []propertyEdit{
 		"`filters`",
 	},
 }
+
+// pluralNames are list properties that Pulumi names in the plural. Upstream
+// prose uses the singular, which a program cannot set. The filter argument of
+// getFlightLogs is left to propertyEdits, because filter is also a plain word.
+var pluralNames = []string{"column_order", "include_pattern", "not_null", "primary_key"}
+
+// proseEdits replace Terraform vocabulary outside of code blocks, in order.
+var proseEdits = []struct {
+	pattern *regexp.Regexp
+	new     string
+}{
+	{regexp.MustCompile(`\bat\s+apply\s+time,\s+not\s+at\s+plan\s+time\b`), "during the update, not in the preview"},
+	{regexp.MustCompile(`\bat\s+plan\s+and\s+apply\s+time\b`), "in the preview and during the update"},
+	{regexp.MustCompile(`\bat\s+apply\s+time\b|\bduring\s+apply\b`), "during the update"},
+	{regexp.MustCompile(`\bat\s+plan\s+time\b|\bduring\s+plan\b`), "in the preview"},
+	{regexp.MustCompile(`\buntil\s+apply\b`), "until the update"},
+	{regexp.MustCompile(`\bon\s+apply\b`), "in the next update"},
+	{regexp.MustCompile(`\b([Tt]he|next|first|same|later|no-op|no-change)(\s+)apply\b`), "${1}${2}update"},
+	{regexp.MustCompile(`\b(next|first)(\s+)plan\b`), "${1}${2}update"},
+	{regexp.MustCompile(`\bfails\s+the\s+plan\s+when\b`), "fails the preview when"},
+	{regexp.MustCompile(`\bif\s+the\s+plan\s+cannot\s+compare\b`), "if the preview cannot compare"},
+	{regexp.MustCompile(`\bReview\s+the\s+plan\s+before\s+applying\b`), "Review the preview before updating"},
+	{regexp.MustCompile(`\bthe\s+plan\s+fails\s+instead\b`), "the preview fails instead"},
+	{regexp.MustCompile(`\bBefore\s+you\s+apply\b`), "Before you update"},
+	{regexp.MustCompile(`\bbefore\s+applying(\s+)it\b`), "before updating"},
+	{regexp.MustCompile(`\bimport\s+it\s+before\s+applying\b`), "import it before updating"},
+	{regexp.MustCompile(`\binstead\s+of\s+tainting(\s+)it\b`), "instead of failing"},
+	{regexp.MustCompile(`\bis\s+not\s+tainted,\s+so(\s+)`), "is not marked as failed, so${1}"},
+	{regexp.MustCompile(`Build it with <span[^>]*>.*?</span>\.|Build it with ` + "`jsonencode\\(\\)`" + `\.`), "Build it with the JSON function of your language."},
+	{regexp.MustCompile(`\bdata\s+source\b`), "function"},
+	{regexp.MustCompile(`\bData\s+source\b`), "Function"},
+}
+
+var (
+	// upstreamType matches a Terraform type, with the attribute that follows.
+	upstreamType = regexp.MustCompile("`?\\b(motherduck_[a-z0-9_]+)((?:\\.(?:<name>|[a-z_]+))*)`?")
+	// upstreamSource matches a data source that the bridge took for the
+	// resource of the same name.
+	upstreamSource = regexp.MustCompile("<span [^>]*pulumi-lang-hcl=\"(\\s?)`?(motherduck_[a-z0-9_]+)`?\\s?\">[^<]*</span>\\s*data source")
+	anySpan        = regexp.MustCompile(`(?s)<span [^>]*>.*?</span>`)
+)
 
 type docsEditor struct {
 	applied map[int]bool
@@ -134,8 +178,10 @@ func (d *docsEditor) postProcess(spec *schema.PackageSpec) {
 			strings.Join(stale, "\n  "))
 	}
 
-	names := propertyNames(spec)
-	forPulumi := func(text string) string { return forPulumi(keepLiterals(text, names)) }
+	names, upstream := propertyNames(spec), newMessages(Provider())
+	forPulumi := func(text string) string {
+		return forPulumi(nameTypes(keepLiterals(pluralize(text), names), upstream))
+	}
 	rewriteProperties := func(properties map[string]schema.PropertySpec) { rewriteProperties(properties, forPulumi) }
 	rewriteObject := func(object *schema.ObjectTypeSpec) {
 		object.Description = forPulumi(object.Description)
@@ -271,13 +317,82 @@ func keepLiterals(text string, names map[string]bool) string {
 	})
 }
 
+// pluralize corrects the names in pluralNames, in the spelling of every
+// language. It leaves code alone, which the bridge already converted.
+func pluralize(text string) string {
+	return outsideCode(text, func(prose string) string {
+		for _, name := range pluralNames {
+			camel := tfbridge.TerraformToPulumiNameV2(name, nil, nil)
+			for _, spelling := range []string{name, camel, strings.ToUpper(camel[:1]) + camel[1:]} {
+				prose = regexp.MustCompile("`"+spelling+"\\b").ReplaceAllString(prose, "`"+spelling+"s")
+			}
+		}
+		return prose
+	})
+}
+
+// nameTypes replaces the Terraform types that the bridge did not translate.
+func nameTypes(text string, upstream *messages) string {
+	return outsideCode(text, func(prose string) string {
+		prose = upstreamSource.ReplaceAllStringFunc(prose, func(match string) string {
+			groups := upstreamSource.FindStringSubmatch(match)
+			if function, ok := upstream.functions[groups[2]]; ok {
+				return groups[1] + "`" + function + "` function"
+			}
+			return match
+		})
+		return outside(anySpan, prose, func(plain string) string {
+			return upstreamType.ReplaceAllStringFunc(plain, func(match string) string {
+				groups := upstreamType.FindStringSubmatch(match)
+				name, attribute := groups[1], ""
+				if i := strings.LastIndex(groups[2], "."); i >= 0 {
+					attribute = "." + upstream.property(name, groups[2][i+1:])
+				}
+				if resource, ok := upstream.resources[name]; ok {
+					if attribute != "" {
+						resource = strings.ToLower(resource[:1]) + resource[1:]
+					}
+					return "`" + resource + attribute + "`"
+				}
+				if function, ok := upstream.functions[name]; ok {
+					return "`" + function + attribute + "`"
+				}
+				return match
+			})
+		})
+	})
+}
+
+// outside applies rewrite to the text between the matches of a pattern.
+func outside(pattern *regexp.Regexp, text string, rewrite func(string) string) string {
+	var result strings.Builder
+	last := 0
+	for _, match := range pattern.FindAllStringIndex(text, -1) {
+		result.WriteString(rewrite(text[last:match[0]]))
+		result.WriteString(text[match[0]:match[1]])
+		last = match[1]
+	}
+	result.WriteString(rewrite(text[last:]))
+	return result.String()
+}
+
+// outsideCode applies rewrite to everything but fenced code.
+func outsideCode(text string, rewrite func(string) string) string {
+	parts := strings.Split(text, "```")
+	for i := 0; i < len(parts); i += 2 {
+		parts[i] = rewrite(parts[i])
+	}
+	return strings.Join(parts, "```")
+}
+
 var terraformWord = regexp.MustCompile(`\bTerraform\b`)
 
 // forPulumi names Pulumi as the tool in prose. Fenced code is left alone.
 func forPulumi(text string) string {
-	parts := strings.Split(text, "```")
-	for i := 0; i < len(parts); i += 2 {
-		parts[i] = terraformWord.ReplaceAllString(parts[i], "Pulumi")
-	}
-	return strings.Join(parts, "```")
+	return outsideCode(text, func(prose string) string {
+		for _, edit := range proseEdits {
+			prose = edit.pattern.ReplaceAllString(prose, edit.new)
+		}
+		return terraformWord.ReplaceAllString(prose, "Pulumi")
+	})
 }

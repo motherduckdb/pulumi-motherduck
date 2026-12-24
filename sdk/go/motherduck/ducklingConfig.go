@@ -30,7 +30,7 @@ import (
 // so a write without a cooldown resets it. On create, Pulumi sends no cooldown
 // for an unset attribute, so MotherDuck applies its default and replaces any
 // cooldown set outside Pulumi, such as in the MotherDuck UI. To keep an
-// existing cooldown, set it in the configuration before the first apply, or
+// existing cooldown, set it in the configuration before the first update, or
 // import the resource.
 // After that, Pulumi records the live value of an unset cooldown and keeps it
 // while that instance size stays the same. When the instance size changes,

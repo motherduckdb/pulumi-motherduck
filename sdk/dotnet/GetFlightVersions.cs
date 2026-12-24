@@ -15,7 +15,7 @@ namespace MotherDuckDB.MotherDuck
         /// <summary>
         /// Lists versions for one MotherDuck Flight. MotherDuck returns up to 5,000 versions when `Limit` is omitted. Set `Limit` and `Offset` to page through more. Rows in the returned page are sorted newest version first and include the `InstanceType` of each version.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
         /// them. See authentication.
         /// 
@@ -44,7 +44,7 @@ namespace MotherDuckDB.MotherDuck
         /// <summary>
         /// Lists versions for one MotherDuck Flight. MotherDuck returns up to 5,000 versions when `Limit` is omitted. Set `Limit` and `Offset` to page through more. Rows in the returned page are sorted newest version first and include the `InstanceType` of each version.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
         /// them. See authentication.
         /// 
@@ -73,7 +73,7 @@ namespace MotherDuckDB.MotherDuck
         /// <summary>
         /// Lists versions for one MotherDuck Flight. MotherDuck returns up to 5,000 versions when `Limit` is omitted. Set `Limit` and `Offset` to page through more. Rows in the returned page are sorted newest version first and include the `InstanceType` of each version.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
         /// them. See authentication.
         /// 

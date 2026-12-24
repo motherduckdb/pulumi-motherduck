@@ -105,7 +105,7 @@ def get_flight_runs(flight_id: Optional[_builtins.str] = None,
     """
     Lists runs for one MotherDuck Flight, newest first. MotherDuck skips `offset` runs and returns up to `limit` runs, defaulting to 50. New runs can shift the results between page requests.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 
@@ -145,7 +145,7 @@ def get_flight_runs_output(flight_id: pulumi.Input[Optional[_builtins.str]] = No
     """
     Lists runs for one MotherDuck Flight, newest first. MotherDuck skips `offset` runs and returns up to `limit` runs, defaulting to 50. New runs can shift the results between page requests.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 

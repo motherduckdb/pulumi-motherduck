@@ -105,7 +105,7 @@ def get_dives(include_org_shares: Optional[_builtins.bool] = None,
     """
     Lists MotherDuck Dives available to the current account. Rows in the returned page are sorted by Dive ID.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 
@@ -144,7 +144,7 @@ def get_dives_output(include_org_shares: pulumi.Input[Optional[Optional[_builtin
     """
     Lists MotherDuck Dives available to the current account. Rows in the returned page are sorted by Dive ID.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 

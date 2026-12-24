@@ -5,12 +5,16 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strconv"
 	"strings"
+	"sync"
 
 	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
 	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/pf"
 	pfbridge "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/pf/tfbridge"
+	"github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfbridge"
+	shimapi "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfshim"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/diag"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/resource"
 	"github.com/pulumi/pulumi/sdk/v3/go/common/util/rpcutil/rpcerror"
@@ -28,11 +32,12 @@ type logSink interface {
 
 // NewServer returns the provider server that the plugin runs.
 //
-// The bridge has two gaps for providers built on the Terraform Plugin
+// The bridge has some gaps for providers built on the Terraform Plugin
 // Framework. It drops the state of an object when a create or update fails
-// after MotherDuck changed something, and it ignores the customTimeouts
-// resource option. NewServer closes both with a wrapper on each side of the
-// bridge. pulumiServer sees the calls of the Pulumi engine, terraformServer
+// after MotherDuck changed something, it ignores the customTimeouts resource
+// option and the cancellation of an update, and it imports nested values that
+// only MotherDuck can set. NewServer closes them with a wrapper on each side of
+// the bridge. pulumiServer sees the calls of the Pulumi engine, terraformServer
 // sees the resulting calls to the Terraform provider, and they share an
 // operation through the context.
 func NewServer(ctx context.Context, sink logSink, packageSchema []byte) (pulumirpc.ResourceProviderServer, error) {
@@ -48,18 +53,22 @@ func newServer(ctx context.Context, sink logSink, packageSchema []byte,
 	if !ok {
 		return nil, fmt.Errorf("unexpected provider type %T", info.P)
 	}
-	info.P = &wrappedProvider{ShimProvider: upstream, messages: newMessages(info), wrap: wrap}
+	provider := &wrappedProvider{ShimProvider: upstream, messages: newMessages(info), wrap: wrap}
+	info.P = provider
 	server, err := pfbridge.NewProviderServer(ctx, sink, info, pfbridge.ProviderMetadata{PackageSchema: packageSchema})
 	if err != nil {
 		return nil, err
 	}
-	return &pulumiServer{ResourceProviderServer: server}, nil
+	return &pulumiServer{ResourceProviderServer: server, provider: provider, readOnly: readOnlyInputs(info)}, nil
 }
 
 type wrappedProvider struct {
 	pf.ShimProvider
 	messages *messages
 	wrap     func(tfprotov6.ProviderServer) tfprotov6.ProviderServer
+
+	mu      sync.Mutex
+	servers []tfprotov6.ProviderServer
 }
 
 func (p *wrappedProvider) Server(ctx context.Context) (tfprotov6.ProviderServer, error) {
@@ -70,6 +79,9 @@ func (p *wrappedProvider) Server(ctx context.Context) (tfprotov6.ProviderServer,
 	if p.wrap != nil {
 		server = p.wrap(server)
 	}
+	p.mu.Lock()
+	p.servers = append(p.servers, server)
+	p.mu.Unlock()
 	schemas, err := server.GetProviderSchema(ctx, &tfprotov6.GetProviderSchemaRequest{})
 	if err != nil {
 		return nil, err
@@ -79,6 +91,21 @@ func (p *wrappedProvider) Server(ctx context.Context) (tfprotov6.ProviderServer,
 		types[name] = schema.ValueType()
 	}
 	return &terraformServer{ProviderServer: server, messages: p.messages, types: types}, nil
+}
+
+// stop cancels the calls that are running in the Terraform provider.
+func (p *wrappedProvider) stop(ctx context.Context) error {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	var errs []error
+	for _, server := range p.servers {
+		resp, err := server.StopProvider(ctx, &tfprotov6.StopProviderRequest{})
+		if err == nil && resp != nil && resp.Error != "" {
+			err = errors.New(resp.Error)
+		}
+		errs = append(errs, err)
+	}
+	return errors.Join(errs...)
 }
 
 // operation carries one create, update, or delete through the bridge.
@@ -101,6 +128,74 @@ func startOperation(ctx context.Context, name string, timeout float64) (context.
 
 type pulumiServer struct {
 	pulumirpc.ResourceProviderServer
+	provider *wrappedProvider
+	readOnly map[string][][]string // see readOnlyInputs
+}
+
+// Cancel runs when the user interrupts an update. A FlightRun that waits for
+// its run then stops waiting and is recorded.
+func (s *pulumiServer) Cancel(ctx context.Context, req *emptypb.Empty) (*emptypb.Empty, error) {
+	resp, err := s.ResourceProviderServer.Cancel(ctx, req)
+	return resp, errors.Join(s.provider.stop(ctx), err)
+}
+
+// Read takes nested values that only MotherDuck can set out of the inputs. The
+// bridge copies them there on import, and the generated program would not pass
+// the validation of its own provider.
+func (s *pulumiServer) Read(ctx context.Context, req *pulumirpc.ReadRequest) (*pulumirpc.ReadResponse, error) {
+	resp, err := s.ResourceProviderServer.Read(ctx, req)
+	if err != nil {
+		return resp, err
+	}
+	for _, path := range s.readOnly[string(resource.URN(req.GetUrn()).Type())] {
+		removeInput(structpb.NewStructValue(resp.GetInputs()), path)
+	}
+	return resp, nil
+}
+
+// readOnlyInputs returns the paths of nested read-only values by resource type.
+func readOnlyInputs(info tfbridge.ProviderInfo) map[string][][]string {
+	paths := map[string][][]string{}
+	info.P.ResourcesMap().Range(func(name string, res shimapi.Resource) bool {
+		token := string(info.Resources[name].Tok)
+		schema := res.Schema()
+		schema.Range(func(property string, value shimapi.Schema) bool {
+			nested := nestedSchema(value)
+			if nested == nil || (!value.Optional() && !value.Required()) {
+				return true
+			}
+			nested.Range(func(field string, value shimapi.Schema) bool {
+				if value.Computed() && !value.Optional() && !value.Required() {
+					paths[token] = append(paths[token], []string{
+						tfbridge.TerraformToPulumiNameV2(property, schema, info.Resources[name].Fields),
+						tfbridge.TerraformToPulumiNameV2(field, nested, nil),
+					})
+				}
+				return true
+			})
+			return true
+		})
+		return true
+	})
+	return paths
+}
+
+// removeInput deletes the property at the path from an object, from every
+// object of a list, and from inside a secret.
+func removeInput(value *structpb.Value, path []string) {
+	for _, element := range value.GetListValue().GetValues() {
+		removeInput(element, path)
+	}
+	fields := value.GetStructValue().GetFields()
+	if fields[resource.SigKey].GetStringValue() == resource.SecretSig {
+		removeInput(fields["value"], path)
+		return
+	}
+	if len(path) == 1 {
+		delete(fields, path[0])
+	} else if next, ok := fields[path[0]]; ok {
+		removeInput(next, path[1:])
+	}
 }
 
 func (s *pulumiServer) Create(ctx context.Context, req *pulumirpc.CreateRequest) (*pulumirpc.CreateResponse, error) {
@@ -163,6 +258,11 @@ func (s *terraformServer) ApplyResourceChange(ctx context.Context, req *tfprotov
 		}
 		return resp, err
 	}
+	if op.name == "update" {
+		if finished, err := s.finish(ctx, typ, req); finished != nil || err != nil {
+			return finished, err
+		}
+	}
 	call, restore, err := withTimeout(op, typ, req)
 	if err != nil {
 		return nil, err
@@ -183,6 +283,48 @@ func (s *terraformServer) ApplyResourceChange(ctx context.Context, req *tfprotov
 		}
 	}
 	s.messages.rewrite(req.TypeName, resp.Diagnostics)
+	return resp, nil
+}
+
+// finish answers an update that changes nothing. The engine asks for one after
+// a failure that it recorded, even when the object is complete. The provider
+// rejects that update for resources that only support replacement, such as
+// Role, so read the object instead. It returns nil when there is something to
+// update.
+func (s *terraformServer) finish(ctx context.Context, typ tftypes.Type, req *tfprotov6.ApplyResourceChangeRequest) (*tfprotov6.ApplyResourceChangeResponse, error) {
+	prior, err := req.PriorState.Unmarshal(typ)
+	if err != nil {
+		return nil, err
+	}
+	planned, err := req.PlannedState.Unmarshal(typ)
+	if err != nil {
+		return nil, err
+	}
+	if !prior.Equal(planned) {
+		return nil, nil
+	}
+	read, err := s.ReadResource(ctx, &tfprotov6.ReadResourceRequest{
+		TypeName: req.TypeName, CurrentState: req.PriorState, Private: req.PlannedPrivate,
+	})
+	if err != nil {
+		return nil, err
+	}
+	resp := &tfprotov6.ApplyResourceChangeResponse{NewState: read.NewState, Private: read.Private, Diagnostics: read.Diagnostics}
+	if hasError(resp.Diagnostics) {
+		return resp, nil
+	}
+	state, err := read.NewState.Unmarshal(typ)
+	if err != nil {
+		return nil, err
+	}
+	if state.IsNull() {
+		resp.NewState = req.PriorState
+		resp.Diagnostics = append(resp.Diagnostics, &tfprotov6.Diagnostic{
+			Severity: tfprotov6.DiagnosticSeverityError,
+			Summary:  "The object no longer exists in MotherDuck",
+			Detail:   "Run `pulumi refresh`, then `pulumi up` to create it again.",
+		})
+	}
 	return resp, nil
 }
 
@@ -289,7 +431,7 @@ func withTimeout(op *operation, typ tftypes.Type, req *tfprotov6.ApplyResourceCh
 	for name, attribute := range timeouts.AttributeTypes {
 		values[name] = tftypes.NewValue(attribute, nil)
 	}
-	values[op.name] = tftypes.NewValue(tftypes.String, fmt.Sprintf("%gs", op.timeout))
+	values[op.name] = tftypes.NewValue(tftypes.String, strconv.FormatFloat(op.timeout, 'f', -1, 64)+"s")
 
 	call := *req
 	var err error
@@ -390,10 +532,15 @@ func (s *terraformServer) ReadResource(ctx context.Context, req *tfprotov6.ReadR
 
 func (s *terraformServer) PlanResourceChange(ctx context.Context, req *tfprotov6.PlanResourceChangeRequest) (*tfprotov6.PlanResourceChangeResponse, error) {
 	resp, err := s.ProviderServer.PlanResourceChange(ctx, req)
-	if resp != nil {
-		s.messages.rewrite(req.TypeName, resp.Diagnostics)
+	if err != nil || resp == nil {
+		return resp, err
 	}
-	return resp, err
+	s.messages.rewrite(req.TypeName, resp.Diagnostics)
+	// The bridge starts these errors with the attribute, which is empty here.
+	if _, failures := splitErrors(resp.Diagnostics); len(failures) > 0 {
+		return nil, errors.New(strings.Join(failures, "\n"))
+	}
+	return resp, nil
 }
 
 func (s *terraformServer) ImportResourceState(ctx context.Context, req *tfprotov6.ImportResourceStateRequest) (*tfprotov6.ImportResourceStateResponse, error) {

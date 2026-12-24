@@ -31,14 +31,14 @@ public final class GetDiveEmbedSessionRequiredResource extends com.pulumi.resour
     }
 
     /**
-     * MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `motherduck_share.url`. Must be non-blank.
+     * MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `share.url`. Must be non-blank.
      * 
      */
     @Import(name="url", required=true)
     private String url;
 
     /**
-     * @return MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `motherduck_share.url`. Must be non-blank.
+     * @return MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `share.url`. Must be non-blank.
      * 
      */
     public String url() {
@@ -82,7 +82,7 @@ public final class GetDiveEmbedSessionRequiredResource extends com.pulumi.resour
         }
 
         /**
-         * @param url MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `motherduck_share.url`. Must be non-blank.
+         * @param url MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `share.url`. Must be non-blank.
          * 
          * @return builder
          * 

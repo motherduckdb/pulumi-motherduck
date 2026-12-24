@@ -179,7 +179,7 @@ class GuideGrant(pulumi.CustomResource):
         - To manage organization access here, omit `access` from the Guide and set
           `grantee_type = "organization"` on the grant. Omit `grantee_name`.
 
-        Refresh reads motherduck_guide_grantees.
+        Refresh reads `getGuideGrantees`.
         Pulumi recreates a grant revoked outside Pulumi. Destroy revokes only
         this grant, including one that existed before import. Other grants and role
         memberships may still give the principal access.
@@ -246,7 +246,7 @@ class GuideGrant(pulumi.CustomResource):
         - To manage organization access here, omit `access` from the Guide and set
           `grantee_type = "organization"` on the grant. Omit `grantee_name`.
 
-        Refresh reads motherduck_guide_grantees.
+        Refresh reads `getGuideGrantees`.
         Pulumi recreates a grant revoked outside Pulumi. Destroy revokes only
         this grant, including one that existed before import. Other grants and role
         memberships may still give the principal access.

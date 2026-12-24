@@ -105,7 +105,7 @@ def get_buckets_for_secret(limit: Optional[_builtins.int] = None,
     """
     Lists object-storage buckets accessible through a MotherDuck secret. Rows are sorted by bucket name. Set `limit` and `offset` to page through large listings. Paging follows bucket name order, so pages are stable. Paging reads the full bucket listing, because MotherDuck filters buckets by the secret scope after listing them and cannot stop the listing early.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 
@@ -143,7 +143,7 @@ def get_buckets_for_secret_output(limit: pulumi.Input[Optional[Optional[_builtin
     """
     Lists object-storage buckets accessible through a MotherDuck secret. Rows are sorted by bucket name. Set `limit` and `offset` to page through large listings. Paging follows bucket name order, so pages are stable. Paging reads the full bucket listing, because MotherDuck filters buckets by the secret scope after listing them and cannot stop the listing early.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 

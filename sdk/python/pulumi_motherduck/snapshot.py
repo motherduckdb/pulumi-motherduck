@@ -127,7 +127,7 @@ class Snapshot(pulumi.CustomResource):
 
         ## Usage and lifecycle
 
-        Pulumi creates the snapshot when it creates the resource. A no-change apply
+        Pulumi creates the snapshot when it creates the resource. A no-change update
         does not refresh it to newer data. If the snapshot must follow a load, finish
         and verify that load before creating the snapshot.
 
@@ -202,7 +202,7 @@ class Snapshot(pulumi.CustomResource):
 
         ## Usage and lifecycle
 
-        Pulumi creates the snapshot when it creates the resource. A no-change apply
+        Pulumi creates the snapshot when it creates the resource. A no-change update
         does not refresh it to newer data. If the snapshot must follow a load, finish
         and verify that load before creating the snapshot.
 

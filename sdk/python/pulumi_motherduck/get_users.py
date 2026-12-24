@@ -80,7 +80,7 @@ def get_users(is_deprovisioned: Optional[_builtins.bool] = None,
     """
     Lists the users and service accounts in the organization of the admin token, sorted by username. The provider reads every page of the listing. The token needs the `member_management.view_all_members` privilege, which the built-in `admin`, `builder` and `explorer` roles include.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 
@@ -115,7 +115,7 @@ def get_users_output(is_deprovisioned: pulumi.Input[Optional[Optional[_builtins.
     """
     Lists the users and service accounts in the organization of the admin token, sorted by username. The provider reads every page of the listing. The token needs the `member_management.view_all_members` privilege, which the built-in `admin`, `builder` and `explorer` roles include.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 
