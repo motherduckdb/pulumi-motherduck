@@ -54,7 +54,7 @@ namespace MotherDuckDB.MotherDuck
 
         private static readonly __Value<string?> _attachMode = new __Value<string?>(() => __config.Get("attachMode"));
         /// <summary>
-        /// Optional MotherDuck attach mode. Supported values are `Workspace` and `Single`. Use `Single` with `Database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `Memory` and `MdInformationSchema` can still be present. Omit this argument for MotherDuck's default workspace attachment behavior.
+        /// Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `Database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `md_information_schema` can still be present. When omitted, the provider uses `single` if `Database` is set and `workspace` otherwise.
         /// </summary>
         public static string? AttachMode
         {

@@ -6,8 +6,10 @@ package com.motherduck.pulumi.motherduck.inputs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -16,6 +18,36 @@ import javax.annotation.Nullable;
 public final class GetFlightLogsArgs extends com.pulumi.resources.InvokeArgs {
 
     public static final GetFlightLogsArgs Empty = new GetFlightLogsArgs();
+
+    /**
+     * Return only lines after this `lineNumber`, reading forward. Conflicts with `offset` and `order = &#34;desc&#34;`.
+     * 
+     */
+    @Import(name="afterLineNumber")
+    private @Nullable Output<Integer> afterLineNumber;
+
+    /**
+     * @return Return only lines after this `lineNumber`, reading forward. Conflicts with `offset` and `order = &#34;desc&#34;`.
+     * 
+     */
+    public Optional<Output<Integer>> afterLineNumber() {
+        return Optional.ofNullable(this.afterLineNumber);
+    }
+
+    /**
+     * Return only lines that contain at least one of these strings, reading the log from the start. Matching is case-sensitive. Must not be empty or contain empty strings. Conflicts with `offset` and `order = &#34;desc&#34;`.
+     * 
+     */
+    @Import(name="filters")
+    private @Nullable Output<List<String>> filters;
+
+    /**
+     * @return Return only lines that contain at least one of these strings, reading the log from the start. Matching is case-sensitive. Must not be empty or contain empty strings. Conflicts with `offset` and `order = &#34;desc&#34;`.
+     * 
+     */
+    public Optional<Output<List<String>>> filters() {
+        return Optional.ofNullable(this.filters);
+    }
 
     /**
      * Flight ID. Must be a UUID with no leading or trailing whitespace.
@@ -92,14 +124,32 @@ public final class GetFlightLogsArgs extends com.pulumi.resources.InvokeArgs {
         return this.runNumber;
     }
 
+    /**
+     * Keep the empty marker rows that end a read with `filters` or `afterLineNumber`. A final marker that repeats the previous row&#39;s `lineNumber` means the read stopped early. Read again with `afterLineNumber` set to that number. Defaults to false.
+     * 
+     */
+    @Import(name="withMarkers")
+    private @Nullable Output<Boolean> withMarkers;
+
+    /**
+     * @return Keep the empty marker rows that end a read with `filters` or `afterLineNumber`. A final marker that repeats the previous row&#39;s `lineNumber` means the read stopped early. Read again with `afterLineNumber` set to that number. Defaults to false.
+     * 
+     */
+    public Optional<Output<Boolean>> withMarkers() {
+        return Optional.ofNullable(this.withMarkers);
+    }
+
     private GetFlightLogsArgs() {}
 
     private GetFlightLogsArgs(GetFlightLogsArgs $) {
+        this.afterLineNumber = $.afterLineNumber;
+        this.filters = $.filters;
         this.flightId = $.flightId;
         this.limit = $.limit;
         this.offset = $.offset;
         this.order = $.order;
         this.runNumber = $.runNumber;
+        this.withMarkers = $.withMarkers;
     }
 
     public static Builder builder() {
@@ -118,6 +168,58 @@ public final class GetFlightLogsArgs extends com.pulumi.resources.InvokeArgs {
 
         public Builder(GetFlightLogsArgs defaults) {
             $ = new GetFlightLogsArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param afterLineNumber Return only lines after this `lineNumber`, reading forward. Conflicts with `offset` and `order = &#34;desc&#34;`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder afterLineNumber(@Nullable Output<Integer> afterLineNumber) {
+            $.afterLineNumber = afterLineNumber;
+            return this;
+        }
+
+        /**
+         * @param afterLineNumber Return only lines after this `lineNumber`, reading forward. Conflicts with `offset` and `order = &#34;desc&#34;`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder afterLineNumber(Integer afterLineNumber) {
+            return afterLineNumber(Output.of(afterLineNumber));
+        }
+
+        /**
+         * @param filters Return only lines that contain at least one of these strings, reading the log from the start. Matching is case-sensitive. Must not be empty or contain empty strings. Conflicts with `offset` and `order = &#34;desc&#34;`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder filters(@Nullable Output<List<String>> filters) {
+            $.filters = filters;
+            return this;
+        }
+
+        /**
+         * @param filters Return only lines that contain at least one of these strings, reading the log from the start. Matching is case-sensitive. Must not be empty or contain empty strings. Conflicts with `offset` and `order = &#34;desc&#34;`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder filters(List<String> filters) {
+            return filters(Output.of(filters));
+        }
+
+        /**
+         * @param filters Return only lines that contain at least one of these strings, reading the log from the start. Matching is case-sensitive. Must not be empty or contain empty strings. Conflicts with `offset` and `order = &#34;desc&#34;`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder filters(String... filters) {
+            return filters(List.of(filters));
         }
 
         /**
@@ -223,6 +325,27 @@ public final class GetFlightLogsArgs extends com.pulumi.resources.InvokeArgs {
          */
         public Builder runNumber(Integer runNumber) {
             return runNumber(Output.of(runNumber));
+        }
+
+        /**
+         * @param withMarkers Keep the empty marker rows that end a read with `filters` or `afterLineNumber`. A final marker that repeats the previous row&#39;s `lineNumber` means the read stopped early. Read again with `afterLineNumber` set to that number. Defaults to false.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder withMarkers(@Nullable Output<Boolean> withMarkers) {
+            $.withMarkers = withMarkers;
+            return this;
+        }
+
+        /**
+         * @param withMarkers Keep the empty marker rows that end a read with `filters` or `afterLineNumber`. A final marker that repeats the previous row&#39;s `lineNumber` means the read stopped early. Read again with `afterLineNumber` set to that number. Defaults to false.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder withMarkers(Boolean withMarkers) {
+            return withMarkers(Output.of(withMarkers));
         }
 
         public GetFlightLogsArgs build() {

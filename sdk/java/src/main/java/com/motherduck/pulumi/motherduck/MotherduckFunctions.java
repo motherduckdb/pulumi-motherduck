@@ -445,7 +445,7 @@ public final class MotherduckFunctions {
      * The current MotherDuck client reports `startTime` and `endTime` and no longer
      * reports `runFinishedTs`.
      * 
-     * This data source requires a MotherDuck client that exposes `mdAgentUsage`.
+     * This data source requires a MotherDuck client that exposes `md_agent_usage`.
      * When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
      * For Duckling compute usage, see motherduck_compute_usage.
@@ -482,7 +482,7 @@ public final class MotherduckFunctions {
      * The current MotherDuck client reports `startTime` and `endTime` and no longer
      * reports `runFinishedTs`.
      * 
-     * This data source requires a MotherDuck client that exposes `mdAgentUsage`.
+     * This data source requires a MotherDuck client that exposes `md_agent_usage`.
      * When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
      * For Duckling compute usage, see motherduck_compute_usage.
@@ -519,7 +519,7 @@ public final class MotherduckFunctions {
      * The current MotherDuck client reports `startTime` and `endTime` and no longer
      * reports `runFinishedTs`.
      * 
-     * This data source requires a MotherDuck client that exposes `mdAgentUsage`.
+     * This data source requires a MotherDuck client that exposes `md_agent_usage`.
      * When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
      * For Duckling compute usage, see motherduck_compute_usage.
@@ -556,7 +556,7 @@ public final class MotherduckFunctions {
      * The current MotherDuck client reports `startTime` and `endTime` and no longer
      * reports `runFinishedTs`.
      * 
-     * This data source requires a MotherDuck client that exposes `mdAgentUsage`.
+     * This data source requires a MotherDuck client that exposes `md_agent_usage`.
      * When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
      * For Duckling compute usage, see motherduck_compute_usage.
@@ -593,7 +593,7 @@ public final class MotherduckFunctions {
      * The current MotherDuck client reports `startTime` and `endTime` and no longer
      * reports `runFinishedTs`.
      * 
-     * This data source requires a MotherDuck client that exposes `mdAgentUsage`.
+     * This data source requires a MotherDuck client that exposes `md_agent_usage`.
      * When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
      * For Duckling compute usage, see motherduck_compute_usage.
@@ -630,7 +630,7 @@ public final class MotherduckFunctions {
      * The current MotherDuck client reports `startTime` and `endTime` and no longer
      * reports `runFinishedTs`.
      * 
-     * This data source requires a MotherDuck client that exposes `mdAgentUsage`.
+     * This data source requires a MotherDuck client that exposes `md_agent_usage`.
      * When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
      * For Duckling compute usage, see motherduck_compute_usage.
@@ -667,7 +667,7 @@ public final class MotherduckFunctions {
      * The current MotherDuck client reports `startTime` and `endTime` and no longer
      * reports `runFinishedTs`.
      * 
-     * This data source requires a MotherDuck client that exposes `mdAgentUsage`.
+     * This data source requires a MotherDuck client that exposes `md_agent_usage`.
      * When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
      * For Duckling compute usage, see motherduck_compute_usage.
@@ -1203,7 +1203,7 @@ public final class MotherduckFunctions {
      * reports uptime as a decimal string. Use `tonumber()` to sum it.
      * 
      * This data source requires a MotherDuck client that exposes
-     * `mdComputeUsage`. When the connected client does not, the read fails with a
+     * `md_compute_usage`. When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
      * 
      * This data source inspects existing objects without taking lifecycle ownership.
@@ -1232,7 +1232,7 @@ public final class MotherduckFunctions {
      * reports uptime as a decimal string. Use `tonumber()` to sum it.
      * 
      * This data source requires a MotherDuck client that exposes
-     * `mdComputeUsage`. When the connected client does not, the read fails with a
+     * `md_compute_usage`. When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
      * 
      * This data source inspects existing objects without taking lifecycle ownership.
@@ -1261,7 +1261,7 @@ public final class MotherduckFunctions {
      * reports uptime as a decimal string. Use `tonumber()` to sum it.
      * 
      * This data source requires a MotherDuck client that exposes
-     * `mdComputeUsage`. When the connected client does not, the read fails with a
+     * `md_compute_usage`. When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
      * 
      * This data source inspects existing objects without taking lifecycle ownership.
@@ -1290,7 +1290,7 @@ public final class MotherduckFunctions {
      * reports uptime as a decimal string. Use `tonumber()` to sum it.
      * 
      * This data source requires a MotherDuck client that exposes
-     * `mdComputeUsage`. When the connected client does not, the read fails with a
+     * `md_compute_usage`. When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
      * 
      * This data source inspects existing objects without taking lifecycle ownership.
@@ -1319,7 +1319,7 @@ public final class MotherduckFunctions {
      * reports uptime as a decimal string. Use `tonumber()` to sum it.
      * 
      * This data source requires a MotherDuck client that exposes
-     * `mdComputeUsage`. When the connected client does not, the read fails with a
+     * `md_compute_usage`. When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
      * 
      * This data source inspects existing objects without taking lifecycle ownership.
@@ -1348,7 +1348,7 @@ public final class MotherduckFunctions {
      * reports uptime as a decimal string. Use `tonumber()` to sum it.
      * 
      * This data source requires a MotherDuck client that exposes
-     * `mdComputeUsage`. When the connected client does not, the read fails with a
+     * `md_compute_usage`. When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
      * 
      * This data source inspects existing objects without taking lifecycle ownership.
@@ -1377,7 +1377,7 @@ public final class MotherduckFunctions {
      * reports uptime as a decimal string. Use `tonumber()` to sum it.
      * 
      * This data source requires a MotherDuck client that exposes
-     * `mdComputeUsage`. When the connected client does not, the read fails with a
+     * `md_compute_usage`. When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
      * 
      * This data source inspects existing objects without taking lifecycle ownership.
@@ -4221,7 +4221,7 @@ public final class MotherduckFunctions {
         return Deployment.getInstance().invokeAsync("motherduck:index/getFlightGrantees:getFlightGrantees", TypeShape.of(GetFlightGranteesResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = &#34;desc&#34;` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log.
+     * Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = &#34;desc&#34;` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log. Set `filters` or `afterLineNumber` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `withMarkers` reveals.
      * 
      * This data source inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
@@ -4257,6 +4257,15 @@ public final class MotherduckFunctions {
      *             .runNumber(1)
      *             .limit(200)
      *             .order("desc")
+     *             .build());
+     * 
+     *         // Search the whole log for lines that contain either string.
+     *         final var dailyLoadErrors = MotherduckFunctions.getFlightLogs(GetFlightLogsArgs.builder()
+     *             .flightId("11111111-1111-4111-8111-111111111111")
+     *             .runNumber(1)
+     *             .filters(            
+     *                 "ERROR",
+     *                 "Traceback")
      *             .build());
      * 
      *     }
@@ -4269,7 +4278,7 @@ public final class MotherduckFunctions {
         return getFlightLogs(args, InvokeOptions.Empty);
     }
     /**
-     * Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = &#34;desc&#34;` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log.
+     * Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = &#34;desc&#34;` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log. Set `filters` or `afterLineNumber` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `withMarkers` reveals.
      * 
      * This data source inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
@@ -4305,6 +4314,15 @@ public final class MotherduckFunctions {
      *             .runNumber(1)
      *             .limit(200)
      *             .order("desc")
+     *             .build());
+     * 
+     *         // Search the whole log for lines that contain either string.
+     *         final var dailyLoadErrors = MotherduckFunctions.getFlightLogs(GetFlightLogsArgs.builder()
+     *             .flightId("11111111-1111-4111-8111-111111111111")
+     *             .runNumber(1)
+     *             .filters(            
+     *                 "ERROR",
+     *                 "Traceback")
      *             .build());
      * 
      *     }
@@ -4317,7 +4335,7 @@ public final class MotherduckFunctions {
         return getFlightLogsPlain(args, InvokeOptions.Empty);
     }
     /**
-     * Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = &#34;desc&#34;` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log.
+     * Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = &#34;desc&#34;` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log. Set `filters` or `afterLineNumber` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `withMarkers` reveals.
      * 
      * This data source inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
@@ -4353,6 +4371,15 @@ public final class MotherduckFunctions {
      *             .runNumber(1)
      *             .limit(200)
      *             .order("desc")
+     *             .build());
+     * 
+     *         // Search the whole log for lines that contain either string.
+     *         final var dailyLoadErrors = MotherduckFunctions.getFlightLogs(GetFlightLogsArgs.builder()
+     *             .flightId("11111111-1111-4111-8111-111111111111")
+     *             .runNumber(1)
+     *             .filters(            
+     *                 "ERROR",
+     *                 "Traceback")
      *             .build());
      * 
      *     }
@@ -4365,7 +4392,7 @@ public final class MotherduckFunctions {
         return Deployment.getInstance().invoke("motherduck:index/getFlightLogs:getFlightLogs", TypeShape.of(GetFlightLogsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = &#34;desc&#34;` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log.
+     * Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = &#34;desc&#34;` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log. Set `filters` or `afterLineNumber` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `withMarkers` reveals.
      * 
      * This data source inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
@@ -4403,6 +4430,15 @@ public final class MotherduckFunctions {
      *             .order("desc")
      *             .build());
      * 
+     *         // Search the whole log for lines that contain either string.
+     *         final var dailyLoadErrors = MotherduckFunctions.getFlightLogs(GetFlightLogsArgs.builder()
+     *             .flightId("11111111-1111-4111-8111-111111111111")
+     *             .runNumber(1)
+     *             .filters(            
+     *                 "ERROR",
+     *                 "Traceback")
+     *             .build());
+     * 
      *     }
      * }
      * }
@@ -4413,7 +4449,7 @@ public final class MotherduckFunctions {
         return Deployment.getInstance().invoke("motherduck:index/getFlightLogs:getFlightLogs", TypeShape.of(GetFlightLogsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = &#34;desc&#34;` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log.
+     * Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = &#34;desc&#34;` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log. Set `filters` or `afterLineNumber` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `withMarkers` reveals.
      * 
      * This data source inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
@@ -4449,6 +4485,15 @@ public final class MotherduckFunctions {
      *             .runNumber(1)
      *             .limit(200)
      *             .order("desc")
+     *             .build());
+     * 
+     *         // Search the whole log for lines that contain either string.
+     *         final var dailyLoadErrors = MotherduckFunctions.getFlightLogs(GetFlightLogsArgs.builder()
+     *             .flightId("11111111-1111-4111-8111-111111111111")
+     *             .runNumber(1)
+     *             .filters(            
+     *                 "ERROR",
+     *                 "Traceback")
      *             .build());
      * 
      *     }

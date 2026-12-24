@@ -50,17 +50,17 @@ import (
 // `columns` is a map from column name to DuckDB type, so it does not carry an
 // order. Three optional arguments describe the rest of the table:
 //
-//   - `columnOrder` lists every column in the order the table should have. When
+//   - `column_order` lists every column in the order the table should have. When
 //     it is omitted, a new table gets its columns in alphabetical order. A column
 //     added later is always appended, so add its name at the end of the list.
-//   - `primaryKey` lists the key columns. It is set when the table is created.
+//   - `primary_key` lists the key columns. It is set when the table is created.
 //     DuckLake databases do not support primary keys.
-//   - `notNull` lists the columns that reject `NULL`. It can change in place.
+//   - `not_null` lists the columns that reject `NULL`. It can change in place.
 //     MotherDuck rejects `SET NOT NULL` when the column already holds a `NULL`.
 //
 // When one of these arguments is omitted, Pulumi records what MotherDuck
 // reports and does not change it, so an imported table keeps its constraints.
-// Use explicit column lists in inserts unless `columnOrder` is set. Equivalent
+// Use explicit column lists in inserts unless `column_order` is set. Equivalent
 // type aliases, such as `INT` and `INTEGER`, are compared semantically.
 // Respelling a type with an alias, for example after an import that recorded
 // `INTEGER`, updates state in place and does not replace the table.

@@ -34,7 +34,7 @@ import (
 // The current MotherDuck client reports `startTime` and `endTime` and no longer
 // reports `runFinishedTs`.
 //
-// This data source requires a MotherDuck client that exposes `mdAgentUsage`.
+// This data source requires a MotherDuck client that exposes `md_agent_usage`.
 // When the connected client does not, the read fails with a
 // `MotherDuck SQL function unavailable` error instead of returning no rows.
 // For Duckling compute usage, see motherduck_compute_usage.

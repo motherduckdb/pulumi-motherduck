@@ -23,6 +23,7 @@ class FlightFromGithubArgs:
                  name: pulumi.Input[_builtins.str],
                  include_config: pulumi.Input[Optional[_builtins.bool]] = None,
                  include_schedule: pulumi.Input[Optional[_builtins.bool]] = None,
+                 link: pulumi.Input[Optional[_builtins.bool]] = None,
                  sync_revision: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a FlightFromGithub resource.
@@ -31,6 +32,7 @@ class FlightFromGithubArgs:
         :param pulumi.Input[_builtins.str] name: Flight name. Overrides the folder metadata.
         :param pulumi.Input[_builtins.bool] include_config: Apply runtime settings from the folder when syncing. Defaults to false. Turning this off leaves existing settings in place.
         :param pulumi.Input[_builtins.bool] include_schedule: Apply the schedule from the folder when syncing. Defaults to false. Turning this off leaves the current schedule in place.
+        :param pulumi.Input[_builtins.bool] link: Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
         :param pulumi.Input[_builtins.str] sync_revision: Change this value to read a moving ref again. Pulumi keeps this value in state. Only the ref in `github` selects the source.
         """
         pulumi.set(__self__, "github", github)
@@ -39,6 +41,8 @@ class FlightFromGithubArgs:
             pulumi.set(__self__, "include_config", include_config)
         if include_schedule is not None:
             pulumi.set(__self__, "include_schedule", include_schedule)
+        if link is not None:
+            pulumi.set(__self__, "link", link)
         if sync_revision is not None:
             pulumi.set(__self__, "sync_revision", sync_revision)
 
@@ -91,6 +95,18 @@ class FlightFromGithubArgs:
         pulumi.set(self, "include_schedule", value)
 
     @_builtins.property
+    @pulumi.getter
+    def link(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
+        """
+        return pulumi.get(self, "link")
+
+    @link.setter
+    def link(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "link", value)
+
+    @_builtins.property
     @pulumi.getter(name="syncRevision")
     def sync_revision(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -111,6 +127,9 @@ class _FlightFromGithubState:
                  github: pulumi.Input[Optional[_builtins.str]] = None,
                  include_config: pulumi.Input[Optional[_builtins.bool]] = None,
                  include_schedule: pulumi.Input[Optional[_builtins.bool]] = None,
+                 link: pulumi.Input[Optional[_builtins.bool]] = None,
+                 link_error: pulumi.Input[Optional[_builtins.str]] = None,
+                 link_state: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  owner_name: pulumi.Input[Optional[_builtins.str]] = None,
                  resolved_ref: pulumi.Input[Optional[_builtins.str]] = None,
@@ -127,6 +146,9 @@ class _FlightFromGithubState:
         :param pulumi.Input[_builtins.str] github: Source folder in the form `owner/repo[@ref][:path]`. Omit the ref for the default branch and the path for the repository root. Pin a commit SHA for reproducible deployments.
         :param pulumi.Input[_builtins.bool] include_config: Apply runtime settings from the folder when syncing. Defaults to false. Turning this off leaves existing settings in place.
         :param pulumi.Input[_builtins.bool] include_schedule: Apply the schedule from the folder when syncing. Defaults to false. Turning this off leaves the current schedule in place.
+        :param pulumi.Input[_builtins.bool] link: Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
+        :param pulumi.Input[_builtins.str] link_error: Why the last sync of the link failed. Null when the last sync succeeded or the Flight is not linked.
+        :param pulumi.Input[_builtins.str] link_state: State of the GitHub link: `in_sync`, `syncing`, `sync_failed`, `folder_not_found`, `broken` or `paused`. Null when the Flight is not linked.
         :param pulumi.Input[_builtins.str] name: Flight name. Overrides the folder metadata.
         :param pulumi.Input[_builtins.str] owner_name: Name of the Flight owner.
         :param pulumi.Input[_builtins.str] resolved_ref: GitHub ref recorded on the deployed version.
@@ -146,6 +168,12 @@ class _FlightFromGithubState:
             pulumi.set(__self__, "include_config", include_config)
         if include_schedule is not None:
             pulumi.set(__self__, "include_schedule", include_schedule)
+        if link is not None:
+            pulumi.set(__self__, "link", link)
+        if link_error is not None:
+            pulumi.set(__self__, "link_error", link_error)
+        if link_state is not None:
+            pulumi.set(__self__, "link_state", link_state)
         if name is not None:
             pulumi.set(__self__, "name", name)
         if owner_name is not None:
@@ -222,6 +250,42 @@ class _FlightFromGithubState:
     @include_schedule.setter
     def include_schedule(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "include_schedule", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
+        """
+        return pulumi.get(self, "link")
+
+    @link.setter
+    def link(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "link", value)
+
+    @_builtins.property
+    @pulumi.getter(name="linkError")
+    def link_error(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Why the last sync of the link failed. Null when the last sync succeeded or the Flight is not linked.
+        """
+        return pulumi.get(self, "link_error")
+
+    @link_error.setter
+    def link_error(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "link_error", value)
+
+    @_builtins.property
+    @pulumi.getter(name="linkState")
+    def link_state(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        State of the GitHub link: `in_sync`, `syncing`, `sync_failed`, `folder_not_found`, `broken` or `paused`. Null when the Flight is not linked.
+        """
+        return pulumi.get(self, "link_state")
+
+    @link_state.setter
+    def link_state(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "link_state", value)
 
     @_builtins.property
     @pulumi.getter
@@ -329,11 +393,12 @@ class FlightFromGithub(pulumi.CustomResource):
                  github: pulumi.Input[Optional[_builtins.str]] = None,
                  include_config: pulumi.Input[Optional[_builtins.bool]] = None,
                  include_schedule: pulumi.Input[Optional[_builtins.bool]] = None,
+                 link: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  sync_revision: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Manages one MotherDuck Flight from a GitHub folder. MotherDuck reads the folder on create and update. Refresh reads the deployed version without contacting GitHub.
+        Manages one MotherDuck Flight from a GitHub folder. MotherDuck reads the folder on create and update. Refresh reads the deployed version without contacting GitHub. Set `link` to let MotherDuck sync the Flight when the folder changes.
 
         Use Pulumi as the only deployment owner of this Flight. For Python supplied
         directly in Pulumi, use motherduck_flight. Never declare the
@@ -347,7 +412,8 @@ class FlightFromGithub(pulumi.CustomResource):
         2. Commit `main.py` and `flight.metadata.json` in the same folder. The metadata
            can be an empty JSON object. Include `requirements.txt` and `chart.mmd` if
            needed. Removing either file clears it on the next sync.
-        3. Review the code and pin a commit in `github`. Pulumi plans show the
+        3. Review the code and pin a commit in `github`, or
+           link the Flight to a protected branch. Pulumi plans show the
            folder and settings, without a diff of the remote files. Runs can use the
            owner's credentials. MotherDuck can publish a check on the source commit.
 
@@ -362,6 +428,11 @@ class FlightFromGithub(pulumi.CustomResource):
         daily = motherduck.FlightFromGithub("daily",
             name="daily_orders",
             github="acme/pipelines@0123456789abcdef0123456789abcdef01234567:flights/daily")
+        # Follow a protected branch. MotherDuck syncs the Flight after each push.
+        hourly = motherduck.FlightFromGithub("hourly",
+            name="hourly_orders",
+            github="acme/pipelines@main:flights/hourly",
+            link=True)
         pulumi.export("dailyFlightCommit", daily.commit_sha)
         ```
 
@@ -390,6 +461,34 @@ class FlightFromGithub(pulumi.CustomResource):
           disables an active schedule. An omitted key leaves the schedule alone.
           Review plan limits before enabling a schedule.
 
+        ## Link to a branch or tag
+
+        By default a push does not change the Flight. Set `link = true` to let
+        MotherDuck sync it after each push that changes the folder. A link follows a
+        branch or a tag, so it does not accept a commit SHA. Anyone who can push to the
+        branch can then change code that runs with the owner's credentials. Protect the
+        branch before linking.
+
+        - A push deploys a version without a Pulumi run. Refresh updates
+          `current_version`, `commit_sha` and `link_state` and does not plan a change.
+        - While linked, MotherDuck refuses direct edits to the source. It also refuses
+          edits to the settings when `include_config` is true and to the schedule when
+          `include_schedule` is true. Change them in GitHub.
+        - A change to `name` or `sync_revision` syncs from the link. A change to
+          `github` or the include options removes the link and creates a new one. If the
+          new folder cannot be read, the Flight keeps its version without a link, and
+          the next plan links it again.
+        - `link_state` reports `sync_failed`, `folder_not_found` or `broken` when
+          pushes stop reaching the Flight, and `link_error` gives the reason. Pulumi
+          does not fail on these states. Check them in the program if a failed
+          sync must stop a run.
+        - A link paused outside Pulumi stays paused, and updates stop with an error,
+          because the Flight can hold edits that a sync would replace. Resume it with
+          `CALL MD_RESUME_FLIGHT_GITHUB_LINK(flight_id := '<flight_id>')`.
+        - Set `link = false` to unlink. The Flight keeps its version and Pulumi reads
+          the folder again. Omitting `link` leaves an existing link in place, including
+          one created in the MotherDuck app.
+
         A sync does not start a run. Use Flight grants to give
         others permission to run it. Destroy deletes the entire Flight, including its
         schedule.
@@ -397,8 +496,9 @@ class FlightFromGithub(pulumi.CustomResource):
         ## Import
 
         Import the Flight UUID. Set `github` to the recorded folder with its explicit
-        ref. The two include options and `sync_revision` are local to Pulumi, so
-        setting them after import can cause a sync. Importing an inline Flight and
+        ref. The include options, `link` and `sync_revision` are not imported, so setting
+        them after import can cause a sync. An existing link to the same folder with the
+        same include options is kept. Importing an inline Flight and
         applying this resource replaces its source in place. Back up the definition
         first and remove any previous state ownership without destroying the Flight.
 
@@ -412,6 +512,7 @@ class FlightFromGithub(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] github: Source folder in the form `owner/repo[@ref][:path]`. Omit the ref for the default branch and the path for the repository root. Pin a commit SHA for reproducible deployments.
         :param pulumi.Input[_builtins.bool] include_config: Apply runtime settings from the folder when syncing. Defaults to false. Turning this off leaves existing settings in place.
         :param pulumi.Input[_builtins.bool] include_schedule: Apply the schedule from the folder when syncing. Defaults to false. Turning this off leaves the current schedule in place.
+        :param pulumi.Input[_builtins.bool] link: Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
         :param pulumi.Input[_builtins.str] name: Flight name. Overrides the folder metadata.
         :param pulumi.Input[_builtins.str] sync_revision: Change this value to read a moving ref again. Pulumi keeps this value in state. Only the ref in `github` selects the source.
         """
@@ -422,7 +523,7 @@ class FlightFromGithub(pulumi.CustomResource):
                  args: FlightFromGithubArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Manages one MotherDuck Flight from a GitHub folder. MotherDuck reads the folder on create and update. Refresh reads the deployed version without contacting GitHub.
+        Manages one MotherDuck Flight from a GitHub folder. MotherDuck reads the folder on create and update. Refresh reads the deployed version without contacting GitHub. Set `link` to let MotherDuck sync the Flight when the folder changes.
 
         Use Pulumi as the only deployment owner of this Flight. For Python supplied
         directly in Pulumi, use motherduck_flight. Never declare the
@@ -436,7 +537,8 @@ class FlightFromGithub(pulumi.CustomResource):
         2. Commit `main.py` and `flight.metadata.json` in the same folder. The metadata
            can be an empty JSON object. Include `requirements.txt` and `chart.mmd` if
            needed. Removing either file clears it on the next sync.
-        3. Review the code and pin a commit in `github`. Pulumi plans show the
+        3. Review the code and pin a commit in `github`, or
+           link the Flight to a protected branch. Pulumi plans show the
            folder and settings, without a diff of the remote files. Runs can use the
            owner's credentials. MotherDuck can publish a check on the source commit.
 
@@ -451,6 +553,11 @@ class FlightFromGithub(pulumi.CustomResource):
         daily = motherduck.FlightFromGithub("daily",
             name="daily_orders",
             github="acme/pipelines@0123456789abcdef0123456789abcdef01234567:flights/daily")
+        # Follow a protected branch. MotherDuck syncs the Flight after each push.
+        hourly = motherduck.FlightFromGithub("hourly",
+            name="hourly_orders",
+            github="acme/pipelines@main:flights/hourly",
+            link=True)
         pulumi.export("dailyFlightCommit", daily.commit_sha)
         ```
 
@@ -479,6 +586,34 @@ class FlightFromGithub(pulumi.CustomResource):
           disables an active schedule. An omitted key leaves the schedule alone.
           Review plan limits before enabling a schedule.
 
+        ## Link to a branch or tag
+
+        By default a push does not change the Flight. Set `link = true` to let
+        MotherDuck sync it after each push that changes the folder. A link follows a
+        branch or a tag, so it does not accept a commit SHA. Anyone who can push to the
+        branch can then change code that runs with the owner's credentials. Protect the
+        branch before linking.
+
+        - A push deploys a version without a Pulumi run. Refresh updates
+          `current_version`, `commit_sha` and `link_state` and does not plan a change.
+        - While linked, MotherDuck refuses direct edits to the source. It also refuses
+          edits to the settings when `include_config` is true and to the schedule when
+          `include_schedule` is true. Change them in GitHub.
+        - A change to `name` or `sync_revision` syncs from the link. A change to
+          `github` or the include options removes the link and creates a new one. If the
+          new folder cannot be read, the Flight keeps its version without a link, and
+          the next plan links it again.
+        - `link_state` reports `sync_failed`, `folder_not_found` or `broken` when
+          pushes stop reaching the Flight, and `link_error` gives the reason. Pulumi
+          does not fail on these states. Check them in the program if a failed
+          sync must stop a run.
+        - A link paused outside Pulumi stays paused, and updates stop with an error,
+          because the Flight can hold edits that a sync would replace. Resume it with
+          `CALL MD_RESUME_FLIGHT_GITHUB_LINK(flight_id := '<flight_id>')`.
+        - Set `link = false` to unlink. The Flight keeps its version and Pulumi reads
+          the folder again. Omitting `link` leaves an existing link in place, including
+          one created in the MotherDuck app.
+
         A sync does not start a run. Use Flight grants to give
         others permission to run it. Destroy deletes the entire Flight, including its
         schedule.
@@ -486,8 +621,9 @@ class FlightFromGithub(pulumi.CustomResource):
         ## Import
 
         Import the Flight UUID. Set `github` to the recorded folder with its explicit
-        ref. The two include options and `sync_revision` are local to Pulumi, so
-        setting them after import can cause a sync. Importing an inline Flight and
+        ref. The include options, `link` and `sync_revision` are not imported, so setting
+        them after import can cause a sync. An existing link to the same folder with the
+        same include options is kept. Importing an inline Flight and
         applying this resource replaces its source in place. Back up the definition
         first and remove any previous state ownership without destroying the Flight.
 
@@ -514,6 +650,7 @@ class FlightFromGithub(pulumi.CustomResource):
                  github: pulumi.Input[Optional[_builtins.str]] = None,
                  include_config: pulumi.Input[Optional[_builtins.bool]] = None,
                  include_schedule: pulumi.Input[Optional[_builtins.bool]] = None,
+                 link: pulumi.Input[Optional[_builtins.bool]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  sync_revision: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
@@ -530,12 +667,15 @@ class FlightFromGithub(pulumi.CustomResource):
             __props__.__dict__["github"] = github
             __props__.__dict__["include_config"] = include_config
             __props__.__dict__["include_schedule"] = include_schedule
+            __props__.__dict__["link"] = link
             if name is None and not opts.urn:
                 raise TypeError("Missing required property 'name'")
             __props__.__dict__["name"] = name
             __props__.__dict__["sync_revision"] = sync_revision
             __props__.__dict__["commit_sha"] = None
             __props__.__dict__["current_version"] = None
+            __props__.__dict__["link_error"] = None
+            __props__.__dict__["link_state"] = None
             __props__.__dict__["owner_name"] = None
             __props__.__dict__["resolved_ref"] = None
             __props__.__dict__["schedule_cron"] = None
@@ -557,6 +697,9 @@ class FlightFromGithub(pulumi.CustomResource):
             github: pulumi.Input[Optional[_builtins.str]] = None,
             include_config: pulumi.Input[Optional[_builtins.bool]] = None,
             include_schedule: pulumi.Input[Optional[_builtins.bool]] = None,
+            link: pulumi.Input[Optional[_builtins.bool]] = None,
+            link_error: pulumi.Input[Optional[_builtins.str]] = None,
+            link_state: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             owner_name: pulumi.Input[Optional[_builtins.str]] = None,
             resolved_ref: pulumi.Input[Optional[_builtins.str]] = None,
@@ -577,6 +720,9 @@ class FlightFromGithub(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] github: Source folder in the form `owner/repo[@ref][:path]`. Omit the ref for the default branch and the path for the repository root. Pin a commit SHA for reproducible deployments.
         :param pulumi.Input[_builtins.bool] include_config: Apply runtime settings from the folder when syncing. Defaults to false. Turning this off leaves existing settings in place.
         :param pulumi.Input[_builtins.bool] include_schedule: Apply the schedule from the folder when syncing. Defaults to false. Turning this off leaves the current schedule in place.
+        :param pulumi.Input[_builtins.bool] link: Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
+        :param pulumi.Input[_builtins.str] link_error: Why the last sync of the link failed. Null when the last sync succeeded or the Flight is not linked.
+        :param pulumi.Input[_builtins.str] link_state: State of the GitHub link: `in_sync`, `syncing`, `sync_failed`, `folder_not_found`, `broken` or `paused`. Null when the Flight is not linked.
         :param pulumi.Input[_builtins.str] name: Flight name. Overrides the folder metadata.
         :param pulumi.Input[_builtins.str] owner_name: Name of the Flight owner.
         :param pulumi.Input[_builtins.str] resolved_ref: GitHub ref recorded on the deployed version.
@@ -595,6 +741,9 @@ class FlightFromGithub(pulumi.CustomResource):
         __props__.__dict__["github"] = github
         __props__.__dict__["include_config"] = include_config
         __props__.__dict__["include_schedule"] = include_schedule
+        __props__.__dict__["link"] = link
+        __props__.__dict__["link_error"] = link_error
+        __props__.__dict__["link_state"] = link_state
         __props__.__dict__["name"] = name
         __props__.__dict__["owner_name"] = owner_name
         __props__.__dict__["resolved_ref"] = resolved_ref
@@ -613,6 +762,9 @@ class FlightFromGithub(pulumi.CustomResource):
             github: pulumi.Input[Optional[_builtins.str]] = None,
             include_config: pulumi.Input[Optional[_builtins.bool]] = None,
             include_schedule: pulumi.Input[Optional[_builtins.bool]] = None,
+            link: pulumi.Input[Optional[_builtins.bool]] = None,
+            link_error: pulumi.Input[Optional[_builtins.str]] = None,
+            link_state: pulumi.Input[Optional[_builtins.str]] = None,
             name: pulumi.Input[Optional[_builtins.str]] = None,
             owner_name: pulumi.Input[Optional[_builtins.str]] = None,
             resolved_ref: pulumi.Input[Optional[_builtins.str]] = None,
@@ -627,6 +779,9 @@ class FlightFromGithub(pulumi.CustomResource):
         __props__["github"] = github
         __props__["includeConfig"] = include_config
         __props__["includeSchedule"] = include_schedule
+        __props__["link"] = link
+        __props__["linkError"] = link_error
+        __props__["linkState"] = link_state
         __props__["name"] = name
         __props__["ownerName"] = owner_name
         __props__["resolvedRef"] = resolved_ref
@@ -676,6 +831,30 @@ class FlightFromGithub(pulumi.CustomResource):
         Apply the schedule from the folder when syncing. Defaults to false. Turning this off leaves the current schedule in place.
         """
         return pulumi.get(self, "include_schedule")
+
+    @_builtins.property
+    @pulumi.getter
+    def link(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
+        """
+        return pulumi.get(self, "link")
+
+    @_builtins.property
+    @pulumi.getter(name="linkError")
+    def link_error(self) -> pulumi.Output[_builtins.str]:
+        """
+        Why the last sync of the link failed. Null when the last sync succeeded or the Flight is not linked.
+        """
+        return pulumi.get(self, "link_error")
+
+    @_builtins.property
+    @pulumi.getter(name="linkState")
+    def link_state(self) -> pulumi.Output[_builtins.str]:
+        """
+        State of the GitHub link: `in_sync`, `syncing`, `sync_failed`, `folder_not_found`, `broken` or `paused`. Null when the Flight is not linked.
+        """
+        return pulumi.get(self, "link_state")
 
     @_builtins.property
     @pulumi.getter

@@ -12,7 +12,7 @@ namespace MotherDuckDB.MotherDuck
 {
     /// <summary>
     /// Grants an existing role directly to a principal. `RoleName` accepts preset roles
-    /// (`Admin`, `Builder`, `Explorer`) and custom roles. Use `GranteeType = "user"`
+    /// (`admin`, `builder`, `explorer`) and custom roles. Use `GranteeType = "user"`
     /// for both people and service accounts, or `GranteeType = "role"` for inheritance.
     /// The SQL identity in `MOTHERDUCK_TOKEN` (or provider `Token`) must have permission
     /// to assign roles. Configuring only `AdminToken` does not authorize SQL grants.
@@ -82,7 +82,7 @@ namespace MotherDuckDB.MotherDuck
     /// });
     /// ```
     /// 
-    /// Here `AnalyticsReaders` inherits Explorer permissions. Assigning it to the service
+    /// Here `analytics_readers` inherits Explorer permissions. Assigning it to the service
     /// account gives the account those inherited permissions. Share data access is a
     /// separate motherduck.ShareGrant resource.
     /// 
@@ -140,7 +140,7 @@ namespace MotherDuckDB.MotherDuck
         public Output<string> GranteeName { get; private set; } = null!;
 
         /// <summary>
-        /// Principal type: `User` or `Role`. Defaults to `User`. Changing it, including removing a configured `Role`, replaces the grant.
+        /// Principal type: `user` or `role`. Defaults to `user`. Changing it, including removing a configured `role`, replaces the grant.
         /// </summary>
         [Output("granteeType")]
         public Output<string> GranteeType { get; private set; } = null!;
@@ -205,7 +205,7 @@ namespace MotherDuckDB.MotherDuck
         public Input<string> GranteeName { get; set; } = null!;
 
         /// <summary>
-        /// Principal type: `User` or `Role`. Defaults to `User`. Changing it, including removing a configured `Role`, replaces the grant.
+        /// Principal type: `user` or `role`. Defaults to `user`. Changing it, including removing a configured `role`, replaces the grant.
         /// </summary>
         [Input("granteeType")]
         public Input<string>? GranteeType { get; set; }
@@ -237,7 +237,7 @@ namespace MotherDuckDB.MotherDuck
         public Input<string>? GranteeName { get; set; }
 
         /// <summary>
-        /// Principal type: `User` or `Role`. Defaults to `User`. Changing it, including removing a configured `Role`, replaces the grant.
+        /// Principal type: `user` or `role`. Defaults to `user`. Changing it, including removing a configured `role`, replaces the grant.
         /// </summary>
         [Input("granteeType")]
         public Input<string>? GranteeType { get; set; }

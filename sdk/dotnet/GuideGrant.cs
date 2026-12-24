@@ -11,7 +11,7 @@ using Pulumi;
 namespace MotherDuckDB.MotherDuck
 {
     /// <summary>
-    /// Grants `Read` on one MotherDuck Guide to a user, a role, or the whole organization. The grantee and their agents can read the Guide. Access to referenced data is separate.
+    /// Grants `read` on one MotherDuck Guide to a user, a role, or the whole organization. The grantee and their agents can read the Guide. Access to referenced data is separate.
     /// 
     /// Use one resource per grant. You can supply the UUID of an existing Guide
     /// without managing its Markdown in Pulumi.
@@ -83,19 +83,19 @@ namespace MotherDuckDB.MotherDuck
     public partial class GuideGrant : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// User, service account, or role that receives the grant. Required unless `GranteeType` is `Organization`, and must be omitted for the organization grant. Must be non-blank and must not include leading or trailing whitespace. MotherDuck resolves principals case-insensitively, so changing only the letter case updates state in place instead of revoking and granting the same principal.
+        /// User, service account, or role that receives the grant. Required unless `GranteeType` is `organization`, and must be omitted for the organization grant. Must be non-blank and must not include leading or trailing whitespace. MotherDuck resolves principals case-insensitively, so changing only the letter case updates state in place instead of revoking and granting the same principal.
         /// </summary>
         [Output("granteeName")]
         public Output<string?> GranteeName { get; private set; } = null!;
 
         /// <summary>
-        /// Principal type: `User`, `Role`, or `Organization`. Defaults to `User`. `Organization` grants to every member of the organization. Changing it replaces the grant.
+        /// Principal type: `user`, `role`, or `organization`. Defaults to `user`. `organization` grants to every member of the organization. Changing it replaces the grant.
         /// </summary>
         [Output("granteeType")]
         public Output<string> GranteeType { get; private set; } = null!;
 
         /// <summary>
-        /// ID of the Guide to grant `Read` on. Must be a UUID. Changing the UUID replaces the grant. Changing only its letter case updates state in place.
+        /// ID of the Guide to grant `read` on. Must be a UUID. Changing the UUID replaces the grant. Changing only its letter case updates state in place.
         /// </summary>
         [Output("guideId")]
         public Output<string> GuideId { get; private set; } = null!;
@@ -148,19 +148,19 @@ namespace MotherDuckDB.MotherDuck
     public sealed class GuideGrantArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// User, service account, or role that receives the grant. Required unless `GranteeType` is `Organization`, and must be omitted for the organization grant. Must be non-blank and must not include leading or trailing whitespace. MotherDuck resolves principals case-insensitively, so changing only the letter case updates state in place instead of revoking and granting the same principal.
+        /// User, service account, or role that receives the grant. Required unless `GranteeType` is `organization`, and must be omitted for the organization grant. Must be non-blank and must not include leading or trailing whitespace. MotherDuck resolves principals case-insensitively, so changing only the letter case updates state in place instead of revoking and granting the same principal.
         /// </summary>
         [Input("granteeName")]
         public Input<string>? GranteeName { get; set; }
 
         /// <summary>
-        /// Principal type: `User`, `Role`, or `Organization`. Defaults to `User`. `Organization` grants to every member of the organization. Changing it replaces the grant.
+        /// Principal type: `user`, `role`, or `organization`. Defaults to `user`. `organization` grants to every member of the organization. Changing it replaces the grant.
         /// </summary>
         [Input("granteeType")]
         public Input<string>? GranteeType { get; set; }
 
         /// <summary>
-        /// ID of the Guide to grant `Read` on. Must be a UUID. Changing the UUID replaces the grant. Changing only its letter case updates state in place.
+        /// ID of the Guide to grant `read` on. Must be a UUID. Changing the UUID replaces the grant. Changing only its letter case updates state in place.
         /// </summary>
         [Input("guideId", required: true)]
         public Input<string> GuideId { get; set; } = null!;
@@ -174,19 +174,19 @@ namespace MotherDuckDB.MotherDuck
     public sealed class GuideGrantState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// User, service account, or role that receives the grant. Required unless `GranteeType` is `Organization`, and must be omitted for the organization grant. Must be non-blank and must not include leading or trailing whitespace. MotherDuck resolves principals case-insensitively, so changing only the letter case updates state in place instead of revoking and granting the same principal.
+        /// User, service account, or role that receives the grant. Required unless `GranteeType` is `organization`, and must be omitted for the organization grant. Must be non-blank and must not include leading or trailing whitespace. MotherDuck resolves principals case-insensitively, so changing only the letter case updates state in place instead of revoking and granting the same principal.
         /// </summary>
         [Input("granteeName")]
         public Input<string>? GranteeName { get; set; }
 
         /// <summary>
-        /// Principal type: `User`, `Role`, or `Organization`. Defaults to `User`. `Organization` grants to every member of the organization. Changing it replaces the grant.
+        /// Principal type: `user`, `role`, or `organization`. Defaults to `user`. `organization` grants to every member of the organization. Changing it replaces the grant.
         /// </summary>
         [Input("granteeType")]
         public Input<string>? GranteeType { get; set; }
 
         /// <summary>
-        /// ID of the Guide to grant `Read` on. Must be a UUID. Changing the UUID replaces the grant. Changing only its letter case updates state in place.
+        /// ID of the Guide to grant `read` on. Must be a UUID. Changing the UUID replaces the grant. Changing only its letter case updates state in place.
         /// </summary>
         [Input("guideId")]
         public Input<string>? GuideId { get; set; }

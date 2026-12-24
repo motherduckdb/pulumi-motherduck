@@ -16,7 +16,7 @@ namespace MotherDuckDB.MotherDuck
         /// Lists the users, roles, and organization that hold a grant on one MotherDuck Dive, read from `MD_LIST_DIVE_GRANTEES`. Ownership alone does not appear as a grant. The Dive must be visible to the current principal. Rows are sorted by grantee type and grantee name.
         /// 
         /// Each row is one grant. The organization grant appears as one row with
-        /// `GranteeType` `Organization` and the organization name as `GranteeName`.
+        /// `GranteeType` `organization` and the organization name as `GranteeName`.
         /// A Dive that only its owner can open returns no rows.
         /// 
         /// The Dive must be visible to the current principal. If the principal cannot read the Dive, MotherDuck reports it as not found and
@@ -64,7 +64,7 @@ namespace MotherDuckDB.MotherDuck
         /// Lists the users, roles, and organization that hold a grant on one MotherDuck Dive, read from `MD_LIST_DIVE_GRANTEES`. Ownership alone does not appear as a grant. The Dive must be visible to the current principal. Rows are sorted by grantee type and grantee name.
         /// 
         /// Each row is one grant. The organization grant appears as one row with
-        /// `GranteeType` `Organization` and the organization name as `GranteeName`.
+        /// `GranteeType` `organization` and the organization name as `GranteeName`.
         /// A Dive that only its owner can open returns no rows.
         /// 
         /// The Dive must be visible to the current principal. If the principal cannot read the Dive, MotherDuck reports it as not found and
@@ -112,7 +112,7 @@ namespace MotherDuckDB.MotherDuck
         /// Lists the users, roles, and organization that hold a grant on one MotherDuck Dive, read from `MD_LIST_DIVE_GRANTEES`. Ownership alone does not appear as a grant. The Dive must be visible to the current principal. Rows are sorted by grantee type and grantee name.
         /// 
         /// Each row is one grant. The organization grant appears as one row with
-        /// `GranteeType` `Organization` and the organization name as `GranteeName`.
+        /// `GranteeType` `organization` and the organization name as `GranteeName`.
         /// A Dive that only its owner can open returns no rows.
         /// 
         /// The Dive must be visible to the current principal. If the principal cannot read the Dive, MotherDuck reports it as not found and

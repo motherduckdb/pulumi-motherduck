@@ -33,14 +33,14 @@ public final class ShareSecureViewArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Single SELECT body of the secure view, without surrounding parentheses. It reads only the share&#39;s source database and can call `currentUser`, `current_email()`, `session_roles()`, and `is_role_in_session()`. Semicolons are rejected, including inside string literals. Use `chr(59)` for a literal semicolon. Leading and trailing whitespace is ignored when comparing with MotherDuck. Changes update the secure view in place with `ADD OR REPLACE`, so consumers never see the unfiltered table during the update.
+     * Single SELECT body of the secure view, without surrounding parentheses. It reads only the share&#39;s source database and can call `current_user`, `current_email()`, `session_roles()`, and `is_role_in_session()`. Semicolons are rejected, including inside string literals. Use `chr(59)` for a literal semicolon. Leading and trailing whitespace is ignored when comparing with MotherDuck. Changes update the secure view in place with `ADD OR REPLACE`, so consumers never see the unfiltered table during the update.
      * 
      */
     @Import(name="query", required=true)
     private Output<String> query;
 
     /**
-     * @return Single SELECT body of the secure view, without surrounding parentheses. It reads only the share&#39;s source database and can call `currentUser`, `current_email()`, `session_roles()`, and `is_role_in_session()`. Semicolons are rejected, including inside string literals. Use `chr(59)` for a literal semicolon. Leading and trailing whitespace is ignored when comparing with MotherDuck. Changes update the secure view in place with `ADD OR REPLACE`, so consumers never see the unfiltered table during the update.
+     * @return Single SELECT body of the secure view, without surrounding parentheses. It reads only the share&#39;s source database and can call `current_user`, `current_email()`, `session_roles()`, and `is_role_in_session()`. Semicolons are rejected, including inside string literals. Use `chr(59)` for a literal semicolon. Leading and trailing whitespace is ignored when comparing with MotherDuck. Changes update the secure view in place with `ADD OR REPLACE`, so consumers never see the unfiltered table during the update.
      * 
      */
     public Output<String> query() {
@@ -142,7 +142,7 @@ public final class ShareSecureViewArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param query Single SELECT body of the secure view, without surrounding parentheses. It reads only the share&#39;s source database and can call `currentUser`, `current_email()`, `session_roles()`, and `is_role_in_session()`. Semicolons are rejected, including inside string literals. Use `chr(59)` for a literal semicolon. Leading and trailing whitespace is ignored when comparing with MotherDuck. Changes update the secure view in place with `ADD OR REPLACE`, so consumers never see the unfiltered table during the update.
+         * @param query Single SELECT body of the secure view, without surrounding parentheses. It reads only the share&#39;s source database and can call `current_user`, `current_email()`, `session_roles()`, and `is_role_in_session()`. Semicolons are rejected, including inside string literals. Use `chr(59)` for a literal semicolon. Leading and trailing whitespace is ignored when comparing with MotherDuck. Changes update the secure view in place with `ADD OR REPLACE`, so consumers never see the unfiltered table during the update.
          * 
          * @return builder
          * 
@@ -153,7 +153,7 @@ public final class ShareSecureViewArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param query Single SELECT body of the secure view, without surrounding parentheses. It reads only the share&#39;s source database and can call `currentUser`, `current_email()`, `session_roles()`, and `is_role_in_session()`. Semicolons are rejected, including inside string literals. Use `chr(59)` for a literal semicolon. Leading and trailing whitespace is ignored when comparing with MotherDuck. Changes update the secure view in place with `ADD OR REPLACE`, so consumers never see the unfiltered table during the update.
+         * @param query Single SELECT body of the secure view, without surrounding parentheses. It reads only the share&#39;s source database and can call `current_user`, `current_email()`, `session_roles()`, and `is_role_in_session()`. Semicolons are rejected, including inside string literals. Use `chr(59)` for a literal semicolon. Leading and trailing whitespace is ignored when comparing with MotherDuck. Changes update the secure view in place with `ADD OR REPLACE`, so consumers never see the unfiltered table during the update.
          * 
          * @return builder
          * 

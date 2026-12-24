@@ -116,7 +116,7 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
- * Here `analyticsReaders` inherits Explorer permissions. Assigning it to the service
+ * Here `analytics_readers` inherits Explorer permissions. Assigning it to the service
  * account gives the account those inherited permissions. Share data access is a
  * separate motherduck.ShareGrant resource.
  * 

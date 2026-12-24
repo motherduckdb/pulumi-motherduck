@@ -70,11 +70,11 @@ import javax.annotation.Nullable;
  * 
  * ## Rotation and state
  * 
- * Use `readWrite` for provisioning and ingestion, and `readScaling` for supported
+ * Use `read_write` for provisioning and ingestion, and `read_scaling` for supported
  * read-only serving connections. Two tokens for one account do not create separate
  * data ownership. Read-scaling readers need account initialization and any share
  * attachment through a read-write connection first. MotherDuck creates
- * `readScaling` tokens only for organizations on a Business plan or an active
+ * `read_scaling` tokens only for organizations on a Business plan or an active
  * free trial, unless MotherDuck has enabled read scaling for the organization.
  * 
  * MotherDuck creates tokens only for your own user or for a service account. A
@@ -87,9 +87,9 @@ import javax.annotation.Nullable;
  * for example with a rotation suffix.
  * 
  * Token name, type, and TTL changes require replacement. A new token is
- * `readWrite` when `tokenType` is omitted. Once the token exists, an omitted
+ * `read_write` when `tokenType` is omitted. Once the token exists, an omitted
  * `tokenType` keeps the type MotherDuck reports, so removing it from the
- * configuration or importing a `readScaling` token without it plans no change.
+ * configuration or importing a `read_scaling` token without it plans no change.
  * A username change also requires replacement unless only its letter case
  * changes, because MotherDuck compares usernames case-insensitively. MotherDuck
  * cannot edit a token description, so changing a configured `description` also
@@ -215,14 +215,14 @@ public class AccessToken extends com.pulumi.resources.CustomResource {
         return this.token;
     }
     /**
-     * `readWrite` or `readScaling`. A new token is `readWrite` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `readScaling` token without it plans no change.
+     * `read_write` or `read_scaling`. A new token is `read_write` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `read_scaling` token without it plans no change.
      * 
      */
     @Export(name="tokenType", refs={String.class}, tree="[0]")
     private Output<String> tokenType;
 
     /**
-     * @return `readWrite` or `readScaling`. A new token is `readWrite` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `readScaling` token without it plans no change.
+     * @return `read_write` or `read_scaling`. A new token is `read_write` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `read_scaling` token without it plans no change.
      * 
      */
     public Output<String> tokenType() {

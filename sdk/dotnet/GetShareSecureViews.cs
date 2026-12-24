@@ -18,7 +18,7 @@ namespace MotherDuckDB.MotherDuck
         /// added outside Pulumi or to check that every sensitive table has one.
         /// 
         /// Read it with the share owner's credentials. Any other identity receives a
-        /// share-not-found error. `ReplacesTable` is `True` or `False`, and `Columns` is a
+        /// share-not-found error. `ReplacesTable` is `true` or `false`, and `Columns` is a
         /// JSON array of the column names the secure view returns.
         /// 
         /// ## Example Usage
@@ -54,7 +54,7 @@ namespace MotherDuckDB.MotherDuck
         /// added outside Pulumi or to check that every sensitive table has one.
         /// 
         /// Read it with the share owner's credentials. Any other identity receives a
-        /// share-not-found error. `ReplacesTable` is `True` or `False`, and `Columns` is a
+        /// share-not-found error. `ReplacesTable` is `true` or `false`, and `Columns` is a
         /// JSON array of the column names the secure view returns.
         /// 
         /// ## Example Usage
@@ -90,7 +90,7 @@ namespace MotherDuckDB.MotherDuck
         /// added outside Pulumi or to check that every sensitive table has one.
         /// 
         /// Read it with the share owner's credentials. Any other identity receives a
-        /// share-not-found error. `ReplacesTable` is `True` or `False`, and `Columns` is a
+        /// share-not-found error. `ReplacesTable` is `true` or `false`, and `Columns` is a
         /// JSON array of the column names the secure view returns.
         /// 
         /// ## Example Usage

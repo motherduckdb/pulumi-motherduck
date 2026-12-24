@@ -11,7 +11,7 @@ using Pulumi;
 namespace MotherDuckDB.MotherDuck
 {
     /// <summary>
-    /// Grants `Run` on one MotherDuck Flight to a user, a role, or the whole organization. The grantee can then start runs of the Flight. Runs use the access token and secrets of the Flight owner, and a run grant does not let the grantee see or edit the Flight.
+    /// Grants `run` on one MotherDuck Flight to a user, a role, or the whole organization. The grantee can then start runs of the Flight. Runs use the access token and secrets of the Flight owner, and a run grant does not let the grantee see or edit the Flight.
     /// 
     /// Use this resource when Pulumi manages who can run a Flight besides its owner.
     /// Each resource owns one grant: to one user or service account, to one role, or
@@ -88,19 +88,19 @@ namespace MotherDuckDB.MotherDuck
     public partial class FlightGrant : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// ID of the Flight to grant `Run` on. Must be a UUID. Changing the UUID replaces the grant. Changing only its letter case updates state in place.
+        /// ID of the Flight to grant `run` on. Must be a UUID. Changing the UUID replaces the grant. Changing only its letter case updates state in place.
         /// </summary>
         [Output("flightId")]
         public Output<string> FlightId { get; private set; } = null!;
 
         /// <summary>
-        /// User, service account, or role that receives the grant. Required unless `GranteeType` is `Organization`, and must be omitted for the organization grant. Must be non-blank and must not include leading or trailing whitespace. MotherDuck resolves principals case-insensitively, so changing only the letter case updates state in place instead of revoking and granting the same principal.
+        /// User, service account, or role that receives the grant. Required unless `GranteeType` is `organization`, and must be omitted for the organization grant. Must be non-blank and must not include leading or trailing whitespace. MotherDuck resolves principals case-insensitively, so changing only the letter case updates state in place instead of revoking and granting the same principal.
         /// </summary>
         [Output("granteeName")]
         public Output<string?> GranteeName { get; private set; } = null!;
 
         /// <summary>
-        /// Principal type: `User`, `Role`, or `Organization`. Defaults to `User`. `Organization` grants to every member of the organization. Changing it replaces the grant.
+        /// Principal type: `user`, `role`, or `organization`. Defaults to `user`. `organization` grants to every member of the organization. Changing it replaces the grant.
         /// </summary>
         [Output("granteeType")]
         public Output<string> GranteeType { get; private set; } = null!;
@@ -153,19 +153,19 @@ namespace MotherDuckDB.MotherDuck
     public sealed class FlightGrantArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ID of the Flight to grant `Run` on. Must be a UUID. Changing the UUID replaces the grant. Changing only its letter case updates state in place.
+        /// ID of the Flight to grant `run` on. Must be a UUID. Changing the UUID replaces the grant. Changing only its letter case updates state in place.
         /// </summary>
         [Input("flightId", required: true)]
         public Input<string> FlightId { get; set; } = null!;
 
         /// <summary>
-        /// User, service account, or role that receives the grant. Required unless `GranteeType` is `Organization`, and must be omitted for the organization grant. Must be non-blank and must not include leading or trailing whitespace. MotherDuck resolves principals case-insensitively, so changing only the letter case updates state in place instead of revoking and granting the same principal.
+        /// User, service account, or role that receives the grant. Required unless `GranteeType` is `organization`, and must be omitted for the organization grant. Must be non-blank and must not include leading or trailing whitespace. MotherDuck resolves principals case-insensitively, so changing only the letter case updates state in place instead of revoking and granting the same principal.
         /// </summary>
         [Input("granteeName")]
         public Input<string>? GranteeName { get; set; }
 
         /// <summary>
-        /// Principal type: `User`, `Role`, or `Organization`. Defaults to `User`. `Organization` grants to every member of the organization. Changing it replaces the grant.
+        /// Principal type: `user`, `role`, or `organization`. Defaults to `user`. `organization` grants to every member of the organization. Changing it replaces the grant.
         /// </summary>
         [Input("granteeType")]
         public Input<string>? GranteeType { get; set; }
@@ -179,19 +179,19 @@ namespace MotherDuckDB.MotherDuck
     public sealed class FlightGrantState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ID of the Flight to grant `Run` on. Must be a UUID. Changing the UUID replaces the grant. Changing only its letter case updates state in place.
+        /// ID of the Flight to grant `run` on. Must be a UUID. Changing the UUID replaces the grant. Changing only its letter case updates state in place.
         /// </summary>
         [Input("flightId")]
         public Input<string>? FlightId { get; set; }
 
         /// <summary>
-        /// User, service account, or role that receives the grant. Required unless `GranteeType` is `Organization`, and must be omitted for the organization grant. Must be non-blank and must not include leading or trailing whitespace. MotherDuck resolves principals case-insensitively, so changing only the letter case updates state in place instead of revoking and granting the same principal.
+        /// User, service account, or role that receives the grant. Required unless `GranteeType` is `organization`, and must be omitted for the organization grant. Must be non-blank and must not include leading or trailing whitespace. MotherDuck resolves principals case-insensitively, so changing only the letter case updates state in place instead of revoking and granting the same principal.
         /// </summary>
         [Input("granteeName")]
         public Input<string>? GranteeName { get; set; }
 
         /// <summary>
-        /// Principal type: `User`, `Role`, or `Organization`. Defaults to `User`. `Organization` grants to every member of the organization. Changing it replaces the grant.
+        /// Principal type: `user`, `role`, or `organization`. Defaults to `user`. `organization` grants to every member of the organization. Changing it replaces the grant.
         /// </summary>
         [Input("granteeType")]
         public Input<string>? GranteeType { get; set; }

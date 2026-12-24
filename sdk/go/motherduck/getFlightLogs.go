@@ -11,7 +11,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = "desc"` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log.
+// Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = "desc"` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log. Set `filters` or `afterLineNumber` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `withMarkers` reveals.
 //
 // This data source inspects existing objects without taking lifecycle ownership.
 // Use it after the referenced objects exist and with credentials that can read
@@ -41,6 +41,18 @@ import (
 //			if err != nil {
 //				return err
 //			}
+//			// Search the whole log for lines that contain either string.
+//			_, err = motherduck.GetFlightLogs(ctx, &motherduck.GetFlightLogsArgs{
+//				FlightId:  "11111111-1111-4111-8111-111111111111",
+//				RunNumber: 1,
+//				Filters: []string{
+//					"ERROR",
+//					"Traceback",
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
 //			return nil
 //		})
 //	}
@@ -58,6 +70,10 @@ func GetFlightLogs(ctx *pulumi.Context, args *GetFlightLogsArgs, opts ...pulumi.
 
 // A collection of arguments for invoking getFlightLogs.
 type GetFlightLogsArgs struct {
+	// Return only lines after this `lineNumber`, reading forward. Conflicts with `offset` and `order = "desc"`.
+	AfterLineNumber *int `pulumi:"afterLineNumber"`
+	// Return only lines that contain at least one of these strings, reading the log from the start. Matching is case-sensitive. Must not be empty or contain empty strings. Conflicts with `offset` and `order = "desc"`.
+	Filters []string `pulumi:"filters"`
 	// Flight ID. Must be a UUID with no leading or trailing whitespace.
 	FlightId string `pulumi:"flightId"`
 	// Maximum number of rows to return. Must be between 0 and 4294967295. A limit of 0 returns no rows.
@@ -68,10 +84,16 @@ type GetFlightLogsArgs struct {
 	Order *string `pulumi:"order"`
 	// MotherDuck Flight run number.
 	RunNumber int `pulumi:"runNumber"`
+	// Keep the empty marker rows that end a read with `filters` or `afterLineNumber`. A final marker that repeats the previous row's `lineNumber` means the read stopped early. Read again with `afterLineNumber` set to that number. Defaults to false.
+	WithMarkers *bool `pulumi:"withMarkers"`
 }
 
 // A collection of values returned by getFlightLogs.
 type GetFlightLogsResult struct {
+	// Return only lines after this `lineNumber`, reading forward. Conflicts with `offset` and `order = "desc"`.
+	AfterLineNumber *int `pulumi:"afterLineNumber"`
+	// Return only lines that contain at least one of these strings, reading the log from the start. Matching is case-sensitive. Must not be empty or contain empty strings. Conflicts with `offset` and `order = "desc"`.
+	Filters []string `pulumi:"filters"`
 	// Flight ID. Must be a UUID with no leading or trailing whitespace.
 	FlightId string `pulumi:"flightId"`
 	// Maximum number of rows to return. Must be between 0 and 4294967295. A limit of 0 returns no rows.
@@ -86,6 +108,8 @@ type GetFlightLogsResult struct {
 	RowsJson string `pulumi:"rowsJson"`
 	// MotherDuck Flight run number.
 	RunNumber int `pulumi:"runNumber"`
+	// Keep the empty marker rows that end a read with `filters` or `afterLineNumber`. A final marker that repeats the previous row's `lineNumber` means the read stopped early. Read again with `afterLineNumber` set to that number. Defaults to false.
+	WithMarkers *bool `pulumi:"withMarkers"`
 }
 
 func GetFlightLogsOutput(ctx *pulumi.Context, args GetFlightLogsOutputArgs, opts ...pulumi.InvokeOption) GetFlightLogsResultOutput {
@@ -95,6 +119,10 @@ func GetFlightLogsOutput(ctx *pulumi.Context, args GetFlightLogsOutputArgs, opts
 
 // A collection of arguments for invoking getFlightLogs.
 type GetFlightLogsOutputArgs struct {
+	// Return only lines after this `lineNumber`, reading forward. Conflicts with `offset` and `order = "desc"`.
+	AfterLineNumber pulumi.IntPtrInput `pulumi:"afterLineNumber"`
+	// Return only lines that contain at least one of these strings, reading the log from the start. Matching is case-sensitive. Must not be empty or contain empty strings. Conflicts with `offset` and `order = "desc"`.
+	Filters pulumi.StringArrayInput `pulumi:"filters"`
 	// Flight ID. Must be a UUID with no leading or trailing whitespace.
 	FlightId pulumi.StringInput `pulumi:"flightId"`
 	// Maximum number of rows to return. Must be between 0 and 4294967295. A limit of 0 returns no rows.
@@ -105,6 +133,8 @@ type GetFlightLogsOutputArgs struct {
 	Order pulumi.StringPtrInput `pulumi:"order"`
 	// MotherDuck Flight run number.
 	RunNumber pulumi.IntInput `pulumi:"runNumber"`
+	// Keep the empty marker rows that end a read with `filters` or `afterLineNumber`. A final marker that repeats the previous row's `lineNumber` means the read stopped early. Read again with `afterLineNumber` set to that number. Defaults to false.
+	WithMarkers pulumi.BoolPtrInput `pulumi:"withMarkers"`
 }
 
 func (GetFlightLogsOutputArgs) ElementType() reflect.Type {
@@ -124,6 +154,16 @@ func (o GetFlightLogsResultOutput) ToGetFlightLogsResultOutput() GetFlightLogsRe
 
 func (o GetFlightLogsResultOutput) ToGetFlightLogsResultOutputWithContext(ctx context.Context) GetFlightLogsResultOutput {
 	return o
+}
+
+// Return only lines after this `lineNumber`, reading forward. Conflicts with `offset` and `order = "desc"`.
+func (o GetFlightLogsResultOutput) AfterLineNumber() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v GetFlightLogsResult) *int { return v.AfterLineNumber }).(pulumi.IntPtrOutput)
+}
+
+// Return only lines that contain at least one of these strings, reading the log from the start. Matching is case-sensitive. Must not be empty or contain empty strings. Conflicts with `offset` and `order = "desc"`.
+func (o GetFlightLogsResultOutput) Filters() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetFlightLogsResult) []string { return v.Filters }).(pulumi.StringArrayOutput)
 }
 
 // Flight ID. Must be a UUID with no leading or trailing whitespace.
@@ -159,6 +199,11 @@ func (o GetFlightLogsResultOutput) RowsJson() pulumi.StringOutput {
 // MotherDuck Flight run number.
 func (o GetFlightLogsResultOutput) RunNumber() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFlightLogsResult) int { return v.RunNumber }).(pulumi.IntOutput)
+}
+
+// Keep the empty marker rows that end a read with `filters` or `afterLineNumber`. A final marker that repeats the previous row's `lineNumber` means the read stopped early. Read again with `afterLineNumber` set to that number. Defaults to false.
+func (o GetFlightLogsResultOutput) WithMarkers() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v GetFlightLogsResult) *bool { return v.WithMarkers }).(pulumi.BoolPtrOutput)
 }
 
 func init() {

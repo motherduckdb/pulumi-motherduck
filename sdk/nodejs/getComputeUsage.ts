@@ -22,7 +22,7 @@ import * as utilities from "./utilities";
  * reports uptime as a decimal string. Use `tonumber()` to sum it.
  *
  * This data source requires a MotherDuck client that exposes
- * `mdComputeUsage`. When the connected client does not, the read fails with a
+ * `md_compute_usage`. When the connected client does not, the read fails with a
  * `MotherDuck SQL function unavailable` error instead of returning no rows.
  *
  * This data source inspects existing objects without taking lifecycle ownership.
@@ -118,7 +118,7 @@ export interface GetComputeUsageResult {
  * reports uptime as a decimal string. Use `tonumber()` to sum it.
  *
  * This data source requires a MotherDuck client that exposes
- * `mdComputeUsage`. When the connected client does not, the read fails with a
+ * `md_compute_usage`. When the connected client does not, the read fails with a
  * `MotherDuck SQL function unavailable` error instead of returning no rows.
  *
  * This data source inspects existing objects without taking lifecycle ownership.

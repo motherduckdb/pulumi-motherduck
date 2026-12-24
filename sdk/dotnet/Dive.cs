@@ -29,9 +29,9 @@ namespace MotherDuckDB.MotherDuck
     /// accessible to anyone with its URL. For private or tenant data, design restricted
     /// sharing and embedding access explicitly.
     /// 
-    /// The owner of a Dive can always open it. Everyone else needs a `Read` grant.
+    /// The owner of a Dive can always open it. Everyone else needs a `read` grant.
     /// MotherDuck creates private Dives by default. Service accounts that
-    /// embed a Dive also need a `Read` grant. Manage the grants with
+    /// embed a Dive also need a `read` grant. Manage the grants with
     /// motherduck.DiveGrant and review them with
     /// motherduck_dive_grantees.
     /// 
@@ -64,7 +64,7 @@ namespace MotherDuckDB.MotherDuck
     /// MotherDuck ignores an empty `Description` in a metadata update, so an existing
     /// description cannot be cleared in place. Setting it to `""` or removing it fails
     /// the apply. Set a new non-empty description instead, or replace the Dive if it
-    /// must have none. Setting `Endorsed` status requires the appropriate
+    /// must have none. Setting `endorsed` status requires the appropriate
     /// organization-admin permission. MotherDuck sets the status of a new Dive after
     /// creating it. If MotherDuck rejects that status, the apply keeps the new Dive
     /// with a warning instead of tainting it, and the next plan retries the status in
@@ -180,7 +180,7 @@ namespace MotherDuckDB.MotherDuck
         public Output<ImmutableArray<Outputs.DiveRequiredResource>> RequiredResources { get; private set; } = null!;
 
         /// <summary>
-        /// Dive governance status. New Dives default to `Draft`. Owners can set `Draft`, `Ready`, or `Archived`, while `Endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the apply keeps the Dive with a warning and the next plan retries the status in place. Removing a configured value keeps the last applied status.
+        /// Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the apply keeps the Dive with a warning and the next plan retries the status in place. Removing a configured value keeps the last applied status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -313,7 +313,7 @@ namespace MotherDuckDB.MotherDuck
         }
 
         /// <summary>
-        /// Dive governance status. New Dives default to `Draft`. Owners can set `Draft`, `Ready`, or `Archived`, while `Endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the apply keeps the Dive with a warning and the next plan retries the status in place. Removing a configured value keeps the last applied status.
+        /// Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the apply keeps the Dive with a warning and the next plan retries the status in place. Removing a configured value keeps the last applied status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -397,7 +397,7 @@ namespace MotherDuckDB.MotherDuck
         }
 
         /// <summary>
-        /// Dive governance status. New Dives default to `Draft`. Owners can set `Draft`, `Ready`, or `Archived`, while `Endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the apply keeps the Dive with a warning and the next plan retries the status in place. Removing a configured value keeps the last applied status.
+        /// Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the apply keeps the Dive with a warning and the next plan retries the status in place. Removing a configured value keeps the last applied status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

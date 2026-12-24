@@ -114,9 +114,9 @@ import (
 // ```
 //
 // An `azure` secret for Azure Blob Storage. MotherDuck also accepts
-// `secretProvider = "credentialChain"` with an `accountName` parameter, or
-// `secretProvider = "servicePrincipal"` with `tenantId`, `clientId`, and
-// `clientSecret` parameters:
+// `secretProvider = "credentialChain"` with an `account_name` parameter, or
+// `secretProvider = "servicePrincipal"` with `tenant_id`, `client_id`, and
+// `client_secret` parameters:
 //
 // ```go
 // package main

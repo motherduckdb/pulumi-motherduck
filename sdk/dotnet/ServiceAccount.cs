@@ -59,7 +59,7 @@ namespace MotherDuckDB.MotherDuck
     /// 
     /// Refresh, import, and destroy list the organization's users, so the admin token
     /// needs the `member_management.view_all_members` privilege. The built-in
-    /// `Admin`, `Builder`, and `Explorer` roles include it. The listing pages by
+    /// `admin`, `builder`, and `explorer` roles include it. The listing pages by
     /// offset and can skip a user while other users are created or deleted. When the
     /// username is missing from the listing, the provider checks
     /// `GET /v1/users/{username}/instances`. A not-found response means the account is

@@ -105,8 +105,8 @@ github.com/mitchellh/mapstructure v1.5.0 h1:jeMsZIYE/09sWLaz43PL7Gy6RuMjD2eJVyua
 github.com/mitchellh/mapstructure v1.5.0/go.mod h1:bFUtVrKA4DC2yAKiSyO/QUcy7e+RRV2QTWOzhPopBRo=
 github.com/mitchellh/reflectwalk v1.0.2 h1:G2LzWKi524PWgd3mLHV8Y5k7s6XUvT0Gef6zxSIeXaQ=
 github.com/mitchellh/reflectwalk v1.0.2/go.mod h1:mSTlrgnPZtwu0c4WaC2kGObEpuNDbx0jmZXqmk4esnw=
-github.com/motherduckdb/terraform-provider-motherduck v0.4.8 h1:S7qMJ3uiEL9BkQcl0DnrKe7ocYwcfz2BGgYdC5pxa6g=
-github.com/motherduckdb/terraform-provider-motherduck v0.4.8/go.mod h1:EGAcLTPNDJ/88MfCmfPbjLqZMbDsiWRNM9qUiT3CyL8=
+github.com/motherduckdb/terraform-provider-motherduck v0.4.9 h1:ndCy+myB9mHhhMPeArFwUzSaYMmusJVlxECQnLrcmk0=
+github.com/motherduckdb/terraform-provider-motherduck v0.4.9/go.mod h1:EGAcLTPNDJ/88MfCmfPbjLqZMbDsiWRNM9qUiT3CyL8=
 github.com/oklog/run v1.2.0 h1:O8x3yXwah4A73hJdlrwo/2X6J62gE5qTMusH0dvz60E=
 github.com/oklog/run v1.2.0/go.mod h1:mgDbKRSwPhJfesJ4PntqFUbKQRZ50NgmZTSPlFA0YFk=
 github.com/pierrec/lz4/v4 v4.1.33 h1:GjG1TJ1V4IzKP8L96muuuDNpTwd7D+l2ccXrjAbe014=

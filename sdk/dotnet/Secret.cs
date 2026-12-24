@@ -25,7 +25,7 @@ namespace MotherDuckDB.MotherDuck
     /// Updating the body uses `CREATE OR REPLACE SECRET`. Renaming requires resource
     /// replacement, except a change in only the case of ASCII letters, which updates
     /// the secret in place. MotherDuck ignores the case of ASCII letters in secret
-    /// names, so `MySecret` and `Mysecret` name the same secret. A secret created
+    /// names, so `MySecret` and `mysecret` name the same secret. A secret created
     /// from a DuckDB 2.0 client, including this provider, keeps the configured
     /// spelling. A secret created from a DuckDB 1.5 client, including provider
     /// releases that embed DuckDB 1.5, is stored in lowercase. `motherduck.getSecrets` lists the
@@ -43,14 +43,14 @@ namespace MotherDuckDB.MotherDuck
     /// 
     /// ## Flights secrets
     /// 
-    /// A `Flights` secret holds key-value pairs that a Flight reads as environment
+    /// A `flights` secret holds key-value pairs that a Flight reads as environment
     /// variables. Set its values in `FlightParams`, which the provider sends as
     /// `PARAMS MAP {...}`. The `Params` attribute is not valid for this type. Attach
     /// the secret to a Flight with `FlightSecretNames`. The run receives each pair twice, as `&lt;key&gt;`
     /// and as `&lt;secret name&gt;_&lt;key&gt;`. MotherDuck sets `MOTHERDUCK_TOKEN`,
     /// `MOTHERDUCK_FLIGHTS_RUN`, `MOTHERDUCK_FLIGHT_ID`, `MOTHERDUCK_FLIGHT_RUN_ID`, and
     /// `MOTHERDUCK_HOST` itself, so a key with one of those names is available only
-    /// under its prefixed name. MotherDuck lists the keys of a `Flights` secret but
+    /// under its prefixed name. MotherDuck lists the keys of a `flights` secret but
     /// always redacts the values.
     /// 
     /// ## Example Usage
@@ -94,10 +94,10 @@ namespace MotherDuckDB.MotherDuck
     /// });
     /// ```
     /// 
-    /// An `Azure` secret for Azure Blob Storage. MotherDuck also accepts
-    /// `SecretProvider = "CredentialChain"` with an `AccountName` parameter, or
-    /// `SecretProvider = "ServicePrincipal"` with `TenantId`, `ClientId`, and
-    /// `ClientSecret` parameters:
+    /// An `azure` secret for Azure Blob Storage. MotherDuck also accepts
+    /// `SecretProvider = "CredentialChain"` with an `account_name` parameter, or
+    /// `SecretProvider = "ServicePrincipal"` with `tenant_id`, `client_id`, and
+    /// `client_secret` parameters:
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -123,7 +123,7 @@ namespace MotherDuckDB.MotherDuck
     /// });
     /// ```
     /// 
-    /// A `Flights` secret attached to a Flight:
+    /// A `flights` secret attached to a Flight:
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -177,7 +177,7 @@ namespace MotherDuckDB.MotherDuck
     public partial class Secret : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Sensitive key and value pairs of a `Flights` secret, sent as `PARAMS MAP {...}`. Required when `type = "flights"` unless `SecretSql` supplies `PARAMS`, and only valid for that type. A Flight that attaches the secret receives each pair as the environment variables `&lt;key&gt;` and `&lt;secret name&gt;_&lt;key&gt;`. MotherDuck redacts the values on read, so import cannot recover them.
+        /// Sensitive key and value pairs of a `flights` secret, sent as `PARAMS MAP {...}`. Required when `type = "flights"` unless `SecretSql` supplies `PARAMS`, and only valid for that type. A Flight that attaches the secret receives each pair as the environment variables `&lt;key&gt;` and `&lt;secret name&gt;_&lt;key&gt;`. MotherDuck redacts the values on read, so import cannot recover them.
         /// </summary>
         [Output("flightParams")]
         public Output<ImmutableDictionary<string, string>?> FlightParams { get; private set; } = null!;
@@ -189,7 +189,7 @@ namespace MotherDuckDB.MotherDuck
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `Flights` secrets, which use `FlightParams`.
+        /// Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `flights` secrets, which use `FlightParams`.
         /// </summary>
         [Output("params")]
         public Output<ImmutableDictionary<string, string>?> Params { get; private set; } = null!;
@@ -219,7 +219,7 @@ namespace MotherDuckDB.MotherDuck
         public Output<string> Storage { get; private set; } = null!;
 
         /// <summary>
-        /// DuckDB secret type, such as `S3`, or `Flights` for a secret that Flights read as environment variables.
+        /// DuckDB secret type, such as `s3`, or `flights` for a secret that Flights read as environment variables.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -281,7 +281,7 @@ namespace MotherDuckDB.MotherDuck
         private InputMap<string>? _flightParams;
 
         /// <summary>
-        /// Sensitive key and value pairs of a `Flights` secret, sent as `PARAMS MAP {...}`. Required when `type = "flights"` unless `SecretSql` supplies `PARAMS`, and only valid for that type. A Flight that attaches the secret receives each pair as the environment variables `&lt;key&gt;` and `&lt;secret name&gt;_&lt;key&gt;`. MotherDuck redacts the values on read, so import cannot recover them.
+        /// Sensitive key and value pairs of a `flights` secret, sent as `PARAMS MAP {...}`. Required when `type = "flights"` unless `SecretSql` supplies `PARAMS`, and only valid for that type. A Flight that attaches the secret receives each pair as the environment variables `&lt;key&gt;` and `&lt;secret name&gt;_&lt;key&gt;`. MotherDuck redacts the values on read, so import cannot recover them.
         /// </summary>
         public InputMap<string> FlightParams
         {
@@ -303,7 +303,7 @@ namespace MotherDuckDB.MotherDuck
         private InputMap<string>? _params;
 
         /// <summary>
-        /// Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `Flights` secrets, which use `FlightParams`.
+        /// Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `flights` secrets, which use `FlightParams`.
         /// </summary>
         public InputMap<string> Params
         {
@@ -338,7 +338,7 @@ namespace MotherDuckDB.MotherDuck
         }
 
         /// <summary>
-        /// DuckDB secret type, such as `S3`, or `Flights` for a secret that Flights read as environment variables.
+        /// DuckDB secret type, such as `s3`, or `flights` for a secret that Flights read as environment variables.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
@@ -355,7 +355,7 @@ namespace MotherDuckDB.MotherDuck
         private InputMap<string>? _flightParams;
 
         /// <summary>
-        /// Sensitive key and value pairs of a `Flights` secret, sent as `PARAMS MAP {...}`. Required when `type = "flights"` unless `SecretSql` supplies `PARAMS`, and only valid for that type. A Flight that attaches the secret receives each pair as the environment variables `&lt;key&gt;` and `&lt;secret name&gt;_&lt;key&gt;`. MotherDuck redacts the values on read, so import cannot recover them.
+        /// Sensitive key and value pairs of a `flights` secret, sent as `PARAMS MAP {...}`. Required when `type = "flights"` unless `SecretSql` supplies `PARAMS`, and only valid for that type. A Flight that attaches the secret receives each pair as the environment variables `&lt;key&gt;` and `&lt;secret name&gt;_&lt;key&gt;`. MotherDuck redacts the values on read, so import cannot recover them.
         /// </summary>
         public InputMap<string> FlightParams
         {
@@ -377,7 +377,7 @@ namespace MotherDuckDB.MotherDuck
         private InputMap<string>? _params;
 
         /// <summary>
-        /// Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `Flights` secrets, which use `FlightParams`.
+        /// Sensitive secret parameters inserted into the CREATE SECRET statement. Not valid for `flights` secrets, which use `FlightParams`.
         /// </summary>
         public InputMap<string> Params
         {
@@ -424,7 +424,7 @@ namespace MotherDuckDB.MotherDuck
         public Input<string>? Storage { get; set; }
 
         /// <summary>
-        /// DuckDB secret type, such as `S3`, or `Flights` for a secret that Flights read as environment variables.
+        /// DuckDB secret type, such as `s3`, or `flights` for a secret that Flights read as environment variables.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

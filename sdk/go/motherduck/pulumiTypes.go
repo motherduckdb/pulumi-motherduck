@@ -14,7 +14,7 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type DatabaseIceberg struct {
-	// `vendedCredentials` requests short-lived, table-scoped credentials from the catalog. `none` uses the secret's credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
+	// `vended_credentials` requests short-lived, table-scoped credentials from the catalog. `none` uses the secret's credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
 	AccessDelegationMode *string `pulumi:"accessDelegationMode"`
 	// Per-catalog region override. Defaults to the MotherDuck organization region. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
 	DefaultRegion *string `pulumi:"defaultRegion"`
@@ -26,7 +26,7 @@ type DatabaseIceberg struct {
 	EncodeEntirePrefix *bool `pulumi:"encodeEntirePrefix"`
 	// URL of the Iceberg REST catalog. Required unless the secret sets it or `endpointType` derives it. Identifies the catalog, so changing it replaces the database.
 	Endpoint *string `pulumi:"endpoint"`
-	// Well-known catalog flavor, `s3Tables` or `glue`. Identifies the catalog, so changing it replaces the database.
+	// Well-known catalog flavor, `s3_tables` or `glue`. Identifies the catalog, so changing it replaces the database.
 	EndpointType *string `pulumi:"endpointType"`
 	// DuckDB interval, such as `10 minutes`, for how long cached table metadata may be reused before it is reloaded. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
 	MaxTableStaleness *string `pulumi:"maxTableStaleness"`
@@ -64,7 +64,7 @@ type DatabaseIcebergInput interface {
 }
 
 type DatabaseIcebergArgs struct {
-	// `vendedCredentials` requests short-lived, table-scoped credentials from the catalog. `none` uses the secret's credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
+	// `vended_credentials` requests short-lived, table-scoped credentials from the catalog. `none` uses the secret's credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
 	AccessDelegationMode pulumi.StringPtrInput `pulumi:"accessDelegationMode"`
 	// Per-catalog region override. Defaults to the MotherDuck organization region. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
 	DefaultRegion pulumi.StringPtrInput `pulumi:"defaultRegion"`
@@ -76,7 +76,7 @@ type DatabaseIcebergArgs struct {
 	EncodeEntirePrefix pulumi.BoolPtrInput `pulumi:"encodeEntirePrefix"`
 	// URL of the Iceberg REST catalog. Required unless the secret sets it or `endpointType` derives it. Identifies the catalog, so changing it replaces the database.
 	Endpoint pulumi.StringPtrInput `pulumi:"endpoint"`
-	// Well-known catalog flavor, `s3Tables` or `glue`. Identifies the catalog, so changing it replaces the database.
+	// Well-known catalog flavor, `s3_tables` or `glue`. Identifies the catalog, so changing it replaces the database.
 	EndpointType pulumi.StringPtrInput `pulumi:"endpointType"`
 	// DuckDB interval, such as `10 minutes`, for how long cached table metadata may be reused before it is reloaded. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
 	MaxTableStaleness pulumi.StringPtrInput `pulumi:"maxTableStaleness"`
@@ -179,7 +179,7 @@ func (o DatabaseIcebergOutput) ToDatabaseIcebergPtrOutputWithContext(ctx context
 	}).(DatabaseIcebergPtrOutput)
 }
 
-// `vendedCredentials` requests short-lived, table-scoped credentials from the catalog. `none` uses the secret's credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
+// `vended_credentials` requests short-lived, table-scoped credentials from the catalog. `none` uses the secret's credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
 func (o DatabaseIcebergOutput) AccessDelegationMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DatabaseIceberg) *string { return v.AccessDelegationMode }).(pulumi.StringPtrOutput)
 }
@@ -209,7 +209,7 @@ func (o DatabaseIcebergOutput) Endpoint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DatabaseIceberg) *string { return v.Endpoint }).(pulumi.StringPtrOutput)
 }
 
-// Well-known catalog flavor, `s3Tables` or `glue`. Identifies the catalog, so changing it replaces the database.
+// Well-known catalog flavor, `s3_tables` or `glue`. Identifies the catalog, so changing it replaces the database.
 func (o DatabaseIcebergOutput) EndpointType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DatabaseIceberg) *string { return v.EndpointType }).(pulumi.StringPtrOutput)
 }
@@ -293,7 +293,7 @@ func (o DatabaseIcebergPtrOutput) Elem() DatabaseIcebergOutput {
 	}).(DatabaseIcebergOutput)
 }
 
-// `vendedCredentials` requests short-lived, table-scoped credentials from the catalog. `none` uses the secret's credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
+// `vended_credentials` requests short-lived, table-scoped credentials from the catalog. `none` uses the secret's credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
 func (o DatabaseIcebergPtrOutput) AccessDelegationMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DatabaseIceberg) *string {
 		if v == nil {
@@ -353,7 +353,7 @@ func (o DatabaseIcebergPtrOutput) Endpoint() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Well-known catalog flavor, `s3Tables` or `glue`. Identifies the catalog, so changing it replaces the database.
+// Well-known catalog flavor, `s3_tables` or `glue`. Identifies the catalog, so changing it replaces the database.
 func (o DatabaseIcebergPtrOutput) EndpointType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DatabaseIceberg) *string {
 		if v == nil {
@@ -868,7 +868,7 @@ type GetActiveAccountsAccountDuckling struct {
 	Id string `pulumi:"id"`
 	// `active` or `cooldown`.
 	Status string `pulumi:"status"`
-	// `readWrite` or `readScaling`.
+	// `read_write` or `read_scaling`.
 	Type string `pulumi:"type"`
 }
 
@@ -888,7 +888,7 @@ type GetActiveAccountsAccountDucklingArgs struct {
 	Id pulumi.StringInput `pulumi:"id"`
 	// `active` or `cooldown`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// `readWrite` or `readScaling`.
+	// `read_write` or `read_scaling`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -953,7 +953,7 @@ func (o GetActiveAccountsAccountDucklingOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetActiveAccountsAccountDuckling) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// `readWrite` or `readScaling`.
+// `read_write` or `read_scaling`.
 func (o GetActiveAccountsAccountDucklingOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetActiveAccountsAccountDuckling) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -3249,6 +3249,8 @@ type GetFlightRow struct {
 	FlightId string `pulumi:"flightId"`
 	// Flight name.
 	FlightName string `pulumi:"flightName"`
+	// JSON object with the `repo_full_name`, `ref`, `path`, `include_config`, `include_schedule`, `state`, `last_synced_sha` and `error` of the GitHub link. Null when the Flight is not linked. Sensitive because it can identify private code.
+	GithubLink string `pulumi:"githubLink"`
 	// Flight owner name when exposed to the caller.
 	OwnerName string `pulumi:"ownerName"`
 	// Flight cron schedule.
@@ -3281,6 +3283,8 @@ type GetFlightRowArgs struct {
 	FlightId pulumi.StringInput `pulumi:"flightId"`
 	// Flight name.
 	FlightName pulumi.StringInput `pulumi:"flightName"`
+	// JSON object with the `repo_full_name`, `ref`, `path`, `include_config`, `include_schedule`, `state`, `last_synced_sha` and `error` of the GitHub link. Null when the Flight is not linked. Sensitive because it can identify private code.
+	GithubLink pulumi.StringInput `pulumi:"githubLink"`
 	// Flight owner name when exposed to the caller.
 	OwnerName pulumi.StringInput `pulumi:"ownerName"`
 	// Flight cron schedule.
@@ -3362,6 +3366,11 @@ func (o GetFlightRowOutput) FlightId() pulumi.StringOutput {
 // Flight name.
 func (o GetFlightRowOutput) FlightName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlightRow) string { return v.FlightName }).(pulumi.StringOutput)
+}
+
+// JSON object with the `repo_full_name`, `ref`, `path`, `include_config`, `include_schedule`, `state`, `last_synced_sha` and `error` of the GitHub link. Null when the Flight is not linked. Sensitive because it can identify private code.
+func (o GetFlightRowOutput) GithubLink() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFlightRow) string { return v.GithubLink }).(pulumi.StringOutput)
 }
 
 // Flight owner name when exposed to the caller.
@@ -4006,6 +4015,8 @@ type GetFlightsRow struct {
 	FlightId string `pulumi:"flightId"`
 	// Flight name.
 	FlightName string `pulumi:"flightName"`
+	// JSON object with the `repo_full_name`, `ref`, `path`, `include_config`, `include_schedule`, `state`, `last_synced_sha` and `error` of the GitHub link. Null when the Flight is not linked. Sensitive because it can identify private code.
+	GithubLink string `pulumi:"githubLink"`
 	// Flight owner name when exposed to the caller.
 	OwnerName string `pulumi:"ownerName"`
 	// Flight cron schedule.
@@ -4038,6 +4049,8 @@ type GetFlightsRowArgs struct {
 	FlightId pulumi.StringInput `pulumi:"flightId"`
 	// Flight name.
 	FlightName pulumi.StringInput `pulumi:"flightName"`
+	// JSON object with the `repo_full_name`, `ref`, `path`, `include_config`, `include_schedule`, `state`, `last_synced_sha` and `error` of the GitHub link. Null when the Flight is not linked. Sensitive because it can identify private code.
+	GithubLink pulumi.StringInput `pulumi:"githubLink"`
 	// Flight owner name when exposed to the caller.
 	OwnerName pulumi.StringInput `pulumi:"ownerName"`
 	// Flight cron schedule.
@@ -4121,6 +4134,11 @@ func (o GetFlightsRowOutput) FlightName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlightsRow) string { return v.FlightName }).(pulumi.StringOutput)
 }
 
+// JSON object with the `repo_full_name`, `ref`, `path`, `include_config`, `include_schedule`, `state`, `last_synced_sha` and `error` of the GitHub link. Null when the Flight is not linked. Sensitive because it can identify private code.
+func (o GetFlightsRowOutput) GithubLink() pulumi.StringOutput {
+	return o.ApplyT(func(v GetFlightsRow) string { return v.GithubLink }).(pulumi.StringOutput)
+}
+
 // Flight owner name when exposed to the caller.
 func (o GetFlightsRowOutput) OwnerName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFlightsRow) string { return v.OwnerName }).(pulumi.StringOutput)
@@ -4171,7 +4189,7 @@ type GetGithubInstallationsRow struct {
 	AccountLogin string `pulumi:"accountLogin"`
 	// GitHub App installation ID as a decimal string.
 	InstallationId string `pulumi:"installationId"`
-	// JSON array of repositories with `repoFullName` and nullable `defaultBranch`. Sensitive because it can list private repositories.
+	// JSON array of repositories with `repo_full_name` and nullable `default_branch`. Sensitive because it can list private repositories.
 	Repositories string `pulumi:"repositories"`
 	// Whether the installation can read `all` or `selected` repositories. Can be null.
 	RepositorySelection string `pulumi:"repositorySelection"`
@@ -4195,7 +4213,7 @@ type GetGithubInstallationsRowArgs struct {
 	AccountLogin pulumi.StringInput `pulumi:"accountLogin"`
 	// GitHub App installation ID as a decimal string.
 	InstallationId pulumi.StringInput `pulumi:"installationId"`
-	// JSON array of repositories with `repoFullName` and nullable `defaultBranch`. Sensitive because it can list private repositories.
+	// JSON array of repositories with `repo_full_name` and nullable `default_branch`. Sensitive because it can list private repositories.
 	Repositories pulumi.StringInput `pulumi:"repositories"`
 	// Whether the installation can read `all` or `selected` repositories. Can be null.
 	RepositorySelection pulumi.StringInput `pulumi:"repositorySelection"`
@@ -4264,7 +4282,7 @@ func (o GetGithubInstallationsRowOutput) InstallationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGithubInstallationsRow) string { return v.InstallationId }).(pulumi.StringOutput)
 }
 
-// JSON array of repositories with `repoFullName` and nullable `defaultBranch`. Sensitive because it can list private repositories.
+// JSON array of repositories with `repo_full_name` and nullable `default_branch`. Sensitive because it can list private repositories.
 func (o GetGithubInstallationsRowOutput) Repositories() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGithubInstallationsRow) string { return v.Repositories }).(pulumi.StringOutput)
 }

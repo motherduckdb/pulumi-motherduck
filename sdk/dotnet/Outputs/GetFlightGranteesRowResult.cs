@@ -19,11 +19,11 @@ namespace MotherDuckDB.MotherDuck.Outputs
         /// </summary>
         public readonly string GranteeName;
         /// <summary>
-        /// Grantee type: `User`, `Role`, or `Organization`.
+        /// Grantee type: `user`, `role`, or `organization`.
         /// </summary>
         public readonly string GranteeType;
         /// <summary>
-        /// Granted Flight privilege. Currently always `Run`.
+        /// Granted Flight privilege. Currently always `run`.
         /// </summary>
         public readonly string Privilege;
 

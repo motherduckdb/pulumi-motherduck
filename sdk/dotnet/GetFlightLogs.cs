@@ -13,7 +13,7 @@ namespace MotherDuckDB.MotherDuck
     public static class GetFlightLogs
     {
         /// <summary>
-        /// Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `Limit`, MotherDuck returns only the most recent 100 lines. Set `Limit` to read a window of lines from the start of the log, add `Offset` to skip lines, and set `order = "desc"` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `Offset` without `Limit` skips lines within the most recent 100. Set `Limit` to read more of a long log.
+        /// Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `Limit`, MotherDuck returns only the most recent 100 lines. Set `Limit` to read a window of lines from the start of the log, add `Offset` to skip lines, and set `order = "desc"` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `Offset` without `Limit` skips lines within the most recent 100. Set `Limit` to read more of a long log. Set `Filters` or `AfterLineNumber` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `WithMarkers` reveals.
         /// 
         /// This data source inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
@@ -36,6 +36,18 @@ namespace MotherDuckDB.MotherDuck
         ///         RunNumber = 1,
         ///         Limit = 200,
         ///         Order = "desc",
+        ///     });
+        /// 
+        ///     // Search the whole log for lines that contain either string.
+        ///     var dailyLoadErrors = MotherDuck.GetFlightLogs.Invoke(new()
+        ///     {
+        ///         FlightId = "11111111-1111-4111-8111-111111111111",
+        ///         RunNumber = 1,
+        ///         Filters = new[]
+        ///         {
+        ///             "ERROR",
+        ///             "Traceback",
+        ///         },
         ///     });
         /// 
         /// });
@@ -45,7 +57,7 @@ namespace MotherDuckDB.MotherDuck
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetFlightLogsResult>("motherduck:index/getFlightLogs:getFlightLogs", args ?? new GetFlightLogsArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `Limit`, MotherDuck returns only the most recent 100 lines. Set `Limit` to read a window of lines from the start of the log, add `Offset` to skip lines, and set `order = "desc"` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `Offset` without `Limit` skips lines within the most recent 100. Set `Limit` to read more of a long log.
+        /// Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `Limit`, MotherDuck returns only the most recent 100 lines. Set `Limit` to read a window of lines from the start of the log, add `Offset` to skip lines, and set `order = "desc"` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `Offset` without `Limit` skips lines within the most recent 100. Set `Limit` to read more of a long log. Set `Filters` or `AfterLineNumber` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `WithMarkers` reveals.
         /// 
         /// This data source inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
@@ -70,6 +82,18 @@ namespace MotherDuckDB.MotherDuck
         ///         Order = "desc",
         ///     });
         /// 
+        ///     // Search the whole log for lines that contain either string.
+        ///     var dailyLoadErrors = MotherDuck.GetFlightLogs.Invoke(new()
+        ///     {
+        ///         FlightId = "11111111-1111-4111-8111-111111111111",
+        ///         RunNumber = 1,
+        ///         Filters = new[]
+        ///         {
+        ///             "ERROR",
+        ///             "Traceback",
+        ///         },
+        ///     });
+        /// 
         /// });
         /// ```
         /// </summary>
@@ -77,7 +101,7 @@ namespace MotherDuckDB.MotherDuck
             => global::Pulumi.Deployment.Instance.Invoke<GetFlightLogsResult>("motherduck:index/getFlightLogs:getFlightLogs", args ?? new GetFlightLogsInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `Limit`, MotherDuck returns only the most recent 100 lines. Set `Limit` to read a window of lines from the start of the log, add `Offset` to skip lines, and set `order = "desc"` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `Offset` without `Limit` skips lines within the most recent 100. Set `Limit` to read more of a long log.
+        /// Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `Limit`, MotherDuck returns only the most recent 100 lines. Set `Limit` to read a window of lines from the start of the log, add `Offset` to skip lines, and set `order = "desc"` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `Offset` without `Limit` skips lines within the most recent 100. Set `Limit` to read more of a long log. Set `Filters` or `AfterLineNumber` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `WithMarkers` reveals.
         /// 
         /// This data source inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
@@ -100,6 +124,18 @@ namespace MotherDuckDB.MotherDuck
         ///         RunNumber = 1,
         ///         Limit = 200,
         ///         Order = "desc",
+        ///     });
+        /// 
+        ///     // Search the whole log for lines that contain either string.
+        ///     var dailyLoadErrors = MotherDuck.GetFlightLogs.Invoke(new()
+        ///     {
+        ///         FlightId = "11111111-1111-4111-8111-111111111111",
+        ///         RunNumber = 1,
+        ///         Filters = new[]
+        ///         {
+        ///             "ERROR",
+        ///             "Traceback",
+        ///         },
         ///     });
         /// 
         /// });
@@ -112,6 +148,24 @@ namespace MotherDuckDB.MotherDuck
 
     public sealed class GetFlightLogsArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Return only lines after this `LineNumber`, reading forward. Conflicts with `Offset` and `order = "desc"`.
+        /// </summary>
+        [Input("afterLineNumber")]
+        public int? AfterLineNumber { get; set; }
+
+        [Input("filters")]
+        private List<string>? _filters;
+
+        /// <summary>
+        /// Return only lines that contain at least one of these strings, reading the log from the start. Matching is case-sensitive. Must not be empty or contain empty strings. Conflicts with `Offset` and `order = "desc"`.
+        /// </summary>
+        public List<string> Filters
+        {
+            get => _filters ?? (_filters = new List<string>());
+            set => _filters = value;
+        }
+
         /// <summary>
         /// Flight ID. Must be a UUID with no leading or trailing whitespace.
         /// </summary>
@@ -131,7 +185,7 @@ namespace MotherDuckDB.MotherDuck
         public int? Offset { get; set; }
 
         /// <summary>
-        /// Which end of the Flight run log `Limit` counts from. `Asc`, the default, reads from the first line. `Desc` reads the most recent lines. Lines are always returned in ascending line order. Applies only when `Limit` is set.
+        /// Which end of the Flight run log `Limit` counts from. `asc`, the default, reads from the first line. `desc` reads the most recent lines. Lines are always returned in ascending line order. Applies only when `Limit` is set.
         /// </summary>
         [Input("order")]
         public string? Order { get; set; }
@@ -142,6 +196,12 @@ namespace MotherDuckDB.MotherDuck
         [Input("runNumber", required: true)]
         public int RunNumber { get; set; }
 
+        /// <summary>
+        /// Keep the empty marker rows that end a read with `filters` or `AfterLineNumber`. A final marker that repeats the previous row's `LineNumber` means the read stopped early. Read again with `AfterLineNumber` set to that number. Defaults to false.
+        /// </summary>
+        [Input("withMarkers")]
+        public bool? WithMarkers { get; set; }
+
         public GetFlightLogsArgs()
         {
         }
@@ -150,6 +210,24 @@ namespace MotherDuckDB.MotherDuck
 
     public sealed class GetFlightLogsInvokeArgs : global::Pulumi.InvokeArgs
     {
+        /// <summary>
+        /// Return only lines after this `LineNumber`, reading forward. Conflicts with `Offset` and `order = "desc"`.
+        /// </summary>
+        [Input("afterLineNumber")]
+        public Input<int>? AfterLineNumber { get; set; }
+
+        [Input("filters")]
+        private InputList<string>? _filters;
+
+        /// <summary>
+        /// Return only lines that contain at least one of these strings, reading the log from the start. Matching is case-sensitive. Must not be empty or contain empty strings. Conflicts with `Offset` and `order = "desc"`.
+        /// </summary>
+        public InputList<string> Filters
+        {
+            get => _filters ?? (_filters = new InputList<string>());
+            set => _filters = value;
+        }
+
         /// <summary>
         /// Flight ID. Must be a UUID with no leading or trailing whitespace.
         /// </summary>
@@ -169,7 +247,7 @@ namespace MotherDuckDB.MotherDuck
         public Input<int>? Offset { get; set; }
 
         /// <summary>
-        /// Which end of the Flight run log `Limit` counts from. `Asc`, the default, reads from the first line. `Desc` reads the most recent lines. Lines are always returned in ascending line order. Applies only when `Limit` is set.
+        /// Which end of the Flight run log `Limit` counts from. `asc`, the default, reads from the first line. `desc` reads the most recent lines. Lines are always returned in ascending line order. Applies only when `Limit` is set.
         /// </summary>
         [Input("order")]
         public Input<string>? Order { get; set; }
@@ -179,6 +257,12 @@ namespace MotherDuckDB.MotherDuck
         /// </summary>
         [Input("runNumber", required: true)]
         public Input<int> RunNumber { get; set; } = null!;
+
+        /// <summary>
+        /// Keep the empty marker rows that end a read with `filters` or `AfterLineNumber`. A final marker that repeats the previous row's `LineNumber` means the read stopped early. Read again with `AfterLineNumber` set to that number. Defaults to false.
+        /// </summary>
+        [Input("withMarkers")]
+        public Input<bool>? WithMarkers { get; set; }
 
         public GetFlightLogsInvokeArgs()
         {
@@ -190,6 +274,14 @@ namespace MotherDuckDB.MotherDuck
     [OutputType]
     public sealed class GetFlightLogsResult
     {
+        /// <summary>
+        /// Return only lines after this `LineNumber`, reading forward. Conflicts with `Offset` and `order = "desc"`.
+        /// </summary>
+        public readonly int? AfterLineNumber;
+        /// <summary>
+        /// Return only lines that contain at least one of these strings, reading the log from the start. Matching is case-sensitive. Must not be empty or contain empty strings. Conflicts with `Offset` and `order = "desc"`.
+        /// </summary>
+        public readonly ImmutableArray<string> Filters;
         /// <summary>
         /// Flight ID. Must be a UUID with no leading or trailing whitespace.
         /// </summary>
@@ -203,7 +295,7 @@ namespace MotherDuckDB.MotherDuck
         /// </summary>
         public readonly int? Offset;
         /// <summary>
-        /// Which end of the Flight run log `Limit` counts from. `Asc`, the default, reads from the first line. `Desc` reads the most recent lines. Lines are always returned in ascending line order. Applies only when `Limit` is set.
+        /// Which end of the Flight run log `Limit` counts from. `asc`, the default, reads from the first line. `desc` reads the most recent lines. Lines are always returned in ascending line order. Applies only when `Limit` is set.
         /// </summary>
         public readonly string? Order;
         /// <summary>
@@ -218,9 +310,17 @@ namespace MotherDuckDB.MotherDuck
         /// MotherDuck Flight run number.
         /// </summary>
         public readonly int RunNumber;
+        /// <summary>
+        /// Keep the empty marker rows that end a read with `filters` or `AfterLineNumber`. A final marker that repeats the previous row's `LineNumber` means the read stopped early. Read again with `AfterLineNumber` set to that number. Defaults to false.
+        /// </summary>
+        public readonly bool? WithMarkers;
 
         [OutputConstructor]
         private GetFlightLogsResult(
+            int? afterLineNumber,
+
+            ImmutableArray<string> filters,
+
             string flightId,
 
             int? limit,
@@ -233,8 +333,12 @@ namespace MotherDuckDB.MotherDuck
 
             string rowsJson,
 
-            int runNumber)
+            int runNumber,
+
+            bool? withMarkers)
         {
+            AfterLineNumber = afterLineNumber;
+            Filters = filters;
             FlightId = flightId;
             Limit = limit;
             Offset = offset;
@@ -242,6 +346,7 @@ namespace MotherDuckDB.MotherDuck
             Rows = rows;
             RowsJson = rowsJson;
             RunNumber = runNumber;
+            WithMarkers = withMarkers;
         }
     }
 }

@@ -35,7 +35,7 @@ namespace MotherDuckDB.MotherDuck.Outputs
         /// </summary>
         public readonly string? Table;
         /// <summary>
-        /// Reference type: `Catalog`, `Dive`, `Flight`, or `Guide`.
+        /// Reference type: `catalog`, `dive`, `flight`, or `guide`.
         /// </summary>
         public readonly string Type;
         /// <summary>

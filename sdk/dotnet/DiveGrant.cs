@@ -11,7 +11,7 @@ using Pulumi;
 namespace MotherDuckDB.MotherDuck
 {
     /// <summary>
-    /// Grants `Read` on one MotherDuck Dive to a user, a role, or the whole organization. The grantee can then open the Dive. Reading the data behind it still needs access to the databases and shares the Dive queries.
+    /// Grants `read` on one MotherDuck Dive to a user, a role, or the whole organization. The grantee can then open the Dive. Reading the data behind it still needs access to the databases and shares the Dive queries.
     /// 
     /// Use this resource when Pulumi owns who can open a Dive. Each resource owns
     /// one grant: to one user or service account, to one role, or to the whole
@@ -44,7 +44,7 @@ namespace MotherDuckDB.MotherDuck
     /// ## Embedding
     /// 
     /// motherduck.getDiveEmbedSession
-    /// requires a service account that can read the Dive. Grant `Read` to that service
+    /// requires a service account that can read the Dive. Grant `read` to that service
     /// account, or to a role it holds, instead of relying on the organization grant.
     /// A read grant opens the Dive only. The data it shows still depends on the
     /// databases and shares the reader can query.
@@ -105,19 +105,19 @@ namespace MotherDuckDB.MotherDuck
     public partial class DiveGrant : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// ID of the Dive to grant `Read` on. Must be a UUID. Changing the UUID replaces the grant. Changing only its letter case updates state in place.
+        /// ID of the Dive to grant `read` on. Must be a UUID. Changing the UUID replaces the grant. Changing only its letter case updates state in place.
         /// </summary>
         [Output("diveId")]
         public Output<string> DiveId { get; private set; } = null!;
 
         /// <summary>
-        /// User, service account, or role that receives the grant. Required unless `GranteeType` is `Organization`, and must be omitted for the organization grant. Must be non-blank and must not include leading or trailing whitespace. MotherDuck resolves principals case-insensitively, so changing only the letter case updates state in place instead of revoking and granting the same principal.
+        /// User, service account, or role that receives the grant. Required unless `GranteeType` is `organization`, and must be omitted for the organization grant. Must be non-blank and must not include leading or trailing whitespace. MotherDuck resolves principals case-insensitively, so changing only the letter case updates state in place instead of revoking and granting the same principal.
         /// </summary>
         [Output("granteeName")]
         public Output<string?> GranteeName { get; private set; } = null!;
 
         /// <summary>
-        /// Principal type: `User`, `Role`, or `Organization`. Defaults to `User`. `Organization` grants to every member of the organization. Changing it replaces the grant.
+        /// Principal type: `user`, `role`, or `organization`. Defaults to `user`. `organization` grants to every member of the organization. Changing it replaces the grant.
         /// </summary>
         [Output("granteeType")]
         public Output<string> GranteeType { get; private set; } = null!;
@@ -170,19 +170,19 @@ namespace MotherDuckDB.MotherDuck
     public sealed class DiveGrantArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ID of the Dive to grant `Read` on. Must be a UUID. Changing the UUID replaces the grant. Changing only its letter case updates state in place.
+        /// ID of the Dive to grant `read` on. Must be a UUID. Changing the UUID replaces the grant. Changing only its letter case updates state in place.
         /// </summary>
         [Input("diveId", required: true)]
         public Input<string> DiveId { get; set; } = null!;
 
         /// <summary>
-        /// User, service account, or role that receives the grant. Required unless `GranteeType` is `Organization`, and must be omitted for the organization grant. Must be non-blank and must not include leading or trailing whitespace. MotherDuck resolves principals case-insensitively, so changing only the letter case updates state in place instead of revoking and granting the same principal.
+        /// User, service account, or role that receives the grant. Required unless `GranteeType` is `organization`, and must be omitted for the organization grant. Must be non-blank and must not include leading or trailing whitespace. MotherDuck resolves principals case-insensitively, so changing only the letter case updates state in place instead of revoking and granting the same principal.
         /// </summary>
         [Input("granteeName")]
         public Input<string>? GranteeName { get; set; }
 
         /// <summary>
-        /// Principal type: `User`, `Role`, or `Organization`. Defaults to `User`. `Organization` grants to every member of the organization. Changing it replaces the grant.
+        /// Principal type: `user`, `role`, or `organization`. Defaults to `user`. `organization` grants to every member of the organization. Changing it replaces the grant.
         /// </summary>
         [Input("granteeType")]
         public Input<string>? GranteeType { get; set; }
@@ -196,19 +196,19 @@ namespace MotherDuckDB.MotherDuck
     public sealed class DiveGrantState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ID of the Dive to grant `Read` on. Must be a UUID. Changing the UUID replaces the grant. Changing only its letter case updates state in place.
+        /// ID of the Dive to grant `read` on. Must be a UUID. Changing the UUID replaces the grant. Changing only its letter case updates state in place.
         /// </summary>
         [Input("diveId")]
         public Input<string>? DiveId { get; set; }
 
         /// <summary>
-        /// User, service account, or role that receives the grant. Required unless `GranteeType` is `Organization`, and must be omitted for the organization grant. Must be non-blank and must not include leading or trailing whitespace. MotherDuck resolves principals case-insensitively, so changing only the letter case updates state in place instead of revoking and granting the same principal.
+        /// User, service account, or role that receives the grant. Required unless `GranteeType` is `organization`, and must be omitted for the organization grant. Must be non-blank and must not include leading or trailing whitespace. MotherDuck resolves principals case-insensitively, so changing only the letter case updates state in place instead of revoking and granting the same principal.
         /// </summary>
         [Input("granteeName")]
         public Input<string>? GranteeName { get; set; }
 
         /// <summary>
-        /// Principal type: `User`, `Role`, or `Organization`. Defaults to `User`. `Organization` grants to every member of the organization. Changing it replaces the grant.
+        /// Principal type: `user`, `role`, or `organization`. Defaults to `user`. `organization` grants to every member of the organization. Changing it replaces the grant.
         /// </summary>
         [Input("granteeType")]
         public Input<string>? GranteeType { get; set; }

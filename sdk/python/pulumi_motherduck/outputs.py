@@ -1825,6 +1825,7 @@ class GetFlightRowResult(dict):
                  current_version: _builtins.str,
                  flight_id: _builtins.str,
                  flight_name: _builtins.str,
+                 github_link: _builtins.str,
                  owner_name: _builtins.str,
                  schedule_cron: _builtins.str,
                  schedule_status: _builtins.str,
@@ -1835,6 +1836,7 @@ class GetFlightRowResult(dict):
         :param _builtins.str current_version: Current Flight version.
         :param _builtins.str flight_id: Flight ID.
         :param _builtins.str flight_name: Flight name.
+        :param _builtins.str github_link: JSON object with the `repo_full_name`, `ref`, `path`, `include_config`, `include_schedule`, `state`, `last_synced_sha` and `error` of the GitHub link. Null when the Flight is not linked. Sensitive because it can identify private code.
         :param _builtins.str owner_name: Flight owner name when exposed to the caller.
         :param _builtins.str schedule_cron: Flight cron schedule.
         :param _builtins.str schedule_status: Flight schedule status.
@@ -1845,6 +1847,7 @@ class GetFlightRowResult(dict):
         pulumi.set(__self__, "current_version", current_version)
         pulumi.set(__self__, "flight_id", flight_id)
         pulumi.set(__self__, "flight_name", flight_name)
+        pulumi.set(__self__, "github_link", github_link)
         pulumi.set(__self__, "owner_name", owner_name)
         pulumi.set(__self__, "schedule_cron", schedule_cron)
         pulumi.set(__self__, "schedule_status", schedule_status)
@@ -1882,6 +1885,14 @@ class GetFlightRowResult(dict):
         Flight name.
         """
         return pulumi.get(self, "flight_name")
+
+    @_builtins.property
+    @pulumi.getter(name="githubLink")
+    def github_link(self) -> _builtins.str:
+        """
+        JSON object with the `repo_full_name`, `ref`, `path`, `include_config`, `include_schedule`, `state`, `last_synced_sha` and `error` of the GitHub link. Null when the Flight is not linked. Sensitive because it can identify private code.
+        """
+        return pulumi.get(self, "github_link")
 
     @_builtins.property
     @pulumi.getter(name="ownerName")
@@ -2348,6 +2359,7 @@ class GetFlightsRowResult(dict):
                  current_version: _builtins.str,
                  flight_id: _builtins.str,
                  flight_name: _builtins.str,
+                 github_link: _builtins.str,
                  owner_name: _builtins.str,
                  schedule_cron: _builtins.str,
                  schedule_status: _builtins.str,
@@ -2358,6 +2370,7 @@ class GetFlightsRowResult(dict):
         :param _builtins.str current_version: Current Flight version.
         :param _builtins.str flight_id: Flight ID.
         :param _builtins.str flight_name: Flight name.
+        :param _builtins.str github_link: JSON object with the `repo_full_name`, `ref`, `path`, `include_config`, `include_schedule`, `state`, `last_synced_sha` and `error` of the GitHub link. Null when the Flight is not linked. Sensitive because it can identify private code.
         :param _builtins.str owner_name: Flight owner name when exposed to the caller.
         :param _builtins.str schedule_cron: Flight cron schedule.
         :param _builtins.str schedule_status: Flight schedule status.
@@ -2368,6 +2381,7 @@ class GetFlightsRowResult(dict):
         pulumi.set(__self__, "current_version", current_version)
         pulumi.set(__self__, "flight_id", flight_id)
         pulumi.set(__self__, "flight_name", flight_name)
+        pulumi.set(__self__, "github_link", github_link)
         pulumi.set(__self__, "owner_name", owner_name)
         pulumi.set(__self__, "schedule_cron", schedule_cron)
         pulumi.set(__self__, "schedule_status", schedule_status)
@@ -2405,6 +2419,14 @@ class GetFlightsRowResult(dict):
         Flight name.
         """
         return pulumi.get(self, "flight_name")
+
+    @_builtins.property
+    @pulumi.getter(name="githubLink")
+    def github_link(self) -> _builtins.str:
+        """
+        JSON object with the `repo_full_name`, `ref`, `path`, `include_config`, `include_schedule`, `state`, `last_synced_sha` and `error` of the GitHub link. Null when the Flight is not linked. Sensitive because it can identify private code.
+        """
+        return pulumi.get(self, "github_link")
 
     @_builtins.property
     @pulumi.getter(name="ownerName")

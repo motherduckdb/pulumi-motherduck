@@ -21,7 +21,7 @@ public final class GetGithubInstallationsRow {
      */
     private String installationId;
     /**
-     * @return JSON array of repositories with `repoFullName` and nullable `defaultBranch`. Sensitive because it can list private repositories.
+     * @return JSON array of repositories with `repo_full_name` and nullable `default_branch`. Sensitive because it can list private repositories.
      * 
      */
     private String repositories;
@@ -52,7 +52,7 @@ public final class GetGithubInstallationsRow {
         return this.installationId;
     }
     /**
-     * @return JSON array of repositories with `repoFullName` and nullable `defaultBranch`. Sensitive because it can list private repositories.
+     * @return JSON array of repositories with `repo_full_name` and nullable `default_branch`. Sensitive because it can list private repositories.
      * 
      */
     public String repositories() {

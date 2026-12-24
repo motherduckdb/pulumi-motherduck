@@ -29,7 +29,7 @@ namespace MotherDuckDB.MotherDuck
     /// `CascadeOnDelete = true` only when removing every contained object is intended.
     /// The setting can change without replacing the schema.
     /// 
-    /// Import uses `&lt;database&gt;.&lt;schema&gt;`. The built-in `Main` schema already exists in
+    /// Import uses `&lt;database&gt;.&lt;schema&gt;`. The built-in `main` schema already exists in
     /// a database. Reference it by name when appropriate rather than creating it again.
     /// 
     /// See your first warehouse.

@@ -19,7 +19,7 @@ namespace MotherDuckDB.MotherDuck
         /// metadata only. Neither the secret value nor its parameters enter the data source state.
         /// 
         /// The match ignores the case of ASCII letters, as MotherDuck does when it
-        /// resolves a secret name, so `MySecret` finds a secret stored as `Mysecret`.
+        /// resolves a secret name, so `MySecret` finds a secret stored as `mysecret`.
         /// Letters outside ASCII must match exactly. Only MotherDuck-managed secrets are
         /// visible. A local DuckDB secret with the same name does not satisfy the lookup.
         /// 
@@ -74,7 +74,7 @@ namespace MotherDuckDB.MotherDuck
         /// metadata only. Neither the secret value nor its parameters enter the data source state.
         /// 
         /// The match ignores the case of ASCII letters, as MotherDuck does when it
-        /// resolves a secret name, so `MySecret` finds a secret stored as `Mysecret`.
+        /// resolves a secret name, so `MySecret` finds a secret stored as `mysecret`.
         /// Letters outside ASCII must match exactly. Only MotherDuck-managed secrets are
         /// visible. A local DuckDB secret with the same name does not satisfy the lookup.
         /// 
@@ -129,7 +129,7 @@ namespace MotherDuckDB.MotherDuck
         /// metadata only. Neither the secret value nor its parameters enter the data source state.
         /// 
         /// The match ignores the case of ASCII letters, as MotherDuck does when it
-        /// resolves a secret name, so `MySecret` finds a secret stored as `Mysecret`.
+        /// resolves a secret name, so `MySecret` finds a secret stored as `mysecret`.
         /// Letters outside ASCII must match exactly. Only MotherDuck-managed secrets are
         /// visible. A local DuckDB secret with the same name does not satisfy the lookup.
         /// 
@@ -182,7 +182,7 @@ namespace MotherDuckDB.MotherDuck
     public sealed class GetSecretArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Secret name to look up. MotherDuck ignores the case of ASCII letters in secret names, so `MySecret` and `Mysecret` find the same secret.
+        /// Secret name to look up. MotherDuck ignores the case of ASCII letters in secret names, so `MySecret` and `mysecret` find the same secret.
         /// </summary>
         [Input("name", required: true)]
         public string Name { get; set; } = null!;
@@ -196,7 +196,7 @@ namespace MotherDuckDB.MotherDuck
     public sealed class GetSecretInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Secret name to look up. MotherDuck ignores the case of ASCII letters in secret names, so `MySecret` and `Mysecret` find the same secret.
+        /// Secret name to look up. MotherDuck ignores the case of ASCII letters in secret names, so `MySecret` and `mysecret` find the same secret.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -212,7 +212,7 @@ namespace MotherDuckDB.MotherDuck
     public sealed class GetSecretResult
     {
         /// <summary>
-        /// Secret name to look up. MotherDuck ignores the case of ASCII letters in secret names, so `MySecret` and `Mysecret` find the same secret.
+        /// Secret name to look up. MotherDuck ignores the case of ASCII letters in secret names, so `MySecret` and `mysecret` find the same secret.
         /// </summary>
         public readonly string Name;
         /// <summary>

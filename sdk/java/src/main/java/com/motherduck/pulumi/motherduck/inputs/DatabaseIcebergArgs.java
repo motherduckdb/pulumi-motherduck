@@ -18,14 +18,14 @@ public final class DatabaseIcebergArgs extends com.pulumi.resources.ResourceArgs
     public static final DatabaseIcebergArgs Empty = new DatabaseIcebergArgs();
 
     /**
-     * `vendedCredentials` requests short-lived, table-scoped credentials from the catalog. `none` uses the secret&#39;s credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
+     * `vended_credentials` requests short-lived, table-scoped credentials from the catalog. `none` uses the secret&#39;s credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
      * 
      */
     @Import(name="accessDelegationMode")
     private @Nullable Output<String> accessDelegationMode;
 
     /**
-     * @return `vendedCredentials` requests short-lived, table-scoped credentials from the catalog. `none` uses the secret&#39;s credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
+     * @return `vended_credentials` requests short-lived, table-scoped credentials from the catalog. `none` uses the secret&#39;s credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
      * 
      */
     public Optional<Output<String>> accessDelegationMode() {
@@ -108,14 +108,14 @@ public final class DatabaseIcebergArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Well-known catalog flavor, `s3Tables` or `glue`. Identifies the catalog, so changing it replaces the database.
+     * Well-known catalog flavor, `s3_tables` or `glue`. Identifies the catalog, so changing it replaces the database.
      * 
      */
     @Import(name="endpointType")
     private @Nullable Output<String> endpointType;
 
     /**
-     * @return Well-known catalog flavor, `s3Tables` or `glue`. Identifies the catalog, so changing it replaces the database.
+     * @return Well-known catalog flavor, `s3_tables` or `glue`. Identifies the catalog, so changing it replaces the database.
      * 
      */
     public Optional<Output<String>> endpointType() {
@@ -329,7 +329,7 @@ public final class DatabaseIcebergArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param accessDelegationMode `vendedCredentials` requests short-lived, table-scoped credentials from the catalog. `none` uses the secret&#39;s credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
+         * @param accessDelegationMode `vended_credentials` requests short-lived, table-scoped credentials from the catalog. `none` uses the secret&#39;s credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
          * 
          * @return builder
          * 
@@ -340,7 +340,7 @@ public final class DatabaseIcebergArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param accessDelegationMode `vendedCredentials` requests short-lived, table-scoped credentials from the catalog. `none` uses the secret&#39;s credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
+         * @param accessDelegationMode `vended_credentials` requests short-lived, table-scoped credentials from the catalog. `none` uses the secret&#39;s credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
          * 
          * @return builder
          * 
@@ -455,7 +455,7 @@ public final class DatabaseIcebergArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param endpointType Well-known catalog flavor, `s3Tables` or `glue`. Identifies the catalog, so changing it replaces the database.
+         * @param endpointType Well-known catalog flavor, `s3_tables` or `glue`. Identifies the catalog, so changing it replaces the database.
          * 
          * @return builder
          * 
@@ -466,7 +466,7 @@ public final class DatabaseIcebergArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param endpointType Well-known catalog flavor, `s3Tables` or `glue`. Identifies the catalog, so changing it replaces the database.
+         * @param endpointType Well-known catalog flavor, `s3_tables` or `glue`. Identifies the catalog, so changing it replaces the database.
          * 
          * @return builder
          * 

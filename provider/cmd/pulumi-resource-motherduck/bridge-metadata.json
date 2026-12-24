@@ -257,6 +257,9 @@
             "motherduck_flight_logs": {
                 "current": "motherduck:index/getFlightLogs:getFlightLogs",
                 "fields": {
+                    "filter": {
+                        "maxItemsOne": false
+                    },
                     "rows": {
                         "maxItemsOne": false
                     }

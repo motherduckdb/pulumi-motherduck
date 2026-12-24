@@ -31,7 +31,7 @@ namespace MotherDuckDB.MotherDuck.Outputs
         /// </summary>
         public readonly string EndTime;
         /// <summary>
-        /// Whether the Duckling is a read-scaling replica, as `True` or `False`. Null when MotherDuck did not record it.
+        /// Whether the Duckling is a read-scaling replica, as `true` or `false`. Null when MotherDuck did not record it.
         /// </summary>
         public readonly string IsReadScaling;
         /// <summary>

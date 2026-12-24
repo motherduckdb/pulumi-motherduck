@@ -13,7 +13,7 @@ namespace MotherDuckDB.MotherDuck
     public static class GetUsers
     {
         /// <summary>
-        /// Lists the users and service accounts in the organization of the admin token, sorted by username. The provider reads every page of the listing. The token needs the `member_management.view_all_members` privilege, which the built-in `Admin`, `Builder` and `Explorer` roles include.
+        /// Lists the users and service accounts in the organization of the admin token, sorted by username. The provider reads every page of the listing. The token needs the `member_management.view_all_members` privilege, which the built-in `admin`, `builder` and `explorer` roles include.
         /// 
         /// This data source inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
@@ -48,7 +48,7 @@ namespace MotherDuckDB.MotherDuck
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetUsersResult>("motherduck:index/getUsers:getUsers", args ?? new GetUsersArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Lists the users and service accounts in the organization of the admin token, sorted by username. The provider reads every page of the listing. The token needs the `member_management.view_all_members` privilege, which the built-in `Admin`, `Builder` and `Explorer` roles include.
+        /// Lists the users and service accounts in the organization of the admin token, sorted by username. The provider reads every page of the listing. The token needs the `member_management.view_all_members` privilege, which the built-in `admin`, `builder` and `explorer` roles include.
         /// 
         /// This data source inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
@@ -83,7 +83,7 @@ namespace MotherDuckDB.MotherDuck
             => global::Pulumi.Deployment.Instance.Invoke<GetUsersResult>("motherduck:index/getUsers:getUsers", args ?? new GetUsersInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// Lists the users and service accounts in the organization of the admin token, sorted by username. The provider reads every page of the listing. The token needs the `member_management.view_all_members` privilege, which the built-in `Admin`, `Builder` and `Explorer` roles include.
+        /// Lists the users and service accounts in the organization of the admin token, sorted by username. The provider reads every page of the listing. The token needs the `member_management.view_all_members` privilege, which the built-in `admin`, `builder` and `explorer` roles include.
         /// 
         /// This data source inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
@@ -122,13 +122,13 @@ namespace MotherDuckDB.MotherDuck
     public sealed class GetUsersArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Set to `True` to list only deprovisioned users, or `False` to list only active users. Omit it to list both.
+        /// Set to `true` to list only deprovisioned users, or `false` to list only active users. Omit it to list both.
         /// </summary>
         [Input("isDeprovisioned")]
         public bool? IsDeprovisioned { get; set; }
 
         /// <summary>
-        /// Set to `True` to list only service accounts, or `False` to list only human users. Omit it to list both.
+        /// Set to `true` to list only service accounts, or `false` to list only human users. Omit it to list both.
         /// </summary>
         [Input("isServiceAccount")]
         public bool? IsServiceAccount { get; set; }
@@ -142,13 +142,13 @@ namespace MotherDuckDB.MotherDuck
     public sealed class GetUsersInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Set to `True` to list only deprovisioned users, or `False` to list only active users. Omit it to list both.
+        /// Set to `true` to list only deprovisioned users, or `false` to list only active users. Omit it to list both.
         /// </summary>
         [Input("isDeprovisioned")]
         public Input<bool>? IsDeprovisioned { get; set; }
 
         /// <summary>
-        /// Set to `True` to list only service accounts, or `False` to list only human users. Omit it to list both.
+        /// Set to `true` to list only service accounts, or `false` to list only human users. Omit it to list both.
         /// </summary>
         [Input("isServiceAccount")]
         public Input<bool>? IsServiceAccount { get; set; }
@@ -164,11 +164,11 @@ namespace MotherDuckDB.MotherDuck
     public sealed class GetUsersResult
     {
         /// <summary>
-        /// Set to `True` to list only deprovisioned users, or `False` to list only active users. Omit it to list both.
+        /// Set to `true` to list only deprovisioned users, or `false` to list only active users. Omit it to list both.
         /// </summary>
         public readonly bool? IsDeprovisioned;
         /// <summary>
-        /// Set to `True` to list only service accounts, or `False` to list only human users. Omit it to list both.
+        /// Set to `true` to list only service accounts, or `false` to list only human users. Omit it to list both.
         /// </summary>
         public readonly bool? IsServiceAccount;
         /// <summary>

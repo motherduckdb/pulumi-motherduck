@@ -33,12 +33,9 @@ import * as utilities from "./utilities";
  * memberships first. Reference managed role and service-account attributes from
  * grant resources so Pulumi can revoke grants before deleting their targets.
  *
- * Revoke custom-role grants before deleting a service account outside Pulumi.
- * Deleting an account outside Pulumi and then recreating it can leave a
- * service-side assignment that blocks `DROP ROLE`, even when the deleted account
- * is not listed as a member. If this occurs, keep
- * the failed role in state and resolve the stale assignment with MotherDuck
- * support. Recreating the same username does not restore the old account identity.
+ * An assignment to a deleted user or service account does not block `DROP ROLE`.
+ * Recreating the same username creates a new identity without the old role
+ * assignments, so grant the role again.
  *
  * ## Example Usage
  *

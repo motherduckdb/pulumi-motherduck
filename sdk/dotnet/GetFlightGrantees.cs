@@ -16,7 +16,7 @@ namespace MotherDuckDB.MotherDuck
         /// Lists the users, roles, and organization that hold a grant on one MotherDuck Flight, read from `MD_LIST_FLIGHT_GRANTEES`. Ownership alone does not appear as a grant. The Flight must be visible to the current principal. Rows are sorted by grantee type and grantee name.
         /// 
         /// Each row is one grant. The organization grant appears as one row with
-        /// `GranteeType` `Organization` and the organization name as `GranteeName`.
+        /// `GranteeType` `organization` and the organization name as `GranteeName`.
         /// A Flight that only its owner can run returns no rows.
         /// 
         /// The Flight must be visible to the current principal. MotherDuck reports a
@@ -59,7 +59,7 @@ namespace MotherDuckDB.MotherDuck
         /// Lists the users, roles, and organization that hold a grant on one MotherDuck Flight, read from `MD_LIST_FLIGHT_GRANTEES`. Ownership alone does not appear as a grant. The Flight must be visible to the current principal. Rows are sorted by grantee type and grantee name.
         /// 
         /// Each row is one grant. The organization grant appears as one row with
-        /// `GranteeType` `Organization` and the organization name as `GranteeName`.
+        /// `GranteeType` `organization` and the organization name as `GranteeName`.
         /// A Flight that only its owner can run returns no rows.
         /// 
         /// The Flight must be visible to the current principal. MotherDuck reports a
@@ -102,7 +102,7 @@ namespace MotherDuckDB.MotherDuck
         /// Lists the users, roles, and organization that hold a grant on one MotherDuck Flight, read from `MD_LIST_FLIGHT_GRANTEES`. Ownership alone does not appear as a grant. The Flight must be visible to the current principal. Rows are sorted by grantee type and grantee name.
         /// 
         /// Each row is one grant. The organization grant appears as one row with
-        /// `GranteeType` `Organization` and the organization name as `GranteeName`.
+        /// `GranteeType` `organization` and the organization name as `GranteeName`.
         /// A Flight that only its owner can run returns no rows.
         /// 
         /// The Flight must be visible to the current principal. MotherDuck reports a

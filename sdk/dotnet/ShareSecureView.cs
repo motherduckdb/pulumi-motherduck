@@ -13,7 +13,7 @@ namespace MotherDuckDB.MotherDuck
     /// <summary>
     /// Manages one secure view on a MotherDuck share. Consumers of the share query the
     /// secure view instead of the source table, so it can filter rows, omit columns,
-    /// or replace values. The body can check the consumer with `CurrentUser`,
+    /// or replace values. The body can check the consumer with `current_user`,
     /// `current_email()`, `session_roles()`, and `is_role_in_session()`. MotherDuck
     /// enforces the view on its servers. The view does not restrict the owner of the
     /// source database.
@@ -91,19 +91,19 @@ namespace MotherDuckDB.MotherDuck
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Single SELECT body of the secure view, without surrounding parentheses. It reads only the share's source database and can call `CurrentUser`, `current_email()`, `session_roles()`, and `is_role_in_session()`. Semicolons are rejected, including inside string literals. Use `chr(59)` for a literal semicolon. Leading and trailing whitespace is ignored when comparing with MotherDuck. Changes update the secure view in place with `ADD OR REPLACE`, so consumers never see the unfiltered table during the update.
+        /// Single SELECT body of the secure view, without surrounding parentheses. It reads only the share's source database and can call `current_user`, `current_email()`, `session_roles()`, and `is_role_in_session()`. Semicolons are rejected, including inside string literals. Use `chr(59)` for a literal semicolon. Leading and trailing whitespace is ignored when comparing with MotherDuck. Changes update the secure view in place with `ADD OR REPLACE`, so consumers never see the unfiltered table during the update.
         /// </summary>
         [Output("query")]
         public Output<string> Query { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the secure view stands in for the table or view of the same name, so consumers query the policy output under the original name. Defaults to `False`, which adds a derived relation instead. Changing it replaces the secure view.
+        /// Whether the secure view stands in for the table or view of the same name, so consumers query the policy output under the original name. Defaults to `false`, which adds a derived relation instead. Changing it replaces the secure view.
         /// </summary>
         [Output("replaces")]
         public Output<bool> Replaces { get; private set; } = null!;
 
         /// <summary>
-        /// Schema of the secure view in the share's source database. Defaults to `Main`. It must exist in the source database. Changing only the case of ASCII letters updates state in place.
+        /// Schema of the secure view in the share's source database. Defaults to `main`. It must exist in the source database. Changing only the case of ASCII letters updates state in place.
         /// </summary>
         [Output("schema")]
         public Output<string> Schema { get; private set; } = null!;
@@ -168,19 +168,19 @@ namespace MotherDuckDB.MotherDuck
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// Single SELECT body of the secure view, without surrounding parentheses. It reads only the share's source database and can call `CurrentUser`, `current_email()`, `session_roles()`, and `is_role_in_session()`. Semicolons are rejected, including inside string literals. Use `chr(59)` for a literal semicolon. Leading and trailing whitespace is ignored when comparing with MotherDuck. Changes update the secure view in place with `ADD OR REPLACE`, so consumers never see the unfiltered table during the update.
+        /// Single SELECT body of the secure view, without surrounding parentheses. It reads only the share's source database and can call `current_user`, `current_email()`, `session_roles()`, and `is_role_in_session()`. Semicolons are rejected, including inside string literals. Use `chr(59)` for a literal semicolon. Leading and trailing whitespace is ignored when comparing with MotherDuck. Changes update the secure view in place with `ADD OR REPLACE`, so consumers never see the unfiltered table during the update.
         /// </summary>
         [Input("query", required: true)]
         public Input<string> Query { get; set; } = null!;
 
         /// <summary>
-        /// Whether the secure view stands in for the table or view of the same name, so consumers query the policy output under the original name. Defaults to `False`, which adds a derived relation instead. Changing it replaces the secure view.
+        /// Whether the secure view stands in for the table or view of the same name, so consumers query the policy output under the original name. Defaults to `false`, which adds a derived relation instead. Changing it replaces the secure view.
         /// </summary>
         [Input("replaces")]
         public Input<bool>? Replaces { get; set; }
 
         /// <summary>
-        /// Schema of the secure view in the share's source database. Defaults to `Main`. It must exist in the source database. Changing only the case of ASCII letters updates state in place.
+        /// Schema of the secure view in the share's source database. Defaults to `main`. It must exist in the source database. Changing only the case of ASCII letters updates state in place.
         /// </summary>
         [Input("schema")]
         public Input<string>? Schema { get; set; }
@@ -218,19 +218,19 @@ namespace MotherDuckDB.MotherDuck
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Single SELECT body of the secure view, without surrounding parentheses. It reads only the share's source database and can call `CurrentUser`, `current_email()`, `session_roles()`, and `is_role_in_session()`. Semicolons are rejected, including inside string literals. Use `chr(59)` for a literal semicolon. Leading and trailing whitespace is ignored when comparing with MotherDuck. Changes update the secure view in place with `ADD OR REPLACE`, so consumers never see the unfiltered table during the update.
+        /// Single SELECT body of the secure view, without surrounding parentheses. It reads only the share's source database and can call `current_user`, `current_email()`, `session_roles()`, and `is_role_in_session()`. Semicolons are rejected, including inside string literals. Use `chr(59)` for a literal semicolon. Leading and trailing whitespace is ignored when comparing with MotherDuck. Changes update the secure view in place with `ADD OR REPLACE`, so consumers never see the unfiltered table during the update.
         /// </summary>
         [Input("query")]
         public Input<string>? Query { get; set; }
 
         /// <summary>
-        /// Whether the secure view stands in for the table or view of the same name, so consumers query the policy output under the original name. Defaults to `False`, which adds a derived relation instead. Changing it replaces the secure view.
+        /// Whether the secure view stands in for the table or view of the same name, so consumers query the policy output under the original name. Defaults to `false`, which adds a derived relation instead. Changing it replaces the secure view.
         /// </summary>
         [Input("replaces")]
         public Input<bool>? Replaces { get; set; }
 
         /// <summary>
-        /// Schema of the secure view in the share's source database. Defaults to `Main`. It must exist in the source database. Changing only the case of ASCII letters updates state in place.
+        /// Schema of the secure view in the share's source database. Defaults to `main`. It must exist in the source database. Changing only the case of ASCII letters updates state in place.
         /// </summary>
         [Input("schema")]
         public Input<string>? Schema { get; set; }

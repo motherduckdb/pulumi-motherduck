@@ -125,7 +125,7 @@ namespace MotherDuckDB.MotherDuck
     public partial class Guide : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Use `Organization` to grant organization-wide read access or `User` to remove it. Direct user and role grants are independent. Omit this argument when managing the organization grant with `motherduck.GuideGrant`. The experimental `Role` mode requires `MD_SET_GUIDE_ACCESS` with `RoleNames`.
+        /// Use `organization` to grant organization-wide read access or `user` to remove it. Direct user and role grants are independent. Omit this argument when managing the organization grant with `motherduck.GuideGrant`. The experimental `role` mode requires `MD_SET_GUIDE_ACCESS` with `RoleNames`.
         /// </summary>
         [Output("access")]
         public Output<string> Access { get; private set; } = null!;
@@ -262,7 +262,7 @@ namespace MotherDuckDB.MotherDuck
     public sealed class GuideArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Use `Organization` to grant organization-wide read access or `User` to remove it. Direct user and role grants are independent. Omit this argument when managing the organization grant with `motherduck.GuideGrant`. The experimental `Role` mode requires `MD_SET_GUIDE_ACCESS` with `RoleNames`.
+        /// Use `organization` to grant organization-wide read access or `user` to remove it. Direct user and role grants are independent. Omit this argument when managing the organization grant with `motherduck.GuideGrant`. The experimental `role` mode requires `MD_SET_GUIDE_ACCESS` with `RoleNames`.
         /// </summary>
         [Input("access")]
         public Input<string>? Access { get; set; }
@@ -336,7 +336,7 @@ namespace MotherDuckDB.MotherDuck
     public sealed class GuideState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Use `Organization` to grant organization-wide read access or `User` to remove it. Direct user and role grants are independent. Omit this argument when managing the organization grant with `motherduck.GuideGrant`. The experimental `Role` mode requires `MD_SET_GUIDE_ACCESS` with `RoleNames`.
+        /// Use `organization` to grant organization-wide read access or `user` to remove it. Direct user and role grants are independent. Omit this argument when managing the organization grant with `motherduck.GuideGrant`. The experimental `role` mode requires `MD_SET_GUIDE_ACCESS` with `RoleNames`.
         /// </summary>
         [Input("access")]
         public Input<string>? Access { get; set; }

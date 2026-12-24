@@ -50,11 +50,11 @@ namespace MotherDuckDB.MotherDuck
     /// 
     /// ## Rotation and state
     /// 
-    /// Use `ReadWrite` for provisioning and ingestion, and `ReadScaling` for supported
+    /// Use `read_write` for provisioning and ingestion, and `read_scaling` for supported
     /// read-only serving connections. Two tokens for one account do not create separate
     /// data ownership. Read-scaling readers need account initialization and any share
     /// attachment through a read-write connection first. MotherDuck creates
-    /// `ReadScaling` tokens only for organizations on a Business plan or an active
+    /// `read_scaling` tokens only for organizations on a Business plan or an active
     /// free trial, unless MotherDuck has enabled read scaling for the organization.
     /// 
     /// MotherDuck creates tokens only for your own user or for a service account. A
@@ -67,9 +67,9 @@ namespace MotherDuckDB.MotherDuck
     /// for example with a rotation suffix.
     /// 
     /// Token name, type, and TTL changes require replacement. A new token is
-    /// `ReadWrite` when `TokenType` is omitted. Once the token exists, an omitted
+    /// `read_write` when `TokenType` is omitted. Once the token exists, an omitted
     /// `TokenType` keeps the type MotherDuck reports, so removing it from the
-    /// configuration or importing a `ReadScaling` token without it plans no change.
+    /// configuration or importing a `read_scaling` token without it plans no change.
     /// A username change also requires replacement unless only its letter case
     /// changes, because MotherDuck compares usernames case-insensitively. MotherDuck
     /// cannot edit a token description, so changing a configured `Description` also
@@ -147,7 +147,7 @@ namespace MotherDuckDB.MotherDuck
         public Output<string> Token { get; private set; } = null!;
 
         /// <summary>
-        /// `ReadWrite` or `ReadScaling`. A new token is `ReadWrite` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `ReadScaling` token without it plans no change.
+        /// `read_write` or `read_scaling`. A new token is `read_write` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `read_scaling` token without it plans no change.
         /// </summary>
         [Output("tokenType")]
         public Output<string> TokenType { get; private set; } = null!;
@@ -228,7 +228,7 @@ namespace MotherDuckDB.MotherDuck
         public Input<string> Name { get; set; } = null!;
 
         /// <summary>
-        /// `ReadWrite` or `ReadScaling`. A new token is `ReadWrite` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `ReadScaling` token without it plans no change.
+        /// `read_write` or `read_scaling`. A new token is `read_write` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `read_scaling` token without it plans no change.
         /// </summary>
         [Input("tokenType")]
         public Input<string>? TokenType { get; set; }
@@ -300,7 +300,7 @@ namespace MotherDuckDB.MotherDuck
         }
 
         /// <summary>
-        /// `ReadWrite` or `ReadScaling`. A new token is `ReadWrite` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `ReadScaling` token without it plans no change.
+        /// `read_write` or `read_scaling`. A new token is `read_write` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `read_scaling` token without it plans no change.
         /// </summary>
         [Input("tokenType")]
         public Input<string>? TokenType { get; set; }

@@ -19,7 +19,7 @@ namespace MotherDuckDB.MotherDuck
     /// 
     /// | Role you want to use | Pulumi configuration |
     /// | --- | --- |
-    /// | Preset `Admin`, `Builder`, or `Explorer` | Reference its name in `motherduck.RoleGrant`. Do not create or import it as `motherduck.Role` |
+    /// | Preset `admin`, `builder`, or `explorer` | Reference its name in `motherduck.RoleGrant`. Do not create or import it as `motherduck.Role` |
     /// | Existing custom role, managed elsewhere | Reference its name in `motherduck.RoleGrant`. Pulumi owns only that grant |
     /// | Existing custom role that Pulumi should own | Declare `motherduck.Role` and import it before applying |
     /// | New custom role | Declare `motherduck.Role`, then reference its `.name` from grants |
@@ -39,12 +39,9 @@ namespace MotherDuckDB.MotherDuck
     /// memberships first. Reference managed role and service-account attributes from
     /// grant resources so Pulumi can revoke grants before deleting their targets.
     /// 
-    /// Revoke custom-role grants before deleting a service account outside Pulumi.
-    /// Deleting an account outside Pulumi and then recreating it can leave a
-    /// service-side assignment that blocks `DROP ROLE`, even when the deleted account
-    /// is not listed as a member. If this occurs, keep
-    /// the failed role in state and resolve the stale assignment with MotherDuck
-    /// support. Recreating the same username does not restore the old account identity.
+    /// An assignment to a deleted user or service account does not block `DROP ROLE`.
+    /// Recreating the same username creates a new identity without the old role
+    /// assignments, so grant the role again.
     /// 
     /// ## Example Usage
     /// 
@@ -92,7 +89,7 @@ namespace MotherDuckDB.MotherDuck
         public Output<ImmutableArray<string>> IncludedRoles { get; private set; } = null!;
 
         /// <summary>
-        /// Custom role name. Role names are stored lowercase and must be 3 to 255 characters, start with a letter, and contain only letters, digits, hyphens, and underscores. The reserved role names `Admin`, `Builder`, and `Explorer` are not allowed.
+        /// Custom role name. Role names are stored lowercase and must be 3 to 255 characters, start with a letter, and contain only letters, digits, hyphens, and underscores. The reserved role names `admin`, `builder`, and `explorer` are not allowed.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
@@ -151,7 +148,7 @@ namespace MotherDuckDB.MotherDuck
     public sealed class RoleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Custom role name. Role names are stored lowercase and must be 3 to 255 characters, start with a letter, and contain only letters, digits, hyphens, and underscores. The reserved role names `Admin`, `Builder`, and `Explorer` are not allowed.
+        /// Custom role name. Role names are stored lowercase and must be 3 to 255 characters, start with a letter, and contain only letters, digits, hyphens, and underscores. The reserved role names `admin`, `builder`, and `explorer` are not allowed.
         /// </summary>
         [Input("name", required: true)]
         public Input<string> Name { get; set; } = null!;
@@ -183,7 +180,7 @@ namespace MotherDuckDB.MotherDuck
         }
 
         /// <summary>
-        /// Custom role name. Role names are stored lowercase and must be 3 to 255 characters, start with a letter, and contain only letters, digits, hyphens, and underscores. The reserved role names `Admin`, `Builder`, and `Explorer` are not allowed.
+        /// Custom role name. Role names are stored lowercase and must be 3 to 255 characters, start with a letter, and contain only letters, digits, hyphens, and underscores. The reserved role names `admin`, `builder`, and `explorer` are not allowed.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

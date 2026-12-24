@@ -32,7 +32,7 @@ namespace MotherDuckDB.MotherDuck.Outputs
         /// </summary>
         public readonly string RunSeq;
         /// <summary>
-        /// UUID of the agent session. For the `Chat` surface it is the chat ID.
+        /// UUID of the agent session. For the `chat` surface it is the chat ID.
         /// </summary>
         public readonly string SessionId;
         /// <summary>
@@ -40,7 +40,7 @@ namespace MotherDuckDB.MotherDuck.Outputs
         /// </summary>
         public readonly string StartTime;
         /// <summary>
-        /// Product surface the run came from, for example `Chat`. Null for runs recorded before MotherDuck stored it.
+        /// Product surface the run came from, for example `chat`. Null for runs recorded before MotherDuck stored it.
         /// </summary>
         public readonly string Surface;
         /// <summary>

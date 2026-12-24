@@ -57,11 +57,11 @@ import (
 //
 // ## Rotation and state
 //
-// Use `readWrite` for provisioning and ingestion, and `readScaling` for supported
+// Use `read_write` for provisioning and ingestion, and `read_scaling` for supported
 // read-only serving connections. Two tokens for one account do not create separate
 // data ownership. Read-scaling readers need account initialization and any share
 // attachment through a read-write connection first. MotherDuck creates
-// `readScaling` tokens only for organizations on a Business plan or an active
+// `read_scaling` tokens only for organizations on a Business plan or an active
 // free trial, unless MotherDuck has enabled read scaling for the organization.
 //
 // MotherDuck creates tokens only for your own user or for a service account. A
@@ -74,9 +74,9 @@ import (
 // for example with a rotation suffix.
 //
 // Token name, type, and TTL changes require replacement. A new token is
-// `readWrite` when `tokenType` is omitted. Once the token exists, an omitted
+// `read_write` when `tokenType` is omitted. Once the token exists, an omitted
 // `tokenType` keeps the type MotherDuck reports, so removing it from the
-// configuration or importing a `readScaling` token without it plans no change.
+// configuration or importing a `read_scaling` token without it plans no change.
 // A username change also requires replacement unless only its letter case
 // changes, because MotherDuck compares usernames case-insensitively. MotherDuck
 // cannot edit a token description, so changing a configured `description` also
@@ -128,7 +128,7 @@ type AccessToken struct {
 	ReadOnly pulumi.BoolOutput `pulumi:"readOnly"`
 	// Token secret, returned only at creation time.
 	Token pulumi.StringOutput `pulumi:"token"`
-	// `readWrite` or `readScaling`. A new token is `readWrite` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `readScaling` token without it plans no change.
+	// `read_write` or `read_scaling`. A new token is `read_write` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `read_scaling` token without it plans no change.
 	TokenType pulumi.StringOutput `pulumi:"tokenType"`
 	// Optional token lifetime in seconds. Must be between 300 and 31536000. Changing this value replaces the token.
 	Ttl pulumi.IntPtrOutput `pulumi:"ttl"`
@@ -188,7 +188,7 @@ type accessTokenState struct {
 	ReadOnly *bool `pulumi:"readOnly"`
 	// Token secret, returned only at creation time.
 	Token *string `pulumi:"token"`
-	// `readWrite` or `readScaling`. A new token is `readWrite` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `readScaling` token without it plans no change.
+	// `read_write` or `read_scaling`. A new token is `read_write` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `read_scaling` token without it plans no change.
 	TokenType *string `pulumi:"tokenType"`
 	// Optional token lifetime in seconds. Must be between 300 and 31536000. Changing this value replaces the token.
 	Ttl *int `pulumi:"ttl"`
@@ -209,7 +209,7 @@ type AccessTokenState struct {
 	ReadOnly pulumi.BoolPtrInput
 	// Token secret, returned only at creation time.
 	Token pulumi.StringPtrInput
-	// `readWrite` or `readScaling`. A new token is `readWrite` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `readScaling` token without it plans no change.
+	// `read_write` or `read_scaling`. A new token is `read_write` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `read_scaling` token without it plans no change.
 	TokenType pulumi.StringPtrInput
 	// Optional token lifetime in seconds. Must be between 300 and 31536000. Changing this value replaces the token.
 	Ttl pulumi.IntPtrInput
@@ -232,7 +232,7 @@ type accessTokenArgs struct {
 	Description *string `pulumi:"description"`
 	// Access token label. Must be non-blank and 1-255 characters, counted in UTF-16 code units. It must be unique among the user's unexpired tokens. `MotherDuck Extension` and `MotherDuck Flights` are reserved.
 	Name string `pulumi:"name"`
-	// `readWrite` or `readScaling`. A new token is `readWrite` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `readScaling` token without it plans no change.
+	// `read_write` or `read_scaling`. A new token is `read_write` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `read_scaling` token without it plans no change.
 	TokenType *string `pulumi:"tokenType"`
 	// Optional token lifetime in seconds. Must be between 300 and 31536000. Changing this value replaces the token.
 	Ttl *int `pulumi:"ttl"`
@@ -246,7 +246,7 @@ type AccessTokenArgs struct {
 	Description pulumi.StringPtrInput
 	// Access token label. Must be non-blank and 1-255 characters, counted in UTF-16 code units. It must be unique among the user's unexpired tokens. `MotherDuck Extension` and `MotherDuck Flights` are reserved.
 	Name pulumi.StringInput
-	// `readWrite` or `readScaling`. A new token is `readWrite` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `readScaling` token without it plans no change.
+	// `read_write` or `read_scaling`. A new token is `read_write` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `read_scaling` token without it plans no change.
 	TokenType pulumi.StringPtrInput
 	// Optional token lifetime in seconds. Must be between 300 and 31536000. Changing this value replaces the token.
 	Ttl pulumi.IntPtrInput
@@ -371,7 +371,7 @@ func (o AccessTokenOutput) Token() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessToken) pulumi.StringOutput { return v.Token }).(pulumi.StringOutput)
 }
 
-// `readWrite` or `readScaling`. A new token is `readWrite` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `readScaling` token without it plans no change.
+// `read_write` or `read_scaling`. A new token is `read_write` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `read_scaling` token without it plans no change.
 func (o AccessTokenOutput) TokenType() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessToken) pulumi.StringOutput { return v.TokenType }).(pulumi.StringOutput)
 }

@@ -19,11 +19,11 @@ namespace MotherDuckDB.MotherDuck.Outputs
         /// </summary>
         public readonly string GranteeName;
         /// <summary>
-        /// Grantee type: `User`, `Role`, or `Organization`.
+        /// Grantee type: `user`, `role`, or `organization`.
         /// </summary>
         public readonly string GranteeType;
         /// <summary>
-        /// Granted Dive privilege. Currently always `Read`.
+        /// Granted Dive privilege. Currently always `read`.
         /// </summary>
         public readonly string Privilege;
 
