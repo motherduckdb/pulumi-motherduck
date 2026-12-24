@@ -21,7 +21,7 @@ public final class GetActiveAccountsAccountDuckling {
      */
     private String status;
     /**
-     * @return `readWrite` or `readScaling`.
+     * @return `read_write` or `read_scaling`.
      * 
      */
     private String type;
@@ -42,7 +42,7 @@ public final class GetActiveAccountsAccountDuckling {
         return this.status;
     }
     /**
-     * @return `readWrite` or `readScaling`.
+     * @return `read_write` or `read_scaling`.
      * 
      */
     public String type() {

@@ -7,7 +7,7 @@ import * as outputs from "../types/output";
 
 export interface DatabaseIceberg {
     /**
-     * `vendedCredentials` requests short-lived, table-scoped credentials from the catalog. `none` uses the secret's credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
+     * `vended_credentials` requests short-lived, table-scoped credentials from the catalog. `none` uses the secret's credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
      */
     accessDelegationMode?: pulumi.Input<string | undefined>;
     /**
@@ -31,7 +31,7 @@ export interface DatabaseIceberg {
      */
     endpoint?: pulumi.Input<string | undefined>;
     /**
-     * Well-known catalog flavor, `s3Tables` or `glue`. Identifies the catalog, so changing it replaces the database.
+     * Well-known catalog flavor, `s3_tables` or `glue`. Identifies the catalog, so changing it replaces the database.
      */
     endpointType?: pulumi.Input<string | undefined>;
     /**

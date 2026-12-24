@@ -26,6 +26,8 @@ import (
 //
 // For a folder that MotherDuck reads directly from GitHub, use
 // FlightFromGithub as the sole owner.
+// Do not link a Flight managed here to GitHub in the MotherDuck app. A link takes
+// over the source, and MotherDuck then refuses source updates from Pulumi.
 // Use getFlightUsage to track Flight
 // hours by run.
 //

@@ -23,15 +23,15 @@ namespace MotherDuckDB.MotherDuck.Outputs
         /// </summary>
         public readonly string InstallationId;
         /// <summary>
-        /// JSON array of repositories with `RepoFullName` and nullable `DefaultBranch`. Sensitive because it can list private repositories.
+        /// JSON array of repositories with `repo_full_name` and nullable `default_branch`. Sensitive because it can list private repositories.
         /// </summary>
         public readonly string Repositories;
         /// <summary>
-        /// Whether the installation can read `All` or `Selected` repositories. Can be null.
+        /// Whether the installation can read `all` or `selected` repositories. Can be null.
         /// </summary>
         public readonly string RepositorySelection;
         /// <summary>
-        /// Installation status, such as `Active`, `Suspended`, or `Disconnected`.
+        /// Installation status, such as `active`, `suspended`, or `disconnected`.
         /// </summary>
         public readonly string Status;
 

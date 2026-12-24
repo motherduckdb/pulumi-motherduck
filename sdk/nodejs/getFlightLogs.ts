@@ -7,7 +7,7 @@ import * as outputs from "./types/output";
 import * as utilities from "./utilities";
 
 /**
- * Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = "desc"` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log.
+ * Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = "desc"` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log. Set `filters` or `afterLineNumber` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `withMarkers` reveals.
  *
  * This data source inspects existing objects without taking lifecycle ownership.
  * Use it after the referenced objects exist and with credentials that can read
@@ -26,16 +26,28 @@ import * as utilities from "./utilities";
  *     limit: 200,
  *     order: "desc",
  * });
+ * // Search the whole log for lines that contain either string.
+ * const dailyLoadErrors = motherduck.getFlightLogs({
+ *     flightId: "11111111-1111-4111-8111-111111111111",
+ *     runNumber: 1,
+ *     filters: [
+ *         "ERROR",
+ *         "Traceback",
+ *     ],
+ * });
  * ```
  */
 export function getFlightLogs(args: GetFlightLogsArgs, opts?: pulumi.InvokeOptions): Promise<GetFlightLogsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("motherduck:index/getFlightLogs:getFlightLogs", {
+        "afterLineNumber": args.afterLineNumber,
+        "filters": args.filters,
         "flightId": args.flightId,
         "limit": args.limit,
         "offset": args.offset,
         "order": args.order,
         "runNumber": args.runNumber,
+        "withMarkers": args.withMarkers,
     }, opts);
 }
 
@@ -43,6 +55,14 @@ export function getFlightLogs(args: GetFlightLogsArgs, opts?: pulumi.InvokeOptio
  * A collection of arguments for invoking getFlightLogs.
  */
 export interface GetFlightLogsArgs {
+    /**
+     * Return only lines after this `lineNumber`, reading forward. Conflicts with `offset` and `order = "desc"`.
+     */
+    afterLineNumber?: number;
+    /**
+     * Return only lines that contain at least one of these strings, reading the log from the start. Matching is case-sensitive. Must not be empty or contain empty strings. Conflicts with `offset` and `order = "desc"`.
+     */
+    filters?: string[];
     /**
      * Flight ID. Must be a UUID with no leading or trailing whitespace.
      */
@@ -63,12 +83,24 @@ export interface GetFlightLogsArgs {
      * MotherDuck Flight run number.
      */
     runNumber: number;
+    /**
+     * Keep the empty marker rows that end a read with `filters` or `afterLineNumber`. A final marker that repeats the previous row's `lineNumber` means the read stopped early. Read again with `afterLineNumber` set to that number. Defaults to false.
+     */
+    withMarkers?: boolean;
 }
 
 /**
  * A collection of values returned by getFlightLogs.
  */
 export interface GetFlightLogsResult {
+    /**
+     * Return only lines after this `lineNumber`, reading forward. Conflicts with `offset` and `order = "desc"`.
+     */
+    readonly afterLineNumber?: number;
+    /**
+     * Return only lines that contain at least one of these strings, reading the log from the start. Matching is case-sensitive. Must not be empty or contain empty strings. Conflicts with `offset` and `order = "desc"`.
+     */
+    readonly filters?: string[];
     /**
      * Flight ID. Must be a UUID with no leading or trailing whitespace.
      */
@@ -97,9 +129,13 @@ export interface GetFlightLogsResult {
      * MotherDuck Flight run number.
      */
     readonly runNumber: number;
+    /**
+     * Keep the empty marker rows that end a read with `filters` or `afterLineNumber`. A final marker that repeats the previous row's `lineNumber` means the read stopped early. Read again with `afterLineNumber` set to that number. Defaults to false.
+     */
+    readonly withMarkers?: boolean;
 }
 /**
- * Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = "desc"` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log.
+ * Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = "desc"` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log. Set `filters` or `afterLineNumber` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `withMarkers` reveals.
  *
  * This data source inspects existing objects without taking lifecycle ownership.
  * Use it after the referenced objects exist and with credentials that can read
@@ -118,16 +154,28 @@ export interface GetFlightLogsResult {
  *     limit: 200,
  *     order: "desc",
  * });
+ * // Search the whole log for lines that contain either string.
+ * const dailyLoadErrors = motherduck.getFlightLogs({
+ *     flightId: "11111111-1111-4111-8111-111111111111",
+ *     runNumber: 1,
+ *     filters: [
+ *         "ERROR",
+ *         "Traceback",
+ *     ],
+ * });
  * ```
  */
 export function getFlightLogsOutput(args: GetFlightLogsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetFlightLogsResult> {
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("motherduck:index/getFlightLogs:getFlightLogs", {
+        "afterLineNumber": args.afterLineNumber,
+        "filters": args.filters,
         "flightId": args.flightId,
         "limit": args.limit,
         "offset": args.offset,
         "order": args.order,
         "runNumber": args.runNumber,
+        "withMarkers": args.withMarkers,
     }, opts);
 }
 
@@ -135,6 +183,14 @@ export function getFlightLogsOutput(args: GetFlightLogsOutputArgs, opts?: pulumi
  * A collection of arguments for invoking getFlightLogs.
  */
 export interface GetFlightLogsOutputArgs {
+    /**
+     * Return only lines after this `lineNumber`, reading forward. Conflicts with `offset` and `order = "desc"`.
+     */
+    afterLineNumber?: pulumi.Input<number | undefined>;
+    /**
+     * Return only lines that contain at least one of these strings, reading the log from the start. Matching is case-sensitive. Must not be empty or contain empty strings. Conflicts with `offset` and `order = "desc"`.
+     */
+    filters?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * Flight ID. Must be a UUID with no leading or trailing whitespace.
      */
@@ -155,4 +211,8 @@ export interface GetFlightLogsOutputArgs {
      * MotherDuck Flight run number.
      */
     runNumber: pulumi.Input<number>;
+    /**
+     * Keep the empty marker rows that end a read with `filters` or `afterLineNumber`. A final marker that repeats the previous row's `lineNumber` means the read stopped early. Read again with `afterLineNumber` set to that number. Defaults to false.
+     */
+    withMarkers?: pulumi.Input<boolean | undefined>;
 }

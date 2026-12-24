@@ -22,7 +22,7 @@ type Provider struct {
 	AdminToken pulumi.StringPtrOutput `pulumi:"adminToken"`
 	// MotherDuck REST API base URL. Must be an absolute HTTPS URL with a host, or HTTP for a loopback host, without credentials, a query string, or a fragment. Can also be set with the `MOTHERDUCK_API_BASE_URL` environment variable, which applies when this argument is unset or empty. Defaults to `https://api.motherduck.com`.
 	ApiBaseUrl pulumi.StringPtrOutput `pulumi:"apiBaseUrl"`
-	// Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `mdInformationSchema` can still be present. Omit this argument for MotherDuck's default workspace attachment behavior.
+	// Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `md_information_schema` can still be present. When omitted, the provider uses `single` if `database` is set and `workspace` otherwise.
 	AttachMode pulumi.StringPtrOutput `pulumi:"attachMode"`
 	// Optional custom user agent suffix sent on both the DuckDB/MotherDuck SQL connection and MotherDuck REST API requests. Must not contain control characters such as newlines.
 	CustomUserAgent pulumi.StringPtrOutput `pulumi:"customUserAgent"`
@@ -64,7 +64,7 @@ type providerArgs struct {
 	AdminToken *string `pulumi:"adminToken"`
 	// MotherDuck REST API base URL. Must be an absolute HTTPS URL with a host, or HTTP for a loopback host, without credentials, a query string, or a fragment. Can also be set with the `MOTHERDUCK_API_BASE_URL` environment variable, which applies when this argument is unset or empty. Defaults to `https://api.motherduck.com`.
 	ApiBaseUrl *string `pulumi:"apiBaseUrl"`
-	// Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `mdInformationSchema` can still be present. Omit this argument for MotherDuck's default workspace attachment behavior.
+	// Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `md_information_schema` can still be present. When omitted, the provider uses `single` if `database` is set and `workspace` otherwise.
 	AttachMode *string `pulumi:"attachMode"`
 	// Optional custom user agent suffix sent on both the DuckDB/MotherDuck SQL connection and MotherDuck REST API requests. Must not contain control characters such as newlines.
 	CustomUserAgent *string `pulumi:"customUserAgent"`
@@ -82,7 +82,7 @@ type ProviderArgs struct {
 	AdminToken pulumi.StringPtrInput
 	// MotherDuck REST API base URL. Must be an absolute HTTPS URL with a host, or HTTP for a loopback host, without credentials, a query string, or a fragment. Can also be set with the `MOTHERDUCK_API_BASE_URL` environment variable, which applies when this argument is unset or empty. Defaults to `https://api.motherduck.com`.
 	ApiBaseUrl pulumi.StringPtrInput
-	// Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `mdInformationSchema` can still be present. Omit this argument for MotherDuck's default workspace attachment behavior.
+	// Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `md_information_schema` can still be present. When omitted, the provider uses `single` if `database` is set and `workspace` otherwise.
 	AttachMode pulumi.StringPtrInput
 	// Optional custom user agent suffix sent on both the DuckDB/MotherDuck SQL connection and MotherDuck REST API requests. Must not contain control characters such as newlines.
 	CustomUserAgent pulumi.StringPtrInput
@@ -164,7 +164,7 @@ func (o ProviderOutput) ApiBaseUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.ApiBaseUrl }).(pulumi.StringPtrOutput)
 }
 
-// Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `mdInformationSchema` can still be present. Omit this argument for MotherDuck's default workspace attachment behavior.
+// Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `md_information_schema` can still be present. When omitted, the provider uses `single` if `database` is set and `workspace` otherwise.
 func (o ProviderOutput) AttachMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Provider) pulumi.StringPtrOutput { return v.AttachMode }).(pulumi.StringPtrOutput)
 }

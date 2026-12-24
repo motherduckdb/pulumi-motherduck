@@ -19,7 +19,7 @@ namespace MotherDuckDB.MotherDuck.Outputs
         /// </summary>
         public readonly string Columns;
         /// <summary>
-        /// `True` when the secure view stands in for the table or view of the same name, `False` for a derived relation.
+        /// `true` when the secure view stands in for the table or view of the same name, `false` for a derived relation.
         /// </summary>
         public readonly string ReplacesTable;
         /// <summary>

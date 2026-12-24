@@ -44,7 +44,7 @@ namespace MotherDuckDB.MotherDuck.Inputs
         public Input<string>? Table { get; set; }
 
         /// <summary>
-        /// Reference type: `Catalog`, `Dive`, `Flight`, or `Guide`.
+        /// Reference type: `catalog`, `dive`, `flight`, or `guide`.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

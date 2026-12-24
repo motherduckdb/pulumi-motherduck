@@ -18,7 +18,7 @@ namespace MotherDuckDB.MotherDuck
         /// Rows mirror `MD_INFORMATION_SCHEMA.DATABASE_SNAPSHOTS`. When `DatabaseName`
         /// is set, MotherDuck can still return more than one row for that database,
         /// including retained snapshots whose `SnapshotName` is null. Filter the typed
-        /// `Rows` with a `For` expression when you need only named snapshots, as in the
+        /// `Rows` with a `for` expression when you need only named snapshots, as in the
         /// example.
         /// 
         /// ## Example Usage
@@ -56,7 +56,7 @@ namespace MotherDuckDB.MotherDuck
         /// Rows mirror `MD_INFORMATION_SCHEMA.DATABASE_SNAPSHOTS`. When `DatabaseName`
         /// is set, MotherDuck can still return more than one row for that database,
         /// including retained snapshots whose `SnapshotName` is null. Filter the typed
-        /// `Rows` with a `For` expression when you need only named snapshots, as in the
+        /// `Rows` with a `for` expression when you need only named snapshots, as in the
         /// example.
         /// 
         /// ## Example Usage
@@ -94,7 +94,7 @@ namespace MotherDuckDB.MotherDuck
         /// Rows mirror `MD_INFORMATION_SCHEMA.DATABASE_SNAPSHOTS`. When `DatabaseName`
         /// is set, MotherDuck can still return more than one row for that database,
         /// including retained snapshots whose `SnapshotName` is null. Filter the typed
-        /// `Rows` with a `For` expression when you need only named snapshots, as in the
+        /// `Rows` with a `for` expression when you need only named snapshots, as in the
         /// example.
         /// 
         /// ## Example Usage

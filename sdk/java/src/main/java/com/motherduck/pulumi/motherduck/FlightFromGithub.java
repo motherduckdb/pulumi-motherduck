@@ -17,7 +17,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Manages one MotherDuck Flight from a GitHub folder. MotherDuck reads the folder on create and update. Refresh reads the deployed version without contacting GitHub.
+ * Manages one MotherDuck Flight from a GitHub folder. MotherDuck reads the folder on create and update. Refresh reads the deployed version without contacting GitHub. Set `link` to let MotherDuck sync the Flight when the folder changes.
  * 
  * Use Pulumi as the only deployment owner of this Flight. For Python supplied
  * directly in Pulumi, use motherduck_flight. Never declare the
@@ -31,7 +31,8 @@ import javax.annotation.Nullable;
  * 2. Commit `main.py` and `flight.metadata.json` in the same folder. The metadata
  *    can be an empty JSON object. Include `requirements.txt` and `chart.mmd` if
  *    needed. Removing either file clears it on the next sync.
- * 3. Review the code and pin a commit in `github`. Pulumi plans show the
+ * 3. Review the code and pin a commit in `github`, or
+ *    link the Flight to a protected branch. Pulumi plans show the
  *    folder and settings, without a diff of the remote files. Runs can use the
  *    owner&#39;s credentials. MotherDuck can publish a check on the source commit.
  * 
@@ -66,6 +67,13 @@ import javax.annotation.Nullable;
  *             .github("acme/pipelines}{@literal @}{@code 0123456789abcdef0123456789abcdef01234567:flights/daily")
  *             .build());
  * 
+ *         // Follow a protected branch. MotherDuck syncs the Flight after each push.
+ *         var hourly = new FlightFromGithub("hourly", FlightFromGithubArgs.builder()
+ *             .name("hourly_orders")
+ *             .github("acme/pipelines}{@literal @}{@code main:flights/hourly")
+ *             .link(true)
+ *             .build());
+ * 
  *         ctx.export("dailyFlightCommit", daily.commitSha());
  *     }}{@code
  * }}{@code
@@ -89,13 +97,41 @@ import javax.annotation.Nullable;
  * The following options control what MotherDuck copies when syncing. They default
  * to false. Turning an option off leaves the deployed values in place.
  * 
- * - `includeConfig` applies `config`, `secretNames`, `accessTokenName`,
+ * - `includeConfig` applies `config`, `secret_names`, `accessTokenName`,
  *   `maxRuntimeSec` and `instanceType` from the metadata. On update, omitted
  *   config and secret lists are cleared. Omitted token, runtime and size settings
  *   keep their existing values.
  * - `includeSchedule` applies `scheduleCron`. On update, an empty string
  *   disables an active schedule. An omitted key leaves the schedule alone.
  *   Review plan limits before enabling a schedule.
+ * 
+ * ## Link to a branch or tag
+ * 
+ * By default a push does not change the Flight. Set `link = true` to let
+ * MotherDuck sync it after each push that changes the folder. A link follows a
+ * branch or a tag, so it does not accept a commit SHA. Anyone who can push to the
+ * branch can then change code that runs with the owner&#39;s credentials. Protect the
+ * branch before linking.
+ * 
+ * - A push deploys a version without a Pulumi run. Refresh updates
+ *   `currentVersion`, `commitSha` and `linkState` and does not plan a change.
+ * - While linked, MotherDuck refuses direct edits to the source. It also refuses
+ *   edits to the settings when `includeConfig` is true and to the schedule when
+ *   `includeSchedule` is true. Change them in GitHub.
+ * - A change to `name` or `syncRevision` syncs from the link. A change to
+ *   `github` or the include options removes the link and creates a new one. If the
+ *   new folder cannot be read, the Flight keeps its version without a link, and
+ *   the next plan links it again.
+ * - `linkState` reports `sync_failed`, `folder_not_found` or `broken` when
+ *   pushes stop reaching the Flight, and `linkError` gives the reason. Pulumi
+ *   does not fail on these states. Check them in the program if a failed
+ *   sync must stop a run.
+ * - A link paused outside Pulumi stays paused, and updates stop with an error,
+ *   because the Flight can hold edits that a sync would replace. Resume it with
+ *   `CALL MD_RESUME_FLIGHT_GITHUB_LINK(flight_id := &#39;&lt;flight_id&gt;&#39;)`.
+ * - Set `link = false` to unlink. The Flight keeps its version and Pulumi reads
+ *   the folder again. Omitting `link` leaves an existing link in place, including
+ *   one created in the MotherDuck app.
  * 
  * A sync does not start a run. Use Flight grants to give
  * others permission to run it. Destroy deletes the entire Flight, including its
@@ -104,8 +140,9 @@ import javax.annotation.Nullable;
  * ## Import
  * 
  * Import the Flight UUID. Set `github` to the recorded folder with its explicit
- * ref. The two include options and `syncRevision` are local to Pulumi, so
- * setting them after import can cause a sync. Importing an inline Flight and
+ * ref. The include options, `link` and `syncRevision` are not imported, so setting
+ * them after import can cause a sync. An existing link to the same folder with the
+ * same include options is kept. Importing an inline Flight and
  * applying this resource replaces its source in place. Back up the definition
  * first and remove any previous state ownership without destroying the Flight.
  * 
@@ -185,6 +222,48 @@ public class FlightFromGithub extends com.pulumi.resources.CustomResource {
      */
     public Output<Optional<Boolean>> includeSchedule() {
         return Codegen.optional(this.includeSchedule);
+    }
+    /**
+     * Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
+     * 
+     */
+    @Export(name="link", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> link;
+
+    /**
+     * @return Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
+     * 
+     */
+    public Output<Optional<Boolean>> link() {
+        return Codegen.optional(this.link);
+    }
+    /**
+     * Why the last sync of the link failed. Null when the last sync succeeded or the Flight is not linked.
+     * 
+     */
+    @Export(name="linkError", refs={String.class}, tree="[0]")
+    private Output<String> linkError;
+
+    /**
+     * @return Why the last sync of the link failed. Null when the last sync succeeded or the Flight is not linked.
+     * 
+     */
+    public Output<String> linkError() {
+        return this.linkError;
+    }
+    /**
+     * State of the GitHub link: `in_sync`, `syncing`, `sync_failed`, `folder_not_found`, `broken` or `paused`. Null when the Flight is not linked.
+     * 
+     */
+    @Export(name="linkState", refs={String.class}, tree="[0]")
+    private Output<String> linkState;
+
+    /**
+     * @return State of the GitHub link: `in_sync`, `syncing`, `sync_failed`, `folder_not_found`, `broken` or `paused`. Null when the Flight is not linked.
+     * 
+     */
+    public Output<String> linkState() {
+        return this.linkState;
     }
     /**
      * Flight name. Overrides the folder metadata.

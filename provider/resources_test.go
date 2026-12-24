@@ -175,6 +175,30 @@ func TestForPulumiKeepsCode(t *testing.T) {
 	}
 }
 
+func TestDescriptionsKeepLiterals(t *testing.T) {
+	span := func(name, original string) string {
+		return fmt.Sprintf("<span pulumi-lang-nodejs=\"`%[1]s`\" pulumi-lang-python=\"`%[2]s`\" pulumi-lang-hcl=\"`%[2]s`\">`%[1]s`</span>", name, original)
+	}
+	names := map[string]bool{"tokenType": true}
+	property, option := span("tokenType", "token_type"), span("dependsOn", "depends_on")
+	got := keepLiterals(property+" is "+span("readScaling", "read_scaling")+", see "+option, names)
+	if want := property + " is `read_scaling`, see " + option; got != want {
+		t.Errorf("keepLiterals = %q, want %q", got, want)
+	}
+
+	// Values that programs compare or pass, in the generated schema.
+	_, spec := readSchema(t)
+	for _, check := range []struct{ text, value string }{
+		{spec.Resources["motherduck:index/accessToken:AccessToken"].InputProperties["tokenType"].Description, "`read_scaling`"},
+		{spec.Resources["motherduck:index/flightFromGithub:FlightFromGithub"].Properties["linkState"].Description, "`sync_failed`"},
+		{spec.Types["motherduck:index/getFlightRow:getFlightRow"].Properties["githubLink"].Description, "`include_config`"},
+	} {
+		if !strings.Contains(languageSpan.ReplaceAllString(check.text, ""), check.value) {
+			t.Errorf("description does not contain the literal %s: %s", check.value, check.text)
+		}
+	}
+}
+
 func TestOmittedArgumentsStayOut(t *testing.T) {
 	prov := Provider()
 	data, spec := readSchema(t)

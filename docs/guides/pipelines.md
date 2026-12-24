@@ -106,6 +106,9 @@ motherduck.Guide(
   from the MotherDuck UI or with SQL.
 - For real jobs, keep the Python code in its own file and read it in the program,
   or let MotherDuck read a repository with `FlightFromGithub`.
+- Set `link` to `true` on `FlightFromGithub` to follow a branch or tag. Each push
+  that changes the folder then updates the Flight without a `pulumi up`. Protect the
+  branch first, because the code runs with the credentials of the Flight owner.
 - A changed credential in the configuration updates the MotherDuck secret on the
   next `pulumi up`.
 - Free plans have no Flight schedules.

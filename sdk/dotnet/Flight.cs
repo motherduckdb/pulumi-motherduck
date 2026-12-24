@@ -25,6 +25,8 @@ namespace MotherDuckDB.MotherDuck
     /// 
     /// For a folder that MotherDuck reads directly from GitHub, use
     /// motherduck.FlightFromGithub as the sole owner.
+    /// Do not link a Flight managed here to GitHub in the MotherDuck app. A link takes
+    /// over the source, and MotherDuck then refuses source updates from Pulumi.
     /// Use motherduck.getFlightUsage to track Flight
     /// hours by run.
     /// 
@@ -108,7 +110,7 @@ namespace MotherDuckDB.MotherDuck
     /// MotherDuck SQL functions whose availability depends on the account and client.
     /// 
     /// Only the owner can run, update, or delete a new Flight. To let other users,
-    /// roles, or the whole organization start runs, grant `Run` with
+    /// roles, or the whole organization start runs, grant `run` with
     /// motherduck_flight_grant. Review who can run a Flight with
     /// motherduck_flight_grantees.
     /// 

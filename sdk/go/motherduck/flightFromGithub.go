@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// Manages one MotherDuck Flight from a GitHub folder. MotherDuck reads the folder on create and update. Refresh reads the deployed version without contacting GitHub.
+// Manages one MotherDuck Flight from a GitHub folder. MotherDuck reads the folder on create and update. Refresh reads the deployed version without contacting GitHub. Set `link` to let MotherDuck sync the Flight when the folder changes.
 //
 // Use Pulumi as the only deployment owner of this Flight. For Python supplied
 // directly in Pulumi, use motherduck_flight. Never declare the
@@ -26,7 +26,8 @@ import (
 //  2. Commit `main.py` and `flight.metadata.json` in the same folder. The metadata
 //     can be an empty JSON object. Include `requirements.txt` and `chart.mmd` if
 //     needed. Removing either file clears it on the next sync.
-//  3. Review the code and pin a commit in `github`. Pulumi plans show the
+//  3. Review the code and pin a commit in `github`, or
+//     link the Flight to a protected branch. Pulumi plans show the
 //     folder and settings, without a diff of the remote files. Runs can use the
 //     owner's credentials. MotherDuck can publish a check on the source commit.
 //
@@ -49,6 +50,15 @@ import (
 //			daily, err := motherduck.NewFlightFromGithub(ctx, "daily", &motherduck.FlightFromGithubArgs{
 //				Name:   pulumi.String("daily_orders"),
 //				Github: pulumi.String("acme/pipelines@0123456789abcdef0123456789abcdef01234567:flights/daily"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// Follow a protected branch. MotherDuck syncs the Flight after each push.
+//			_, err = motherduck.NewFlightFromGithub(ctx, "hourly", &motherduck.FlightFromGithubArgs{
+//				Name:   pulumi.String("hourly_orders"),
+//				Github: pulumi.String("acme/pipelines@main:flights/hourly"),
+//				Link:   pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err
@@ -77,13 +87,41 @@ import (
 // The following options control what MotherDuck copies when syncing. They default
 // to false. Turning an option off leaves the deployed values in place.
 //
-//   - `includeConfig` applies `config`, `secretNames`, `accessTokenName`,
+//   - `includeConfig` applies `config`, `secret_names`, `accessTokenName`,
 //     `maxRuntimeSec` and `instanceType` from the metadata. On update, omitted
 //     config and secret lists are cleared. Omitted token, runtime and size settings
 //     keep their existing values.
 //   - `includeSchedule` applies `scheduleCron`. On update, an empty string
 //     disables an active schedule. An omitted key leaves the schedule alone.
 //     Review plan limits before enabling a schedule.
+//
+// ## Link to a branch or tag
+//
+// By default a push does not change the Flight. Set `link = true` to let
+// MotherDuck sync it after each push that changes the folder. A link follows a
+// branch or a tag, so it does not accept a commit SHA. Anyone who can push to the
+// branch can then change code that runs with the owner's credentials. Protect the
+// branch before linking.
+//
+//   - A push deploys a version without a Pulumi run. Refresh updates
+//     `currentVersion`, `commitSha` and `linkState` and does not plan a change.
+//   - While linked, MotherDuck refuses direct edits to the source. It also refuses
+//     edits to the settings when `includeConfig` is true and to the schedule when
+//     `includeSchedule` is true. Change them in GitHub.
+//   - A change to `name` or `syncRevision` syncs from the link. A change to
+//     `github` or the include options removes the link and creates a new one. If the
+//     new folder cannot be read, the Flight keeps its version without a link, and
+//     the next plan links it again.
+//   - `linkState` reports `sync_failed`, `folder_not_found` or `broken` when
+//     pushes stop reaching the Flight, and `linkError` gives the reason. Pulumi
+//     does not fail on these states. Check them in the program if a failed
+//     sync must stop a run.
+//   - A link paused outside Pulumi stays paused, and updates stop with an error,
+//     because the Flight can hold edits that a sync would replace. Resume it with
+//     `CALL MD_RESUME_FLIGHT_GITHUB_LINK(flight_id := '<flight_id>')`.
+//   - Set `link = false` to unlink. The Flight keeps its version and Pulumi reads
+//     the folder again. Omitting `link` leaves an existing link in place, including
+//     one created in the MotherDuck app.
 //
 // A sync does not start a run. Use Flight grants to give
 // others permission to run it. Destroy deletes the entire Flight, including its
@@ -92,8 +130,9 @@ import (
 // ## Import
 //
 // Import the Flight UUID. Set `github` to the recorded folder with its explicit
-// ref. The two include options and `syncRevision` are local to Pulumi, so
-// setting them after import can cause a sync. Importing an inline Flight and
+// ref. The include options, `link` and `syncRevision` are not imported, so setting
+// them after import can cause a sync. An existing link to the same folder with the
+// same include options is kept. Importing an inline Flight and
 // applying this resource replaces its source in place. Back up the definition
 // first and remove any previous state ownership without destroying the Flight.
 //
@@ -113,6 +152,12 @@ type FlightFromGithub struct {
 	IncludeConfig pulumi.BoolPtrOutput `pulumi:"includeConfig"`
 	// Apply the schedule from the folder when syncing. Defaults to false. Turning this off leaves the current schedule in place.
 	IncludeSchedule pulumi.BoolPtrOutput `pulumi:"includeSchedule"`
+	// Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
+	Link pulumi.BoolPtrOutput `pulumi:"link"`
+	// Why the last sync of the link failed. Null when the last sync succeeded or the Flight is not linked.
+	LinkError pulumi.StringOutput `pulumi:"linkError"`
+	// State of the GitHub link: `in_sync`, `syncing`, `sync_failed`, `folder_not_found`, `broken` or `paused`. Null when the Flight is not linked.
+	LinkState pulumi.StringOutput `pulumi:"linkState"`
 	// Flight name. Overrides the folder metadata.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// Name of the Flight owner.
@@ -177,6 +222,12 @@ type flightFromGithubState struct {
 	IncludeConfig *bool `pulumi:"includeConfig"`
 	// Apply the schedule from the folder when syncing. Defaults to false. Turning this off leaves the current schedule in place.
 	IncludeSchedule *bool `pulumi:"includeSchedule"`
+	// Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
+	Link *bool `pulumi:"link"`
+	// Why the last sync of the link failed. Null when the last sync succeeded or the Flight is not linked.
+	LinkError *string `pulumi:"linkError"`
+	// State of the GitHub link: `in_sync`, `syncing`, `sync_failed`, `folder_not_found`, `broken` or `paused`. Null when the Flight is not linked.
+	LinkState *string `pulumi:"linkState"`
 	// Flight name. Overrides the folder metadata.
 	Name *string `pulumi:"name"`
 	// Name of the Flight owner.
@@ -206,6 +257,12 @@ type FlightFromGithubState struct {
 	IncludeConfig pulumi.BoolPtrInput
 	// Apply the schedule from the folder when syncing. Defaults to false. Turning this off leaves the current schedule in place.
 	IncludeSchedule pulumi.BoolPtrInput
+	// Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
+	Link pulumi.BoolPtrInput
+	// Why the last sync of the link failed. Null when the last sync succeeded or the Flight is not linked.
+	LinkError pulumi.StringPtrInput
+	// State of the GitHub link: `in_sync`, `syncing`, `sync_failed`, `folder_not_found`, `broken` or `paused`. Null when the Flight is not linked.
+	LinkState pulumi.StringPtrInput
 	// Flight name. Overrides the folder metadata.
 	Name pulumi.StringPtrInput
 	// Name of the Flight owner.
@@ -241,6 +298,8 @@ type flightFromGithubArgs struct {
 	IncludeConfig *bool `pulumi:"includeConfig"`
 	// Apply the schedule from the folder when syncing. Defaults to false. Turning this off leaves the current schedule in place.
 	IncludeSchedule *bool `pulumi:"includeSchedule"`
+	// Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
+	Link *bool `pulumi:"link"`
 	// Flight name. Overrides the folder metadata.
 	Name string `pulumi:"name"`
 	// Change this value to read a moving ref again. Pulumi keeps this value in state. Only the ref in `github` selects the source.
@@ -255,6 +314,8 @@ type FlightFromGithubArgs struct {
 	IncludeConfig pulumi.BoolPtrInput
 	// Apply the schedule from the folder when syncing. Defaults to false. Turning this off leaves the current schedule in place.
 	IncludeSchedule pulumi.BoolPtrInput
+	// Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
+	Link pulumi.BoolPtrInput
 	// Flight name. Overrides the folder metadata.
 	Name pulumi.StringInput
 	// Change this value to read a moving ref again. Pulumi keeps this value in state. Only the ref in `github` selects the source.
@@ -371,6 +432,21 @@ func (o FlightFromGithubOutput) IncludeConfig() pulumi.BoolPtrOutput {
 // Apply the schedule from the folder when syncing. Defaults to false. Turning this off leaves the current schedule in place.
 func (o FlightFromGithubOutput) IncludeSchedule() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *FlightFromGithub) pulumi.BoolPtrOutput { return v.IncludeSchedule }).(pulumi.BoolPtrOutput)
+}
+
+// Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
+func (o FlightFromGithubOutput) Link() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v *FlightFromGithub) pulumi.BoolPtrOutput { return v.Link }).(pulumi.BoolPtrOutput)
+}
+
+// Why the last sync of the link failed. Null when the last sync succeeded or the Flight is not linked.
+func (o FlightFromGithubOutput) LinkError() pulumi.StringOutput {
+	return o.ApplyT(func(v *FlightFromGithub) pulumi.StringOutput { return v.LinkError }).(pulumi.StringOutput)
+}
+
+// State of the GitHub link: `in_sync`, `syncing`, `sync_failed`, `folder_not_found`, `broken` or `paused`. Null when the Flight is not linked.
+func (o FlightFromGithubOutput) LinkState() pulumi.StringOutput {
+	return o.ApplyT(func(v *FlightFromGithub) pulumi.StringOutput { return v.LinkState }).(pulumi.StringOutput)
 }
 
 // Flight name. Overrides the folder metadata.

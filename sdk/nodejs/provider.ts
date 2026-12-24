@@ -34,7 +34,7 @@ export class Provider extends pulumi.ProviderResource {
      */
     declare public readonly apiBaseUrl: pulumi.Output<string | undefined>;
     /**
-     * Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `mdInformationSchema` can still be present. Omit this argument for MotherDuck's default workspace attachment behavior.
+     * Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `md_information_schema` can still be present. When omitted, the provider uses `single` if `database` is set and `workspace` otherwise.
      */
     declare public readonly attachMode: pulumi.Output<string | undefined>;
     /**
@@ -98,7 +98,7 @@ export interface ProviderArgs {
      */
     apiBaseUrl?: pulumi.Input<string | undefined>;
     /**
-     * Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `mdInformationSchema` can still be present. Omit this argument for MotherDuck's default workspace attachment behavior.
+     * Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `md_information_schema` can still be present. When omitted, the provider uses `single` if `database` is set and `workspace` otherwise.
      */
     attachMode?: pulumi.Input<string | undefined>;
     /**

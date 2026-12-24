@@ -17,8 +17,8 @@ namespace MotherDuckDB.MotherDuck
     /// 
     /// | Recipient | `GranteeType` | `Username` |
     /// | --- | --- | --- |
-    /// | User or service account | `User` (default) | MotherDuck username |
-    /// | Role | `Role` | Role name, for example `motherduck_role.analytics_readers.name` |
+    /// | User or service account | `user` (default) | MotherDuck username |
+    /// | Role | `role` | Role name, for example `motherduck_role.analytics_readers.name` |
     /// 
     /// MotherDuck SQL decides which principals are grantable. A session name,
     /// email address, or `motherduck_current_user.value` may not be the recipient's
@@ -106,7 +106,7 @@ namespace MotherDuckDB.MotherDuck
     public partial class ShareGrant : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Principal type: `User` or `Role`. Defaults to `User`. The `Username` field stores the principal name for both types. Changing it, including removing a configured `Role`, replaces the grant.
+        /// Principal type: `user` or `role`. Defaults to `user`. The `Username` field stores the principal name for both types. Changing it, including removing a configured `role`, replaces the grant.
         /// </summary>
         [Output("granteeType")]
         public Output<string> GranteeType { get; private set; } = null!;
@@ -171,7 +171,7 @@ namespace MotherDuckDB.MotherDuck
     public sealed class ShareGrantArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Principal type: `User` or `Role`. Defaults to `User`. The `Username` field stores the principal name for both types. Changing it, including removing a configured `Role`, replaces the grant.
+        /// Principal type: `user` or `role`. Defaults to `user`. The `Username` field stores the principal name for both types. Changing it, including removing a configured `role`, replaces the grant.
         /// </summary>
         [Input("granteeType")]
         public Input<string>? GranteeType { get; set; }
@@ -197,7 +197,7 @@ namespace MotherDuckDB.MotherDuck
     public sealed class ShareGrantState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Principal type: `User` or `Role`. Defaults to `User`. The `Username` field stores the principal name for both types. Changing it, including removing a configured `Role`, replaces the grant.
+        /// Principal type: `user` or `role`. Defaults to `user`. The `Username` field stores the principal name for both types. Changing it, including removing a configured `role`, replaces the grant.
         /// </summary>
         [Input("granteeType")]
         public Input<string>? GranteeType { get; set; }

@@ -7,7 +7,7 @@ import * as outputs from "../types/output";
 
 export interface DatabaseIceberg {
     /**
-     * `vendedCredentials` requests short-lived, table-scoped credentials from the catalog. `none` uses the secret's credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
+     * `vended_credentials` requests short-lived, table-scoped credentials from the catalog. `none` uses the secret's credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
      */
     accessDelegationMode?: string;
     /**
@@ -31,7 +31,7 @@ export interface DatabaseIceberg {
      */
     endpoint?: string;
     /**
-     * Well-known catalog flavor, `s3Tables` or `glue`. Identifies the catalog, so changing it replaces the database.
+     * Well-known catalog flavor, `s3_tables` or `glue`. Identifies the catalog, so changing it replaces the database.
      */
     endpointType?: string;
     /**
@@ -116,7 +116,7 @@ export interface GetActiveAccountsAccountDuckling {
      */
     status: string;
     /**
-     * `readWrite` or `readScaling`.
+     * `read_write` or `read_scaling`.
      */
     type: string;
 }
@@ -602,6 +602,10 @@ export interface GetFlightRow {
      */
     flightName: string;
     /**
+     * JSON object with the `repo_full_name`, `ref`, `path`, `include_config`, `include_schedule`, `state`, `last_synced_sha` and `error` of the GitHub link. Null when the Flight is not linked. Sensitive because it can identify private code.
+     */
+    githubLink: string;
+    /**
      * Flight owner name when exposed to the caller.
      */
     ownerName: string;
@@ -794,6 +798,10 @@ export interface GetFlightsRow {
      */
     flightName: string;
     /**
+     * JSON object with the `repo_full_name`, `ref`, `path`, `include_config`, `include_schedule`, `state`, `last_synced_sha` and `error` of the GitHub link. Null when the Flight is not linked. Sensitive because it can identify private code.
+     */
+    githubLink: string;
+    /**
      * Flight owner name when exposed to the caller.
      */
     ownerName: string;
@@ -825,7 +833,7 @@ export interface GetGithubInstallationsRow {
      */
     installationId: string;
     /**
-     * JSON array of repositories with `repoFullName` and nullable `defaultBranch`. Sensitive because it can list private repositories.
+     * JSON array of repositories with `repo_full_name` and nullable `default_branch`. Sensitive because it can list private repositories.
      */
     repositories: string;
     /**

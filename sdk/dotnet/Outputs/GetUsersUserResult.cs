@@ -19,7 +19,7 @@ namespace MotherDuckDB.MotherDuck.Outputs
         /// </summary>
         public readonly string Email;
         /// <summary>
-        /// First name. Null when MotherDuck has none. Service accounts normally report `Service`.
+        /// First name. Null when MotherDuck has none. Service accounts normally report `service`.
         /// </summary>
         public readonly string FirstName;
         /// <summary>
@@ -35,7 +35,7 @@ namespace MotherDuckDB.MotherDuck.Outputs
         /// </summary>
         public readonly bool IsServiceAccount;
         /// <summary>
-        /// Last name. Null when MotherDuck has none. Service accounts normally report `Account`.
+        /// Last name. Null when MotherDuck has none. Service accounts normally report `account`.
         /// </summary>
         public readonly string LastName;
         /// <summary>

@@ -7,7 +7,7 @@ import * as utilities from "./utilities";
 /**
  * Manages one secure view on a MotherDuck share. Consumers of the share query the
  * secure view instead of the source table, so it can filter rows, omit columns,
- * or replace values. The body can check the consumer with `currentUser`,
+ * or replace values. The body can check the consumer with `current_user`,
  * `current_email()`, `session_roles()`, and `is_role_in_session()`. MotherDuck
  * enforces the view on its servers. The view does not restrict the owner of the
  * source database.
@@ -117,7 +117,7 @@ export class ShareSecureView extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Single SELECT body of the secure view, without surrounding parentheses. It reads only the share's source database and can call `currentUser`, `current_email()`, `session_roles()`, and `is_role_in_session()`. Semicolons are rejected, including inside string literals. Use `chr(59)` for a literal semicolon. Leading and trailing whitespace is ignored when comparing with MotherDuck. Changes update the secure view in place with `ADD OR REPLACE`, so consumers never see the unfiltered table during the update.
+     * Single SELECT body of the secure view, without surrounding parentheses. It reads only the share's source database and can call `current_user`, `current_email()`, `session_roles()`, and `is_role_in_session()`. Semicolons are rejected, including inside string literals. Use `chr(59)` for a literal semicolon. Leading and trailing whitespace is ignored when comparing with MotherDuck. Changes update the secure view in place with `ADD OR REPLACE`, so consumers never see the unfiltered table during the update.
      */
     declare public readonly query: pulumi.Output<string>;
     /**
@@ -188,7 +188,7 @@ export interface ShareSecureViewState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Single SELECT body of the secure view, without surrounding parentheses. It reads only the share's source database and can call `currentUser`, `current_email()`, `session_roles()`, and `is_role_in_session()`. Semicolons are rejected, including inside string literals. Use `chr(59)` for a literal semicolon. Leading and trailing whitespace is ignored when comparing with MotherDuck. Changes update the secure view in place with `ADD OR REPLACE`, so consumers never see the unfiltered table during the update.
+     * Single SELECT body of the secure view, without surrounding parentheses. It reads only the share's source database and can call `current_user`, `current_email()`, `session_roles()`, and `is_role_in_session()`. Semicolons are rejected, including inside string literals. Use `chr(59)` for a literal semicolon. Leading and trailing whitespace is ignored when comparing with MotherDuck. Changes update the secure view in place with `ADD OR REPLACE`, so consumers never see the unfiltered table during the update.
      */
     query?: pulumi.Input<string | undefined>;
     /**
@@ -214,7 +214,7 @@ export interface ShareSecureViewArgs {
      */
     name: pulumi.Input<string>;
     /**
-     * Single SELECT body of the secure view, without surrounding parentheses. It reads only the share's source database and can call `currentUser`, `current_email()`, `session_roles()`, and `is_role_in_session()`. Semicolons are rejected, including inside string literals. Use `chr(59)` for a literal semicolon. Leading and trailing whitespace is ignored when comparing with MotherDuck. Changes update the secure view in place with `ADD OR REPLACE`, so consumers never see the unfiltered table during the update.
+     * Single SELECT body of the secure view, without surrounding parentheses. It reads only the share's source database and can call `current_user`, `current_email()`, `session_roles()`, and `is_role_in_session()`. Semicolons are rejected, including inside string literals. Use `chr(59)` for a literal semicolon. Leading and trailing whitespace is ignored when comparing with MotherDuck. Changes update the secure view in place with `ADD OR REPLACE`, so consumers never see the unfiltered table during the update.
      */
     query: pulumi.Input<string>;
     /**

@@ -93,6 +93,51 @@ public final class FlightFromGithubState extends com.pulumi.resources.ResourceAr
     }
 
     /**
+     * Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
+     * 
+     */
+    @Import(name="link")
+    private @Nullable Output<Boolean> link;
+
+    /**
+     * @return Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
+     * 
+     */
+    public Optional<Output<Boolean>> link() {
+        return Optional.ofNullable(this.link);
+    }
+
+    /**
+     * Why the last sync of the link failed. Null when the last sync succeeded or the Flight is not linked.
+     * 
+     */
+    @Import(name="linkError")
+    private @Nullable Output<String> linkError;
+
+    /**
+     * @return Why the last sync of the link failed. Null when the last sync succeeded or the Flight is not linked.
+     * 
+     */
+    public Optional<Output<String>> linkError() {
+        return Optional.ofNullable(this.linkError);
+    }
+
+    /**
+     * State of the GitHub link: `in_sync`, `syncing`, `sync_failed`, `folder_not_found`, `broken` or `paused`. Null when the Flight is not linked.
+     * 
+     */
+    @Import(name="linkState")
+    private @Nullable Output<String> linkState;
+
+    /**
+     * @return State of the GitHub link: `in_sync`, `syncing`, `sync_failed`, `folder_not_found`, `broken` or `paused`. Null when the Flight is not linked.
+     * 
+     */
+    public Optional<Output<String>> linkState() {
+        return Optional.ofNullable(this.linkState);
+    }
+
+    /**
      * Flight name. Overrides the folder metadata.
      * 
      */
@@ -220,6 +265,9 @@ public final class FlightFromGithubState extends com.pulumi.resources.ResourceAr
         this.github = $.github;
         this.includeConfig = $.includeConfig;
         this.includeSchedule = $.includeSchedule;
+        this.link = $.link;
+        this.linkError = $.linkError;
+        this.linkState = $.linkState;
         this.name = $.name;
         this.ownerName = $.ownerName;
         this.resolvedRef = $.resolvedRef;
@@ -351,6 +399,69 @@ public final class FlightFromGithubState extends com.pulumi.resources.ResourceAr
          */
         public Builder includeSchedule(Boolean includeSchedule) {
             return includeSchedule(Output.of(includeSchedule));
+        }
+
+        /**
+         * @param link Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder link(@Nullable Output<Boolean> link) {
+            $.link = link;
+            return this;
+        }
+
+        /**
+         * @param link Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder link(Boolean link) {
+            return link(Output.of(link));
+        }
+
+        /**
+         * @param linkError Why the last sync of the link failed. Null when the last sync succeeded or the Flight is not linked.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder linkError(@Nullable Output<String> linkError) {
+            $.linkError = linkError;
+            return this;
+        }
+
+        /**
+         * @param linkError Why the last sync of the link failed. Null when the last sync succeeded or the Flight is not linked.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder linkError(String linkError) {
+            return linkError(Output.of(linkError));
+        }
+
+        /**
+         * @param linkState State of the GitHub link: `in_sync`, `syncing`, `sync_failed`, `folder_not_found`, `broken` or `paused`. Null when the Flight is not linked.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder linkState(@Nullable Output<String> linkState) {
+            $.linkState = linkState;
+            return this;
+        }
+
+        /**
+         * @param linkState State of the GitHub link: `in_sync`, `syncing`, `sync_failed`, `folder_not_found`, `broken` or `paused`. Null when the Flight is not linked.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder linkState(String linkState) {
+            return linkState(Output.of(linkState));
         }
 
         /**

@@ -26,7 +26,7 @@ public final class Config {
         return Codegen.stringProp("apiBaseUrl").config(config).get();
     }
 /**
- * Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `mdInformationSchema` can still be present. Omit this argument for MotherDuck&#39;s default workspace attachment behavior.
+ * Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `md_information_schema` can still be present. When omitted, the provider uses `single` if `database` is set and `workspace` otherwise.
  * 
  */
     public Optional<String> attachMode() {

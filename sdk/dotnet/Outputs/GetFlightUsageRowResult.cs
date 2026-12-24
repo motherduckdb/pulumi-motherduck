@@ -43,7 +43,7 @@ namespace MotherDuckDB.MotherDuck.Outputs
         /// </summary>
         public readonly string StartTime;
         /// <summary>
-        /// How the run started, either `Manual` or `Scheduled`.
+        /// How the run started, either `manual` or `scheduled`.
         /// </summary>
         public readonly string TriggerType;
         /// <summary>

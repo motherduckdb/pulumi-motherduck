@@ -200,7 +200,7 @@ namespace MotherDuckDB.MotherDuck
         public Output<int> FlightVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Whether MotherDuck started the run from the Flight schedule. Runs started by this resource are on-demand, so this is `False`.
+        /// Whether MotherDuck started the run from the Flight schedule. Runs started by this resource are on-demand, so this is `false`.
         /// </summary>
         [Output("isScheduled")]
         public Output<bool> IsScheduled { get; private set; } = null!;
@@ -242,7 +242,7 @@ namespace MotherDuckDB.MotherDuck
         public Output<int?> TimeoutSeconds { get; private set; } = null!;
 
         /// <summary>
-        /// Optional terminal status to wait for after triggering the run. The only supported value is `Succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `motherduck.getFlightLogs`. If `TimeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `Status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
+        /// Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `motherduck.getFlightLogs`. If `TimeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `Status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
         /// </summary>
         [Output("waitForStatus")]
         public Output<string?> WaitForStatus { get; private set; } = null!;
@@ -331,7 +331,7 @@ namespace MotherDuckDB.MotherDuck
         public Input<int>? TimeoutSeconds { get; set; }
 
         /// <summary>
-        /// Optional terminal status to wait for after triggering the run. The only supported value is `Succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `motherduck.getFlightLogs`. If `TimeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `Status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
+        /// Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `motherduck.getFlightLogs`. If `TimeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `Status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
         /// </summary>
         [Input("waitForStatus")]
         public Input<string>? WaitForStatus { get; set; }
@@ -399,7 +399,7 @@ namespace MotherDuckDB.MotherDuck
         public Input<int>? FlightVersion { get; set; }
 
         /// <summary>
-        /// Whether MotherDuck started the run from the Flight schedule. Runs started by this resource are on-demand, so this is `False`.
+        /// Whether MotherDuck started the run from the Flight schedule. Runs started by this resource are on-demand, so this is `false`.
         /// </summary>
         [Input("isScheduled")]
         public Input<bool>? IsScheduled { get; set; }
@@ -441,7 +441,7 @@ namespace MotherDuckDB.MotherDuck
         public Input<int>? TimeoutSeconds { get; set; }
 
         /// <summary>
-        /// Optional terminal status to wait for after triggering the run. The only supported value is `Succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `motherduck.getFlightLogs`. If `TimeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `Status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
+        /// Optional terminal status to wait for after triggering the run. The only supported value is `succeeded`. If the run reaches a failure status, the provider fails the apply without copying potentially sensitive Flight logs into diagnostics. Inspect logs separately with `motherduck.getFlightLogs`. If `TimeoutSeconds` passes or the apply is interrupted first, the provider stops waiting with a warning and the apply succeeds. The run keeps running, `Status` holds the last observed value, and the next apply does not start another run. Resources that depend on the run are not held back in that case. To gate them on success, check the run's status in the program before creating them.
         /// </summary>
         [Input("waitForStatus")]
         public Input<string>? WaitForStatus { get; set; }

@@ -42,6 +42,8 @@ var docEdits = []docEdit{
 	{"dive_embed_session.md", "# Deprecated. This data source stores the session credential in Terraform\n# state. Use the motherduck_dive_embed_session ephemeral resource instead.\n", ""},
 	{"database.md", "`data.motherduck_database.warehouse.name`", "the `name` it returns"},
 	{"secret.md", "`data.motherduck_secret.catalog.name`", "the `name` it returns"},
+	{"flight_from_github.md", "Check them with a `postcondition` if a failed\n  sync must stop a run.", "Check them in the program if a failed\n  sync must stop a run."},
+	{"flight_logs.md", "Set `filter` or `after_line_number`", "Set `filters` or `after_line_number`"},
 }
 
 // propertyEdit rewrites a description that comes from the upstream schema
@@ -52,6 +54,10 @@ type propertyEdit struct {
 	pattern *regexp.Regexp
 	new     string
 }
+
+// githubLinkKeys matches the keys of the githubLink JSON object that are also
+// property names elsewhere. The keys keep their spelling in every language.
+var githubLinkKeys = regexp.MustCompile("<span [^>]*pulumi-lang-hcl=\"(`(?:path|include_config|include_schedule)`)\">[^<]*</span>")
 
 // propertyEdits must all match, like docEdits.
 var propertyEdits = []propertyEdit{
@@ -64,6 +70,14 @@ var propertyEdits = []propertyEdit{
 		"motherduck:index/getDiveEmbedSession:getDiveEmbedSession",
 		regexp.MustCompile(`The data source persists this sensitive value in Terraform state\.`),
 		"Pulumi returns it as a plain value. Wrap it as a secret before exporting it or passing it to a resource.",
+	},
+	{"motherduck:index/getFlightRow:getFlightRow", githubLinkKeys, "${1}"},
+	{"motherduck:index/getFlightsRow:getFlightsRow", githubLinkKeys, "${1}"},
+	{
+		// The bridge names the list input in the plural.
+		"motherduck:index/getFlightLogs:getFlightLogs",
+		regexp.MustCompile("<span [^>]*pulumi-lang-hcl=\"`filter`\">[^<]*</span>"),
+		"`filters`",
 	},
 }
 
@@ -120,6 +134,14 @@ func (d *docsEditor) postProcess(spec *schema.PackageSpec) {
 			strings.Join(stale, "\n  "))
 	}
 
+	names := propertyNames(spec)
+	forPulumi := func(text string) string { return forPulumi(keepLiterals(text, names)) }
+	rewriteProperties := func(properties map[string]schema.PropertySpec) { rewriteProperties(properties, forPulumi) }
+	rewriteObject := func(object *schema.ObjectTypeSpec) {
+		object.Description = forPulumi(object.Description)
+		rewriteProperties(object.Properties)
+	}
+
 	for token, resource := range spec.Resources {
 		rewriteObject(&resource.ObjectTypeSpec)
 		rewriteProperties(resource.InputProperties)
@@ -161,9 +183,14 @@ func (d *docsEditor) postProcess(spec *schema.PackageSpec) {
 
 func (e propertyEdit) apply(spec *schema.PackageSpec) bool {
 	resource, function := spec.Resources[e.token], spec.Functions[e.token]
-	groups := []map[string]schema.PropertySpec{resource.InputProperties, resource.Properties}
+	groups := []map[string]schema.PropertySpec{
+		resource.InputProperties, resource.Properties, spec.Types[e.token].Properties,
+	}
 	if resource.StateInputs != nil {
 		groups = append(groups, resource.StateInputs.Properties)
+	}
+	if function.Inputs != nil {
+		groups = append(groups, function.Inputs.Properties)
 	}
 	if function.Outputs != nil {
 		groups = append(groups, function.Outputs.Properties)
@@ -184,17 +211,64 @@ func (e propertyEdit) apply(spec *schema.PackageSpec) bool {
 	return matched
 }
 
-func rewriteObject(object *schema.ObjectTypeSpec) {
-	object.Description = forPulumi(object.Description)
-	rewriteProperties(object.Properties)
-}
-
-func rewriteProperties(properties map[string]schema.PropertySpec) {
+func rewriteProperties(properties map[string]schema.PropertySpec, rewrite func(string) string) {
 	for name, property := range properties {
-		property.Description = forPulumi(property.Description)
-		property.DeprecationMessage = forPulumi(property.DeprecationMessage)
+		property.Description = rewrite(property.Description)
+		property.DeprecationMessage = rewrite(property.DeprecationMessage)
 		properties[name] = property
 	}
+}
+
+// propertyNames returns the name of every property in the package.
+func propertyNames(spec *schema.PackageSpec) map[string]bool {
+	names := map[string]bool{}
+	add := func(groups ...map[string]schema.PropertySpec) {
+		for _, properties := range groups {
+			for name := range properties {
+				names[name] = true
+			}
+		}
+	}
+	add(spec.Provider.InputProperties, spec.Provider.Properties, spec.Config.Variables)
+	for _, resource := range spec.Resources {
+		add(resource.InputProperties, resource.Properties)
+	}
+	for _, function := range spec.Functions {
+		if function.Inputs != nil {
+			add(function.Inputs.Properties)
+		}
+		if function.Outputs != nil {
+			add(function.Outputs.Properties)
+		}
+		if function.ReturnType != nil && function.ReturnType.ObjectTypeSpec != nil {
+			add(function.ReturnType.ObjectTypeSpec.Properties)
+		}
+	}
+	for _, typ := range spec.Types {
+		add(typ.Properties)
+	}
+	return names
+}
+
+// languageSpan matches a name that the bridge spells once per language. The
+// groups are the Node.js and the original spelling.
+var languageSpan = regexp.MustCompile("<span pulumi-lang-nodejs=\"`([^`\"]*)`\"[^>]*pulumi-lang-hcl=\"(`[^`\"]*`)\">[^<]*</span>")
+
+// resourceOptions are names that belong to Pulumi rather than to this package.
+var resourceOptions = map[string]bool{"dependsOn": true, "protect": true, "replacementTrigger": true}
+
+// keepLiterals restores values such as `read_scaling`. The bridge takes every
+// word in backticks for a name and would document the value as `readScaling`,
+// which MotherDuck rejects.
+func keepLiterals(text string, names map[string]bool) string {
+	return languageSpan.ReplaceAllStringFunc(text, func(span string) string {
+		match := languageSpan.FindStringSubmatch(span)
+		name := match[1]
+		if names[name] || resourceOptions[name] || strings.Contains(name, ".") {
+			return span
+		}
+		return match[2]
+	})
 }
 
 var terraformWord = regexp.MustCompile(`\bTerraform\b`)

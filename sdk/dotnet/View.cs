@@ -23,7 +23,7 @@ namespace MotherDuckDB.MotherDuck
     /// ## Writing the query
     /// 
     /// Supply the query body, not `CREATE VIEW ... AS`. Semicolons are rejected.
-    /// Use `Templatefile` for longer SQL and pass resource names as template inputs.
+    /// Use `templatefile` for longer SQL and pass resource names as template inputs.
     /// When a SQL file refers to a table without referencing its Pulumi resource,
     /// add an explicit `DependsOn` so the table exists first.
     /// 

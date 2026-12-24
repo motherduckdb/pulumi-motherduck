@@ -6,6 +6,7 @@ package com.motherduck.pulumi.motherduck.outputs;
 import com.motherduck.pulumi.motherduck.outputs.GetFlightLogsRow;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.Integer;
 import java.lang.String;
 import java.util.List;
@@ -15,6 +16,16 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetFlightLogsResult {
+    /**
+     * @return Return only lines after this `lineNumber`, reading forward. Conflicts with `offset` and `order = &#34;desc&#34;`.
+     * 
+     */
+    private @Nullable Integer afterLineNumber;
+    /**
+     * @return Return only lines that contain at least one of these strings, reading the log from the start. Matching is case-sensitive. Must not be empty or contain empty strings. Conflicts with `offset` and `order = &#34;desc&#34;`.
+     * 
+     */
+    private @Nullable List<String> filters;
     /**
      * @return Flight ID. Must be a UUID with no leading or trailing whitespace.
      * 
@@ -50,8 +61,27 @@ public final class GetFlightLogsResult {
      * 
      */
     private Integer runNumber;
+    /**
+     * @return Keep the empty marker rows that end a read with `filters` or `afterLineNumber`. A final marker that repeats the previous row&#39;s `lineNumber` means the read stopped early. Read again with `afterLineNumber` set to that number. Defaults to false.
+     * 
+     */
+    private @Nullable Boolean withMarkers;
 
     private GetFlightLogsResult() {}
+    /**
+     * @return Return only lines after this `lineNumber`, reading forward. Conflicts with `offset` and `order = &#34;desc&#34;`.
+     * 
+     */
+    public Optional<Integer> afterLineNumber() {
+        return Optional.ofNullable(this.afterLineNumber);
+    }
+    /**
+     * @return Return only lines that contain at least one of these strings, reading the log from the start. Matching is case-sensitive. Must not be empty or contain empty strings. Conflicts with `offset` and `order = &#34;desc&#34;`.
+     * 
+     */
+    public List<String> filters() {
+        return this.filters == null ? List.of() : this.filters;
+    }
     /**
      * @return Flight ID. Must be a UUID with no leading or trailing whitespace.
      * 
@@ -101,6 +131,13 @@ public final class GetFlightLogsResult {
     public Integer runNumber() {
         return this.runNumber;
     }
+    /**
+     * @return Keep the empty marker rows that end a read with `filters` or `afterLineNumber`. A final marker that repeats the previous row&#39;s `lineNumber` means the read stopped early. Read again with `afterLineNumber` set to that number. Defaults to false.
+     * 
+     */
+    public Optional<Boolean> withMarkers() {
+        return Optional.ofNullable(this.withMarkers);
+    }
 
     public static Builder builder() {
         return new Builder();
@@ -111,6 +148,8 @@ public final class GetFlightLogsResult {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable Integer afterLineNumber;
+        private @Nullable List<String> filters;
         private String flightId;
         private @Nullable Integer limit;
         private @Nullable Integer offset;
@@ -118,9 +157,12 @@ public final class GetFlightLogsResult {
         private List<GetFlightLogsRow> rows;
         private String rowsJson;
         private Integer runNumber;
+        private @Nullable Boolean withMarkers;
         public Builder() {}
         public Builder(GetFlightLogsResult defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.afterLineNumber = defaults.afterLineNumber;
+    	      this.filters = defaults.filters;
     	      this.flightId = defaults.flightId;
     	      this.limit = defaults.limit;
     	      this.offset = defaults.offset;
@@ -128,8 +170,24 @@ public final class GetFlightLogsResult {
     	      this.rows = defaults.rows;
     	      this.rowsJson = defaults.rowsJson;
     	      this.runNumber = defaults.runNumber;
+    	      this.withMarkers = defaults.withMarkers;
         }
 
+        @CustomType.Setter
+        public Builder afterLineNumber(@Nullable Integer afterLineNumber) {
+
+            this.afterLineNumber = afterLineNumber;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder filters(@Nullable List<String> filters) {
+
+            this.filters = filters;
+            return this;
+        }
+        public Builder filters(String... filters) {
+            return filters(List.of(filters));
+        }
         @CustomType.Setter
         public Builder flightId(String flightId) {
             if (flightId == null) {
@@ -183,8 +241,16 @@ public final class GetFlightLogsResult {
             this.runNumber = runNumber;
             return this;
         }
+        @CustomType.Setter
+        public Builder withMarkers(@Nullable Boolean withMarkers) {
+
+            this.withMarkers = withMarkers;
+            return this;
+        }
         public GetFlightLogsResult build() {
             final var _resultValue = new GetFlightLogsResult();
+            _resultValue.afterLineNumber = afterLineNumber;
+            _resultValue.filters = filters;
             _resultValue.flightId = flightId;
             _resultValue.limit = limit;
             _resultValue.offset = offset;
@@ -192,6 +258,7 @@ public final class GetFlightLogsResult {
             _resultValue.rows = rows;
             _resultValue.rowsJson = rowsJson;
             _resultValue.runNumber = runNumber;
+            _resultValue.withMarkers = withMarkers;
             return _resultValue;
         }
     }

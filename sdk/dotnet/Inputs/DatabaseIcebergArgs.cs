@@ -14,7 +14,7 @@ namespace MotherDuckDB.MotherDuck.Inputs
     public sealed class DatabaseIcebergArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// `VendedCredentials` requests short-lived, table-scoped credentials from the catalog. `None` uses the secret's credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
+        /// `vended_credentials` requests short-lived, table-scoped credentials from the catalog. `none` uses the secret's credentials directly. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
         /// </summary>
         [Input("accessDelegationMode")]
         public Input<string>? AccessDelegationMode { get; set; }
@@ -38,7 +38,7 @@ namespace MotherDuckDB.MotherDuck.Inputs
         public Input<bool>? DisableMultiTableCommit { get; set; }
 
         /// <summary>
-        /// Send the catalog prefix as a single URL-encoded path component. MotherDuck turns this on whenever the option is present, so `False` and omitting it both leave it off. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
+        /// Send the catalog prefix as a single URL-encoded path component. MotherDuck turns this on whenever the option is present, so `false` and omitting it both leave it off. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
         /// </summary>
         [Input("encodeEntirePrefix")]
         public Input<bool>? EncodeEntirePrefix { get; set; }
@@ -50,7 +50,7 @@ namespace MotherDuckDB.MotherDuck.Inputs
         public Input<string>? Endpoint { get; set; }
 
         /// <summary>
-        /// Well-known catalog flavor, `S3Tables` or `Glue`. Identifies the catalog, so changing it replaces the database.
+        /// Well-known catalog flavor, `s3_tables` or `glue`. Identifies the catalog, so changing it replaces the database.
         /// </summary>
         [Input("endpointType")]
         public Input<string>? EndpointType { get; set; }
@@ -104,7 +104,7 @@ namespace MotherDuckDB.MotherDuck.Inputs
         public Input<bool>? SupportNestedNamespaces { get; set; }
 
         /// <summary>
-        /// When MotherDuck resolves table schemas: `Lazy` resolves a table on first access and lists unresolved tables with a placeholder column, and `Eager` resolves every table when the catalog is listed, which slows listing large catalogs. The catalog default is `Lazy`, unless the database was created with the earlier `__experimental_load_table_metadata` option set to true, which MotherDuck treats as `Eager` until `TableResolution` is set. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
+        /// When MotherDuck resolves table schemas: `lazy` resolves a table on first access and lists unresolved tables with a placeholder column, and `eager` resolves every table when the catalog is listed, which slows listing large catalogs. The catalog default is `lazy`, unless the database was created with the earlier `__experimental_load_table_metadata` option set to true, which MotherDuck treats as `eager` until `TableResolution` is set. Changed in place with `ALTER DATABASE`. Removing it clears the option so the catalog default applies.
         /// </summary>
         [Input("tableResolution")]
         public Input<string>? TableResolution { get; set; }

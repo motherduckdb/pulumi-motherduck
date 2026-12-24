@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	github.com/hashicorp/terraform-plugin-framework v1.19.0
-	github.com/motherduckdb/terraform-provider-motherduck v0.4.8
+	github.com/motherduckdb/terraform-provider-motherduck v0.4.9
 )
 
 require (

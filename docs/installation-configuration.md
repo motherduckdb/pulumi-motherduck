@@ -27,9 +27,9 @@ Alpine Linux is not supported.
 Run both commands in the project directory:
 
 ```shell
-pulumi plugin install resource motherduck v0.1.0 \
+pulumi plugin install resource motherduck v0.1.1 \
   --server github://api.github.com/motherduckdb/pulumi-motherduck
-pulumi package add motherduck@0.1.0
+pulumi package add motherduck@0.1.1
 ```
 
 Commit the generated `sdks/` directory. It names the plugin version and its
@@ -57,6 +57,7 @@ the stack configuration instead, use `pulumi config set --secret`.
 - `motherduck:token` and `motherduck:adminToken`: the credentials above.
 - `motherduck:apiBaseUrl`: REST API address, or `MOTHERDUCK_API_BASE_URL`.
 - `motherduck:database`: database to attach when connecting.
-- `motherduck:attachMode`: `workspace` or `single`. `single` requires `database`.
+- `motherduck:attachMode`: `workspace` or `single`. `single` requires `database`
+  and is the default when `database` is set. Otherwise the default is `workspace`.
 - `motherduck:requestTimeoutSeconds`: REST request timeout, 30 by default.
 - `motherduck:customUserAgent`: suffix for the user agent.

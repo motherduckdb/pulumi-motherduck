@@ -69,6 +69,8 @@ namespace MotherDuckDB.MotherDuck
     ///   catalog, so changing one replaces the database. Every other option changes
     ///   in place with `ALTER DATABASE`, and MotherDuck reattaches the catalog
     ///   immediately. Removing an optional setting clears it so the catalog default applies.
+    /// - MotherDuck connects to the catalog only through public addresses. An
+    ///   `Endpoint` that resolves to a private, loopback or link-local address fails.
     /// - MotherDuck does not report Iceberg options back. Pulumi keeps the values
     ///   it last applied and cannot detect changes made outside Pulumi.
     /// - Removing the entire `Iceberg` block keeps the database and stops managing its
@@ -180,7 +182,7 @@ namespace MotherDuckDB.MotherDuck
         public Output<string?> DataPath { get; private set; } = null!;
 
         /// <summary>
-        /// `Default`, `Ducklake`, or `Iceberg`. Use `transient = true` for transient databases. An `Iceberg` database registers an existing Iceberg REST catalog and needs the `Iceberg` block.
+        /// `default`, `ducklake`, or `Iceberg`. Use `transient = true` for transient databases. An `Iceberg` database registers an existing Iceberg REST catalog and needs the `Iceberg` block.
         /// </summary>
         [Output("databaseType")]
         public Output<string> DatabaseType { get; private set; } = null!;
@@ -281,7 +283,7 @@ namespace MotherDuckDB.MotherDuck
         public Input<string>? DataPath { get; set; }
 
         /// <summary>
-        /// `Default`, `Ducklake`, or `Iceberg`. Use `transient = true` for transient databases. An `Iceberg` database registers an existing Iceberg REST catalog and needs the `Iceberg` block.
+        /// `default`, `ducklake`, or `Iceberg`. Use `transient = true` for transient databases. An `Iceberg` database registers an existing Iceberg REST catalog and needs the `Iceberg` block.
         /// </summary>
         [Input("databaseType")]
         public Input<string>? DatabaseType { get; set; }
@@ -343,7 +345,7 @@ namespace MotherDuckDB.MotherDuck
         public Input<string>? DataPath { get; set; }
 
         /// <summary>
-        /// `Default`, `Ducklake`, or `Iceberg`. Use `transient = true` for transient databases. An `Iceberg` database registers an existing Iceberg REST catalog and needs the `Iceberg` block.
+        /// `default`, `ducklake`, or `Iceberg`. Use `transient = true` for transient databases. An `Iceberg` database registers an existing Iceberg REST catalog and needs the `Iceberg` block.
         /// </summary>
         [Input("databaseType")]
         public Input<string>? DatabaseType { get; set; }

@@ -27,7 +27,13 @@ class GetFlightLogsResult:
     """
     A collection of values returned by getFlightLogs.
     """
-    def __init__(__self__, flight_id=None, limit=None, offset=None, order=None, rows=None, rows_json=None, run_number=None):
+    def __init__(__self__, after_line_number=None, filters=None, flight_id=None, limit=None, offset=None, order=None, rows=None, rows_json=None, run_number=None, with_markers=None):
+        if after_line_number and not isinstance(after_line_number, int):
+            raise TypeError("Expected argument 'after_line_number' to be a int")
+        pulumi.set(__self__, "after_line_number", after_line_number)
+        if filters and not isinstance(filters, list):
+            raise TypeError("Expected argument 'filters' to be a list")
+        pulumi.set(__self__, "filters", filters)
         if flight_id and not isinstance(flight_id, str):
             raise TypeError("Expected argument 'flight_id' to be a str")
         pulumi.set(__self__, "flight_id", flight_id)
@@ -49,6 +55,25 @@ class GetFlightLogsResult:
         if run_number and not isinstance(run_number, int):
             raise TypeError("Expected argument 'run_number' to be a int")
         pulumi.set(__self__, "run_number", run_number)
+        if with_markers and not isinstance(with_markers, bool):
+            raise TypeError("Expected argument 'with_markers' to be a bool")
+        pulumi.set(__self__, "with_markers", with_markers)
+
+    @_builtins.property
+    @pulumi.getter(name="afterLineNumber")
+    def after_line_number(self) -> Optional[_builtins.int]:
+        """
+        Return only lines after this `line_number`, reading forward. Conflicts with `offset` and `order = "desc"`.
+        """
+        return pulumi.get(self, "after_line_number")
+
+    @_builtins.property
+    @pulumi.getter
+    def filters(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Return only lines that contain at least one of these strings, reading the log from the start. Matching is case-sensitive. Must not be empty or contain empty strings. Conflicts with `offset` and `order = "desc"`.
+        """
+        return pulumi.get(self, "filters")
 
     @_builtins.property
     @pulumi.getter(name="flightId")
@@ -106,6 +131,14 @@ class GetFlightLogsResult:
         """
         return pulumi.get(self, "run_number")
 
+    @_builtins.property
+    @pulumi.getter(name="withMarkers")
+    def with_markers(self) -> Optional[_builtins.bool]:
+        """
+        Keep the empty marker rows that end a read with `filters` or `after_line_number`. A final marker that repeats the previous row's `line_number` means the read stopped early. Read again with `after_line_number` set to that number. Defaults to false.
+        """
+        return pulumi.get(self, "with_markers")
+
 
 class AwaitableGetFlightLogsResult(GetFlightLogsResult):
     # pylint: disable=using-constant-test
@@ -113,23 +146,29 @@ class AwaitableGetFlightLogsResult(GetFlightLogsResult):
         if False:
             yield self
         return GetFlightLogsResult(
+            after_line_number=self.after_line_number,
+            filters=self.filters,
             flight_id=self.flight_id,
             limit=self.limit,
             offset=self.offset,
             order=self.order,
             rows=self.rows,
             rows_json=self.rows_json,
-            run_number=self.run_number)
+            run_number=self.run_number,
+            with_markers=self.with_markers)
 
 
-def get_flight_logs(flight_id: Optional[_builtins.str] = None,
+def get_flight_logs(after_line_number: Optional[_builtins.int] = None,
+                    filters: Optional[Sequence[_builtins.str]] = None,
+                    flight_id: Optional[_builtins.str] = None,
                     limit: Optional[_builtins.int] = None,
                     offset: Optional[_builtins.int] = None,
                     order: Optional[_builtins.str] = None,
                     run_number: Optional[_builtins.int] = None,
+                    with_markers: Optional[_builtins.bool] = None,
                     opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetFlightLogsResult:
     """
-    Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = "desc"` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log.
+    Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = "desc"` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log. Set `filters` or `after_line_number` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `with_markers` reveals.
 
     This data source inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
@@ -146,40 +185,59 @@ def get_flight_logs(flight_id: Optional[_builtins.str] = None,
         run_number=1,
         limit=200,
         order="desc")
+    # Search the whole log for lines that contain either string.
+    daily_load_errors = motherduck.get_flight_logs(flight_id="11111111-1111-4111-8111-111111111111",
+        run_number=1,
+        filters=[
+            "ERROR",
+            "Traceback",
+        ])
     ```
 
 
+    :param _builtins.int after_line_number: Return only lines after this `line_number`, reading forward. Conflicts with `offset` and `order = "desc"`.
+    :param Sequence[_builtins.str] filters: Return only lines that contain at least one of these strings, reading the log from the start. Matching is case-sensitive. Must not be empty or contain empty strings. Conflicts with `offset` and `order = "desc"`.
     :param _builtins.str flight_id: Flight ID. Must be a UUID with no leading or trailing whitespace.
     :param _builtins.int limit: Maximum number of rows to return. Must be between 0 and 4294967295. A limit of 0 returns no rows.
     :param _builtins.int offset: Number of rows to skip. Must be between 0 and 4294967295.
     :param _builtins.str order: Which end of the Flight run log `limit` counts from. `asc`, the default, reads from the first line. `desc` reads the most recent lines. Lines are always returned in ascending line order. Applies only when `limit` is set.
     :param _builtins.int run_number: MotherDuck Flight run number.
+    :param _builtins.bool with_markers: Keep the empty marker rows that end a read with `filters` or `after_line_number`. A final marker that repeats the previous row's `line_number` means the read stopped early. Read again with `after_line_number` set to that number. Defaults to false.
     """
     __args__ = dict()
+    __args__['afterLineNumber'] = after_line_number
+    __args__['filters'] = filters
     __args__['flightId'] = flight_id
     __args__['limit'] = limit
     __args__['offset'] = offset
     __args__['order'] = order
     __args__['runNumber'] = run_number
+    __args__['withMarkers'] = with_markers
     opts = pulumi.InvokeOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke('motherduck:index/getFlightLogs:getFlightLogs', __args__, opts=opts, typ=GetFlightLogsResult).value
 
     return AwaitableGetFlightLogsResult(
+        after_line_number=pulumi.get(__ret__, 'after_line_number'),
+        filters=pulumi.get(__ret__, 'filters'),
         flight_id=pulumi.get(__ret__, 'flight_id'),
         limit=pulumi.get(__ret__, 'limit'),
         offset=pulumi.get(__ret__, 'offset'),
         order=pulumi.get(__ret__, 'order'),
         rows=pulumi.get(__ret__, 'rows'),
         rows_json=pulumi.get(__ret__, 'rows_json'),
-        run_number=pulumi.get(__ret__, 'run_number'))
-def get_flight_logs_output(flight_id: pulumi.Input[Optional[_builtins.str]] = None,
+        run_number=pulumi.get(__ret__, 'run_number'),
+        with_markers=pulumi.get(__ret__, 'with_markers'))
+def get_flight_logs_output(after_line_number: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
+                           filters: pulumi.Input[Optional[Optional[Sequence[_builtins.str]]]] = None,
+                           flight_id: pulumi.Input[Optional[_builtins.str]] = None,
                            limit: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
                            offset: pulumi.Input[Optional[Optional[_builtins.int]]] = None,
                            order: pulumi.Input[Optional[Optional[_builtins.str]]] = None,
                            run_number: pulumi.Input[Optional[_builtins.int]] = None,
+                           with_markers: pulumi.Input[Optional[Optional[_builtins.bool]]] = None,
                            opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetFlightLogsResult]:
     """
-    Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = "desc"` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log.
+    Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = "desc"` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log. Set `filters` or `after_line_number` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `with_markers` reveals.
 
     This data source inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
@@ -196,28 +254,44 @@ def get_flight_logs_output(flight_id: pulumi.Input[Optional[_builtins.str]] = No
         run_number=1,
         limit=200,
         order="desc")
+    # Search the whole log for lines that contain either string.
+    daily_load_errors = motherduck.get_flight_logs(flight_id="11111111-1111-4111-8111-111111111111",
+        run_number=1,
+        filters=[
+            "ERROR",
+            "Traceback",
+        ])
     ```
 
 
+    :param _builtins.int after_line_number: Return only lines after this `line_number`, reading forward. Conflicts with `offset` and `order = "desc"`.
+    :param Sequence[_builtins.str] filters: Return only lines that contain at least one of these strings, reading the log from the start. Matching is case-sensitive. Must not be empty or contain empty strings. Conflicts with `offset` and `order = "desc"`.
     :param _builtins.str flight_id: Flight ID. Must be a UUID with no leading or trailing whitespace.
     :param _builtins.int limit: Maximum number of rows to return. Must be between 0 and 4294967295. A limit of 0 returns no rows.
     :param _builtins.int offset: Number of rows to skip. Must be between 0 and 4294967295.
     :param _builtins.str order: Which end of the Flight run log `limit` counts from. `asc`, the default, reads from the first line. `desc` reads the most recent lines. Lines are always returned in ascending line order. Applies only when `limit` is set.
     :param _builtins.int run_number: MotherDuck Flight run number.
+    :param _builtins.bool with_markers: Keep the empty marker rows that end a read with `filters` or `after_line_number`. A final marker that repeats the previous row's `line_number` means the read stopped early. Read again with `after_line_number` set to that number. Defaults to false.
     """
     __args__ = dict()
+    __args__['afterLineNumber'] = after_line_number
+    __args__['filters'] = filters
     __args__['flightId'] = flight_id
     __args__['limit'] = limit
     __args__['offset'] = offset
     __args__['order'] = order
     __args__['runNumber'] = run_number
+    __args__['withMarkers'] = with_markers
     opts = pulumi.InvokeOutputOptions.merge(_utilities.get_invoke_opts_defaults(), opts)
     __ret__ = pulumi.runtime.invoke_output('motherduck:index/getFlightLogs:getFlightLogs', __args__, opts=opts, typ=GetFlightLogsResult)
     return __ret__.apply(lambda __response__: GetFlightLogsResult(
+        after_line_number=pulumi.get(__response__, 'after_line_number'),
+        filters=pulumi.get(__response__, 'filters'),
         flight_id=pulumi.get(__response__, 'flight_id'),
         limit=pulumi.get(__response__, 'limit'),
         offset=pulumi.get(__response__, 'offset'),
         order=pulumi.get(__response__, 'order'),
         rows=pulumi.get(__response__, 'rows'),
         rows_json=pulumi.get(__response__, 'rows_json'),
-        run_number=pulumi.get(__response__, 'run_number')))
+        run_number=pulumi.get(__response__, 'run_number'),
+        with_markers=pulumi.get(__response__, 'with_markers')))

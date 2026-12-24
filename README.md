@@ -23,9 +23,9 @@ generate the package inside the project. Run both commands in the project
 directory:
 
 ```shell
-pulumi plugin install resource motherduck v0.1.0 \
+pulumi plugin install resource motherduck v0.1.1 \
   --server github://api.github.com/motherduckdb/pulumi-motherduck
-pulumi package add motherduck@0.1.0
+pulumi package add motherduck@0.1.1
 ```
 
 Commit the generated `sdks/` directory. Other machines and CI runners then

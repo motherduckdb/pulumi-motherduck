@@ -54,11 +54,11 @@ namespace MotherDuckDB.MotherDuck
     /// 
     /// | Plan | Read-write size | Read-scaling size | Flock size |
     /// | --- | --- | --- | --- |
-    /// | Free | `Pulse` | `Pulse` | at most 4 |
-    /// | Lite | `Pulse` | `Pulse` | 0 |
-    /// | Trial not yet started | up to `Jumbo` | up to `Jumbo` | at most 4 |
-    /// | Active free trial | up to `Mega` | up to `Jumbo` | at most 16 |
-    /// | Business | up to `Giga` | up to `Jumbo` | at most 16 |
+    /// | Free | `pulse` | `pulse` | at most 4 |
+    /// | Lite | `pulse` | `pulse` | 0 |
+    /// | Trial not yet started | up to `jumbo` | up to `jumbo` | at most 4 |
+    /// | Active free trial | up to `mega` | up to `jumbo` | at most 16 |
+    /// | Business | up to `giga` | up to `jumbo` | at most 16 |
     /// 
     /// MotherDuck can set different limits for an organization or a single user, so
     /// the provider does not check these values itself.
@@ -122,7 +122,7 @@ namespace MotherDuckDB.MotherDuck
         public Output<double> ReadScalingFlockSize { get; private set; } = null!;
 
         /// <summary>
-        /// Read-scaling Duckling instance size. Must be one of `Pulse`, `Standard`, `Jumbo`, `Mega`, or `Giga`.
+        /// Read-scaling Duckling instance size. Must be one of `pulse`, `standard`, `jumbo`, `mega`, or `giga`.
         /// </summary>
         [Output("readScalingInstanceSize")]
         public Output<string> ReadScalingInstanceSize { get; private set; } = null!;
@@ -134,7 +134,7 @@ namespace MotherDuckDB.MotherDuck
         public Output<int> ReadWriteCooldownSeconds { get; private set; } = null!;
 
         /// <summary>
-        /// Read-write Duckling instance size. Must be one of `Pulse`, `Standard`, `Jumbo`, `Mega`, or `Giga`.
+        /// Read-write Duckling instance size. Must be one of `pulse`, `standard`, `jumbo`, `mega`, or `giga`.
         /// </summary>
         [Output("readWriteInstanceSize")]
         public Output<string> ReadWriteInstanceSize { get; private set; } = null!;
@@ -205,7 +205,7 @@ namespace MotherDuckDB.MotherDuck
         public Input<double> ReadScalingFlockSize { get; set; } = null!;
 
         /// <summary>
-        /// Read-scaling Duckling instance size. Must be one of `Pulse`, `Standard`, `Jumbo`, `Mega`, or `Giga`.
+        /// Read-scaling Duckling instance size. Must be one of `pulse`, `standard`, `jumbo`, `mega`, or `giga`.
         /// </summary>
         [Input("readScalingInstanceSize", required: true)]
         public Input<string> ReadScalingInstanceSize { get; set; } = null!;
@@ -217,7 +217,7 @@ namespace MotherDuckDB.MotherDuck
         public Input<int>? ReadWriteCooldownSeconds { get; set; }
 
         /// <summary>
-        /// Read-write Duckling instance size. Must be one of `Pulse`, `Standard`, `Jumbo`, `Mega`, or `Giga`.
+        /// Read-write Duckling instance size. Must be one of `pulse`, `standard`, `jumbo`, `mega`, or `giga`.
         /// </summary>
         [Input("readWriteInstanceSize", required: true)]
         public Input<string> ReadWriteInstanceSize { get; set; } = null!;
@@ -249,7 +249,7 @@ namespace MotherDuckDB.MotherDuck
         public Input<double>? ReadScalingFlockSize { get; set; }
 
         /// <summary>
-        /// Read-scaling Duckling instance size. Must be one of `Pulse`, `Standard`, `Jumbo`, `Mega`, or `Giga`.
+        /// Read-scaling Duckling instance size. Must be one of `pulse`, `standard`, `jumbo`, `mega`, or `giga`.
         /// </summary>
         [Input("readScalingInstanceSize")]
         public Input<string>? ReadScalingInstanceSize { get; set; }
@@ -261,7 +261,7 @@ namespace MotherDuckDB.MotherDuck
         public Input<int>? ReadWriteCooldownSeconds { get; set; }
 
         /// <summary>
-        /// Read-write Duckling instance size. Must be one of `Pulse`, `Standard`, `Jumbo`, `Mega`, or `Giga`.
+        /// Read-write Duckling instance size. Must be one of `pulse`, `standard`, `jumbo`, `mega`, or `giga`.
         /// </summary>
         [Input("readWriteInstanceSize")]
         public Input<string>? ReadWriteInstanceSize { get; set; }

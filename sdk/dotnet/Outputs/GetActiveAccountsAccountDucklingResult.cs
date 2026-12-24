@@ -15,15 +15,15 @@ namespace MotherDuckDB.MotherDuck.Outputs
     public sealed class GetActiveAccountsAccountDucklingResult
     {
         /// <summary>
-        /// Duckling ID. `Rw` is the read-write Duckling, and `rs.N` is read-scaling replica `N`.
+        /// Duckling ID. `rw` is the read-write Duckling, and `rs.N` is read-scaling replica `N`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// `Active` or `Cooldown`.
+        /// `active` or `cooldown`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// `ReadWrite` or `ReadScaling`.
+        /// `read_write` or `read_scaling`.
         /// </summary>
         public readonly string Type;
 

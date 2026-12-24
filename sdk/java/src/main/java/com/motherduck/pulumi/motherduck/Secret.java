@@ -111,9 +111,9 @@ import javax.annotation.Nullable;
  * </pre>
  * 
  * An `azure` secret for Azure Blob Storage. MotherDuck also accepts
- * `secretProvider = &#34;credentialChain&#34;` with an `accountName` parameter, or
- * `secretProvider = &#34;servicePrincipal&#34;` with `tenantId`, `clientId`, and
- * `clientSecret` parameters:
+ * `secretProvider = &#34;credentialChain&#34;` with an `account_name` parameter, or
+ * `secretProvider = &#34;servicePrincipal&#34;` with `tenant_id`, `client_id`, and
+ * `client_secret` parameters:
  * 
  * <pre>
  * {@code

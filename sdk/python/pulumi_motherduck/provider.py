@@ -31,7 +31,7 @@ class ProviderArgs:
 
         :param pulumi.Input[_builtins.str] admin_token: MotherDuck organization admin token for REST/control-plane operations. Defaults to `MOTHERDUCK_ADMIN_TOKEN` when unset or empty.
         :param pulumi.Input[_builtins.str] api_base_url: MotherDuck REST API base URL. Must be an absolute HTTPS URL with a host, or HTTP for a loopback host, without credentials, a query string, or a fragment. Can also be set with the `MOTHERDUCK_API_BASE_URL` environment variable, which applies when this argument is unset or empty. Defaults to `https://api.motherduck.com`.
-        :param pulumi.Input[_builtins.str] attach_mode: Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `md_information_schema` can still be present. Omit this argument for MotherDuck's default workspace attachment behavior.
+        :param pulumi.Input[_builtins.str] attach_mode: Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `md_information_schema` can still be present. When omitted, the provider uses `single` if `database` is set and `workspace` otherwise.
         :param pulumi.Input[_builtins.str] custom_user_agent: Optional custom user agent suffix sent on both the DuckDB/MotherDuck SQL connection and MotherDuck REST API requests. Must not contain control characters such as newlines.
         :param pulumi.Input[_builtins.str] database: Optional MotherDuck database to attach during provider SQL initialization.
         :param pulumi.Input[_builtins.int] request_timeout_seconds: Optional timeout, in seconds, for MotherDuck REST API requests. Defaults to 30 seconds.
@@ -80,7 +80,7 @@ class ProviderArgs:
     @pulumi.getter(name="attachMode")
     def attach_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `md_information_schema` can still be present. Omit this argument for MotherDuck's default workspace attachment behavior.
+        Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `md_information_schema` can still be present. When omitted, the provider uses `single` if `database` is set and `workspace` otherwise.
         """
         return pulumi.get(self, "attach_mode")
 
@@ -162,7 +162,7 @@ class Provider(pulumi.ProviderResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] admin_token: MotherDuck organization admin token for REST/control-plane operations. Defaults to `MOTHERDUCK_ADMIN_TOKEN` when unset or empty.
         :param pulumi.Input[_builtins.str] api_base_url: MotherDuck REST API base URL. Must be an absolute HTTPS URL with a host, or HTTP for a loopback host, without credentials, a query string, or a fragment. Can also be set with the `MOTHERDUCK_API_BASE_URL` environment variable, which applies when this argument is unset or empty. Defaults to `https://api.motherduck.com`.
-        :param pulumi.Input[_builtins.str] attach_mode: Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `md_information_schema` can still be present. Omit this argument for MotherDuck's default workspace attachment behavior.
+        :param pulumi.Input[_builtins.str] attach_mode: Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `md_information_schema` can still be present. When omitted, the provider uses `single` if `database` is set and `workspace` otherwise.
         :param pulumi.Input[_builtins.str] custom_user_agent: Optional custom user agent suffix sent on both the DuckDB/MotherDuck SQL connection and MotherDuck REST API requests. Must not contain control characters such as newlines.
         :param pulumi.Input[_builtins.str] database: Optional MotherDuck database to attach during provider SQL initialization.
         :param pulumi.Input[_builtins.int] request_timeout_seconds: Optional timeout, in seconds, for MotherDuck REST API requests. Defaults to 30 seconds.
@@ -247,7 +247,7 @@ class Provider(pulumi.ProviderResource):
     @pulumi.getter(name="attachMode")
     def attach_mode(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `md_information_schema` can still be present. Omit this argument for MotherDuck's default workspace attachment behavior.
+        Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `md_information_schema` can still be present. When omitted, the provider uses `single` if `database` is set and `workspace` otherwise.
         """
         return pulumi.get(self, "attach_mode")
 

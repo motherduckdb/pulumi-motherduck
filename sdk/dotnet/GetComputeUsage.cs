@@ -28,7 +28,7 @@ namespace MotherDuckDB.MotherDuck
         /// reports uptime as a decimal string. Use `tonumber()` to sum it.
         /// 
         /// This data source requires a MotherDuck client that exposes
-        /// `MdComputeUsage`. When the connected client does not, the read fails with a
+        /// `md_compute_usage`. When the connected client does not, the read fails with a
         /// `MotherDuck SQL function unavailable` error instead of returning no rows.
         /// 
         /// This data source inspects existing objects without taking lifecycle ownership.
@@ -56,7 +56,7 @@ namespace MotherDuckDB.MotherDuck
         /// reports uptime as a decimal string. Use `tonumber()` to sum it.
         /// 
         /// This data source requires a MotherDuck client that exposes
-        /// `MdComputeUsage`. When the connected client does not, the read fails with a
+        /// `md_compute_usage`. When the connected client does not, the read fails with a
         /// `MotherDuck SQL function unavailable` error instead of returning no rows.
         /// 
         /// This data source inspects existing objects without taking lifecycle ownership.
@@ -84,7 +84,7 @@ namespace MotherDuckDB.MotherDuck
         /// reports uptime as a decimal string. Use `tonumber()` to sum it.
         /// 
         /// This data source requires a MotherDuck client that exposes
-        /// `MdComputeUsage`. When the connected client does not, the read fails with a
+        /// `md_compute_usage`. When the connected client does not, the read fails with a
         /// `MotherDuck SQL function unavailable` error instead of returning no rows.
         /// 
         /// This data source inspects existing objects without taking lifecycle ownership.

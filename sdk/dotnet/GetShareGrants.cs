@@ -15,19 +15,19 @@ namespace MotherDuckDB.MotherDuck
         /// <summary>
         /// Reports the grant audiences on one share, so an access review can run against
         /// the configuration that created the grants. Each row is one grant:
-        /// motherduck.ShareGrant creates the `User` and
-        /// `Role` rows, and the share's own `Access` mode produces the rest.
+        /// motherduck.ShareGrant creates the `user` and
+        /// `role` rows, and the share's own `Access` mode produces the rest.
         /// 
         /// | `GranteeType` | `GranteeName` | Comes from |
         /// | --- | --- | --- |
-        /// | `User` | the username | `GRANT READ ON SHARE ... TO USER` |
-        /// | `Role` | the role name | `GRANT READ ON SHARE ... TO ROLE` |
-        /// | `Organization` | `ENTIRE_ORGANIZATION` | a share created with `access = "organization"` |
-        /// | `Domain` | `ALL_USERS` | a share created with `access = "unrestricted"` |
+        /// | `user` | the username | `GRANT READ ON SHARE ... TO USER` |
+        /// | `role` | the role name | `GRANT READ ON SHARE ... TO ROLE` |
+        /// | `organization` | `ENTIRE_ORGANIZATION` | a share created with `access = "organization"` |
+        /// | `domain` | `ALL_USERS` | a share created with `access = "unrestricted"` |
         /// 
         /// A share with `access = "organization"` or `access = "unrestricted"` reports one
         /// of those whole-audience rows instead of individual grants. Only a restricted
-        /// share carries `User` and `Role` grants.
+        /// share carries `user` and `role` grants.
         /// 
         /// Read it with the share owner's credentials. An organization admin can also read
         /// grants on shares the organization owns. A caller who is neither sees a
@@ -89,19 +89,19 @@ namespace MotherDuckDB.MotherDuck
         /// <summary>
         /// Reports the grant audiences on one share, so an access review can run against
         /// the configuration that created the grants. Each row is one grant:
-        /// motherduck.ShareGrant creates the `User` and
-        /// `Role` rows, and the share's own `Access` mode produces the rest.
+        /// motherduck.ShareGrant creates the `user` and
+        /// `role` rows, and the share's own `Access` mode produces the rest.
         /// 
         /// | `GranteeType` | `GranteeName` | Comes from |
         /// | --- | --- | --- |
-        /// | `User` | the username | `GRANT READ ON SHARE ... TO USER` |
-        /// | `Role` | the role name | `GRANT READ ON SHARE ... TO ROLE` |
-        /// | `Organization` | `ENTIRE_ORGANIZATION` | a share created with `access = "organization"` |
-        /// | `Domain` | `ALL_USERS` | a share created with `access = "unrestricted"` |
+        /// | `user` | the username | `GRANT READ ON SHARE ... TO USER` |
+        /// | `role` | the role name | `GRANT READ ON SHARE ... TO ROLE` |
+        /// | `organization` | `ENTIRE_ORGANIZATION` | a share created with `access = "organization"` |
+        /// | `domain` | `ALL_USERS` | a share created with `access = "unrestricted"` |
         /// 
         /// A share with `access = "organization"` or `access = "unrestricted"` reports one
         /// of those whole-audience rows instead of individual grants. Only a restricted
-        /// share carries `User` and `Role` grants.
+        /// share carries `user` and `role` grants.
         /// 
         /// Read it with the share owner's credentials. An organization admin can also read
         /// grants on shares the organization owns. A caller who is neither sees a
@@ -163,19 +163,19 @@ namespace MotherDuckDB.MotherDuck
         /// <summary>
         /// Reports the grant audiences on one share, so an access review can run against
         /// the configuration that created the grants. Each row is one grant:
-        /// motherduck.ShareGrant creates the `User` and
-        /// `Role` rows, and the share's own `Access` mode produces the rest.
+        /// motherduck.ShareGrant creates the `user` and
+        /// `role` rows, and the share's own `Access` mode produces the rest.
         /// 
         /// | `GranteeType` | `GranteeName` | Comes from |
         /// | --- | --- | --- |
-        /// | `User` | the username | `GRANT READ ON SHARE ... TO USER` |
-        /// | `Role` | the role name | `GRANT READ ON SHARE ... TO ROLE` |
-        /// | `Organization` | `ENTIRE_ORGANIZATION` | a share created with `access = "organization"` |
-        /// | `Domain` | `ALL_USERS` | a share created with `access = "unrestricted"` |
+        /// | `user` | the username | `GRANT READ ON SHARE ... TO USER` |
+        /// | `role` | the role name | `GRANT READ ON SHARE ... TO ROLE` |
+        /// | `organization` | `ENTIRE_ORGANIZATION` | a share created with `access = "organization"` |
+        /// | `domain` | `ALL_USERS` | a share created with `access = "unrestricted"` |
         /// 
         /// A share with `access = "organization"` or `access = "unrestricted"` reports one
         /// of those whole-audience rows instead of individual grants. Only a restricted
-        /// share carries `User` and `Role` grants.
+        /// share carries `user` and `role` grants.
         /// 
         /// Read it with the share owner's credentials. An organization admin can also read
         /// grants on shares the organization owns. A caller who is neither sees a

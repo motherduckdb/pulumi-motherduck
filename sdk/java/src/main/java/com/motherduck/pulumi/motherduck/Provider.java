@@ -52,14 +52,14 @@ public class Provider extends com.pulumi.resources.ProviderResource {
         return Codegen.optional(this.apiBaseUrl);
     }
     /**
-     * Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `mdInformationSchema` can still be present. Omit this argument for MotherDuck&#39;s default workspace attachment behavior.
+     * Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `md_information_schema` can still be present. When omitted, the provider uses `single` if `database` is set and `workspace` otherwise.
      * 
      */
     @Export(name="attachMode", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> attachMode;
 
     /**
-     * @return Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `mdInformationSchema` can still be present. Omit this argument for MotherDuck&#39;s default workspace attachment behavior.
+     * @return Optional MotherDuck attach mode. Supported values are `workspace` and `single`. Use `single` with `database` to attach that existing database without attaching other workspace databases. DuckDB/MotherDuck system catalogs such as `memory` and `md_information_schema` can still be present. When omitted, the provider uses `single` if `database` is set and `workspace` otherwise.
      * 
      */
     public Output<Optional<String>> attachMode() {

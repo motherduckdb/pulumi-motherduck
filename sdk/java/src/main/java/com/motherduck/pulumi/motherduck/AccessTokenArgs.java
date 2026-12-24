@@ -48,14 +48,14 @@ public final class AccessTokenArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * `readWrite` or `readScaling`. A new token is `readWrite` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `readScaling` token without it plans no change.
+     * `read_write` or `read_scaling`. A new token is `read_write` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `read_scaling` token without it plans no change.
      * 
      */
     @Import(name="tokenType")
     private @Nullable Output<String> tokenType;
 
     /**
-     * @return `readWrite` or `readScaling`. A new token is `readWrite` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `readScaling` token without it plans no change.
+     * @return `read_write` or `read_scaling`. A new token is `read_write` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `read_scaling` token without it plans no change.
      * 
      */
     public Optional<Output<String>> tokenType() {
@@ -163,7 +163,7 @@ public final class AccessTokenArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tokenType `readWrite` or `readScaling`. A new token is `readWrite` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `readScaling` token without it plans no change.
+         * @param tokenType `read_write` or `read_scaling`. A new token is `read_write` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `read_scaling` token without it plans no change.
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class AccessTokenArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tokenType `readWrite` or `readScaling`. A new token is `readWrite` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `readScaling` token without it plans no change.
+         * @param tokenType `read_write` or `read_scaling`. A new token is `read_write` when this is omitted. Changing a configured value replaces the token. When omitted, Pulumi keeps the type MotherDuck reports, so removing it from the configuration or importing a `read_scaling` token without it plans no change.
          * 
          * @return builder
          * 

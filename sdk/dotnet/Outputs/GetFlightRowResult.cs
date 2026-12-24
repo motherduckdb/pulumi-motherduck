@@ -31,6 +31,10 @@ namespace MotherDuckDB.MotherDuck.Outputs
         /// </summary>
         public readonly string FlightName;
         /// <summary>
+        /// JSON object with the `repo_full_name`, `ref`, `path`, `include_config`, `include_schedule`, `state`, `last_synced_sha` and `error` of the GitHub link. Null when the Flight is not linked. Sensitive because it can identify private code.
+        /// </summary>
+        public readonly string GithubLink;
+        /// <summary>
         /// Flight owner name when exposed to the caller.
         /// </summary>
         public readonly string OwnerName;
@@ -61,6 +65,8 @@ namespace MotherDuckDB.MotherDuck.Outputs
 
             string flightName,
 
+            string githubLink,
+
             string ownerName,
 
             string scheduleCron,
@@ -75,6 +81,7 @@ namespace MotherDuckDB.MotherDuck.Outputs
             CurrentVersion = currentVersion;
             FlightId = flightId;
             FlightName = flightName;
+            GithubLink = githubLink;
             OwnerName = ownerName;
             ScheduleCron = scheduleCron;
             ScheduleStatus = scheduleStatus;

@@ -12,7 +12,7 @@ namespace MotherDuckDB.MotherDuck
 {
     /// <summary>
     /// Manages a MotherDuck share. Use `UpdateMode = "automatic"` for ongoing data
-    /// publication, or `Manual` when the data pipeline should explicitly publish a
+    /// publication, or `manual` when the data pipeline should explicitly publish a
     /// snapshot. Pulumi manages the share configuration. A no-op apply does not
     /// publish newly inserted source data to a manual share.
     /// 
@@ -114,7 +114,7 @@ namespace MotherDuckDB.MotherDuck
     public partial class Share : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Share access mode: `Organization`, `Restricted`, or `Unrestricted`.
+        /// Share access mode: `organization`, `restricted`, or `unrestricted`.
         /// </summary>
         [Output("access")]
         public Output<string> Access { get; private set; } = null!;
@@ -144,7 +144,7 @@ namespace MotherDuckDB.MotherDuck
         public Output<string> SourceDatabase { get; private set; } = null!;
 
         /// <summary>
-        /// Share update mode: `Manual` or `Automatic`.
+        /// Share update mode: `manual` or `automatic`.
         /// </summary>
         [Output("updateMode")]
         public Output<string> UpdateMode { get; private set; } = null!;
@@ -156,7 +156,7 @@ namespace MotherDuckDB.MotherDuck
         public Output<string> Url { get; private set; } = null!;
 
         /// <summary>
-        /// Share visibility mode: `Discoverable` or `Hidden`.
+        /// Share visibility mode: `discoverable` or `hidden`.
         /// </summary>
         [Output("visibility")]
         public Output<string> Visibility { get; private set; } = null!;
@@ -213,7 +213,7 @@ namespace MotherDuckDB.MotherDuck
     public sealed class ShareArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Share access mode: `Organization`, `Restricted`, or `Unrestricted`.
+        /// Share access mode: `organization`, `restricted`, or `unrestricted`.
         /// </summary>
         [Input("access")]
         public Input<string>? Access { get; set; }
@@ -243,13 +243,13 @@ namespace MotherDuckDB.MotherDuck
         public Input<string> SourceDatabase { get; set; } = null!;
 
         /// <summary>
-        /// Share update mode: `Manual` or `Automatic`.
+        /// Share update mode: `manual` or `automatic`.
         /// </summary>
         [Input("updateMode")]
         public Input<string>? UpdateMode { get; set; }
 
         /// <summary>
-        /// Share visibility mode: `Discoverable` or `Hidden`.
+        /// Share visibility mode: `discoverable` or `hidden`.
         /// </summary>
         [Input("visibility")]
         public Input<string>? Visibility { get; set; }
@@ -263,7 +263,7 @@ namespace MotherDuckDB.MotherDuck
     public sealed class ShareState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Share access mode: `Organization`, `Restricted`, or `Unrestricted`.
+        /// Share access mode: `organization`, `restricted`, or `unrestricted`.
         /// </summary>
         [Input("access")]
         public Input<string>? Access { get; set; }
@@ -299,7 +299,7 @@ namespace MotherDuckDB.MotherDuck
         public Input<string>? SourceDatabase { get; set; }
 
         /// <summary>
-        /// Share update mode: `Manual` or `Automatic`.
+        /// Share update mode: `manual` or `automatic`.
         /// </summary>
         [Input("updateMode")]
         public Input<string>? UpdateMode { get; set; }
@@ -321,7 +321,7 @@ namespace MotherDuckDB.MotherDuck
         }
 
         /// <summary>
-        /// Share visibility mode: `Discoverable` or `Hidden`.
+        /// Share visibility mode: `discoverable` or `hidden`.
         /// </summary>
         [Input("visibility")]
         public Input<string>? Visibility { get; set; }

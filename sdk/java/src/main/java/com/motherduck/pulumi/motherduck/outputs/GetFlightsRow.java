@@ -31,6 +31,11 @@ public final class GetFlightsRow {
      */
     private String flightName;
     /**
+     * @return JSON object with the `repo_full_name`, `ref`, `path`, `include_config`, `include_schedule`, `state`, `last_synced_sha` and `error` of the GitHub link. Null when the Flight is not linked. Sensitive because it can identify private code.
+     * 
+     */
+    private String githubLink;
+    /**
      * @return Flight owner name when exposed to the caller.
      * 
      */
@@ -86,6 +91,13 @@ public final class GetFlightsRow {
         return this.flightName;
     }
     /**
+     * @return JSON object with the `repo_full_name`, `ref`, `path`, `include_config`, `include_schedule`, `state`, `last_synced_sha` and `error` of the GitHub link. Null when the Flight is not linked. Sensitive because it can identify private code.
+     * 
+     */
+    public String githubLink() {
+        return this.githubLink;
+    }
+    /**
      * @return Flight owner name when exposed to the caller.
      * 
      */
@@ -134,6 +146,7 @@ public final class GetFlightsRow {
         private String currentVersion;
         private String flightId;
         private String flightName;
+        private String githubLink;
         private String ownerName;
         private String scheduleCron;
         private String scheduleStatus;
@@ -146,6 +159,7 @@ public final class GetFlightsRow {
     	      this.currentVersion = defaults.currentVersion;
     	      this.flightId = defaults.flightId;
     	      this.flightName = defaults.flightName;
+    	      this.githubLink = defaults.githubLink;
     	      this.ownerName = defaults.ownerName;
     	      this.scheduleCron = defaults.scheduleCron;
     	      this.scheduleStatus = defaults.scheduleStatus;
@@ -183,6 +197,14 @@ public final class GetFlightsRow {
               throw new MissingRequiredPropertyException("GetFlightsRow", "flightName");
             }
             this.flightName = flightName;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder githubLink(String githubLink) {
+            if (githubLink == null) {
+              throw new MissingRequiredPropertyException("GetFlightsRow", "githubLink");
+            }
+            this.githubLink = githubLink;
             return this;
         }
         @CustomType.Setter
@@ -231,6 +253,7 @@ public final class GetFlightsRow {
             _resultValue.currentVersion = currentVersion;
             _resultValue.flightId = flightId;
             _resultValue.flightName = flightName;
+            _resultValue.githubLink = githubLink;
             _resultValue.ownerName = ownerName;
             _resultValue.scheduleCron = scheduleCron;
             _resultValue.scheduleStatus = scheduleStatus;

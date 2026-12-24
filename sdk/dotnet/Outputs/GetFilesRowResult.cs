@@ -27,7 +27,7 @@ namespace MotherDuckDB.MotherDuck.Outputs
         /// </summary>
         public readonly string Size;
         /// <summary>
-        /// Entry type: `File` or `Folder`.
+        /// Entry type: `file` or `folder`.
         /// </summary>
         public readonly string Type;
 

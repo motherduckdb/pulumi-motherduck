@@ -63,6 +63,21 @@ public final class FlightFromGithubArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
+     * Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
+     * 
+     */
+    @Import(name="link")
+    private @Nullable Output<Boolean> link;
+
+    /**
+     * @return Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
+     * 
+     */
+    public Optional<Output<Boolean>> link() {
+        return Optional.ofNullable(this.link);
+    }
+
+    /**
      * Flight name. Overrides the folder metadata.
      * 
      */
@@ -98,6 +113,7 @@ public final class FlightFromGithubArgs extends com.pulumi.resources.ResourceArg
         this.github = $.github;
         this.includeConfig = $.includeConfig;
         this.includeSchedule = $.includeSchedule;
+        this.link = $.link;
         this.name = $.name;
         this.syncRevision = $.syncRevision;
     }
@@ -181,6 +197,27 @@ public final class FlightFromGithubArgs extends com.pulumi.resources.ResourceArg
          */
         public Builder includeSchedule(Boolean includeSchedule) {
             return includeSchedule(Output.of(includeSchedule));
+        }
+
+        /**
+         * @param link Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder link(@Nullable Output<Boolean> link) {
+            $.link = link;
+            return this;
+        }
+
+        /**
+         * @param link Link the Flight to the folder so MotherDuck syncs it after each push. Requires a branch or tag, not a commit SHA. `false` removes an existing link and keeps the deployed version. When omitted, Pulumi leaves any link as it is, so set `false` to unlink before removing this argument.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder link(Boolean link) {
+            return link(Output.of(link));
         }
 
         /**
