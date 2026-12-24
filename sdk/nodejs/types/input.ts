@@ -90,7 +90,7 @@ export interface DiveRequiredResource {
      */
     resourceType?: pulumi.Input<string | undefined>;
     /**
-     * MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `motherduck_share.url`. This value is sensitive.
+     * MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `share.url`. This value is sensitive.
      */
     url: pulumi.Input<string>;
 }
@@ -101,7 +101,7 @@ export interface GetDiveEmbedSessionRequiredResource {
      */
     alias?: string;
     /**
-     * MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `motherduck_share.url`. Must be non-blank.
+     * MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `share.url`. Must be non-blank.
      */
     url: string;
 }
@@ -112,7 +112,7 @@ export interface GetDiveEmbedSessionRequiredResourceArgs {
      */
     alias?: pulumi.Input<string | undefined>;
     /**
-     * MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `motherduck_share.url`. Must be non-blank.
+     * MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `share.url`. Must be non-blank.
      */
     url: pulumi.Input<string>;
 }

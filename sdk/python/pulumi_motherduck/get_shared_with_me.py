@@ -108,10 +108,10 @@ def get_shared_with_me(limit: Optional[_builtins.int] = None,
     Rows mirror `MD_INFORMATION_SCHEMA.SHARED_WITH_ME`. MotherDuck does not report
     the source database of a received share in that catalog, so
     `rows[*].source_database` is deprecated and always null. Pass a row's `url` to
-    the Share data source to read the source database and
+    the `getShare` function to read the source database and
     its UUID.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 
@@ -154,10 +154,10 @@ def get_shared_with_me_output(limit: pulumi.Input[Optional[Optional[_builtins.in
     Rows mirror `MD_INFORMATION_SCHEMA.SHARED_WITH_ME`. MotherDuck does not report
     the source database of a received share in that catalog, so
     `rows[*].source_database` is deprecated and always null. Pass a row's `url` to
-    the Share data source to read the source database and
+    the `getShare` function to read the source database and
     its UUID.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 

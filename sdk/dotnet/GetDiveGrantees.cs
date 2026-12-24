@@ -23,9 +23,9 @@ namespace MotherDuckDB.MotherDuck
         /// the read fails. MotherDuck returns
         /// grantee names for the Dive owner and organization admins. Other
         /// readers may see grants without grantee names. To manage the
-        /// grants, use motherduck_dive_grant.
+        /// grants, use `DiveGrant`.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it with credentials that can read them. See
         /// authentication.
         /// 
@@ -71,9 +71,9 @@ namespace MotherDuckDB.MotherDuck
         /// the read fails. MotherDuck returns
         /// grantee names for the Dive owner and organization admins. Other
         /// readers may see grants without grantee names. To manage the
-        /// grants, use motherduck_dive_grant.
+        /// grants, use `DiveGrant`.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it with credentials that can read them. See
         /// authentication.
         /// 
@@ -119,9 +119,9 @@ namespace MotherDuckDB.MotherDuck
         /// the read fails. MotherDuck returns
         /// grantee names for the Dive owner and organization admins. Other
         /// readers may see grants without grantee names. To manage the
-        /// grants, use motherduck_dive_grant.
+        /// grants, use `DiveGrant`.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it with credentials that can read them. See
         /// authentication.
         /// 

@@ -31,9 +31,9 @@ public final class GetSharedWithMeRow {
      */
     private String owner;
     /**
-     * @return Always null. MotherDuck does not report the source database for received shares. Read it with the `motherduck.Share` data source and the share `url`.
+     * @return Always null. MotherDuck does not report the source database for received shares. Read it with the `getShare` function and the share `url`.
      * 
-     * @deprecated MotherDuck does not report the source database for received shares, so this attribute is always null. Use the motherduck.Share data source with the share url instead.
+     * @deprecated MotherDuck does not report the source database for received shares, so this attribute is always null. Use the `getShare` function with the share url instead.
      * 
      */
     @Deprecated
@@ -89,9 +89,9 @@ public final class GetSharedWithMeRow {
         return this.owner;
     }
     /**
-     * @return Always null. MotherDuck does not report the source database for received shares. Read it with the `motherduck.Share` data source and the share `url`.
+     * @return Always null. MotherDuck does not report the source database for received shares. Read it with the `getShare` function and the share `url`.
      * 
-     * @deprecated MotherDuck does not report the source database for received shares, so this attribute is always null. Use the motherduck.Share data source with the share url instead.
+     * @deprecated MotherDuck does not report the source database for received shares, so this attribute is always null. Use the `getShare` function with the share url instead.
      * 
      */
     @Deprecated

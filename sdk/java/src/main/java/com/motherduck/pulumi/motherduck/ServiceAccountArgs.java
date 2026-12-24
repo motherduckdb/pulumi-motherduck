@@ -17,14 +17,14 @@ public final class ServiceAccountArgs extends com.pulumi.resources.ResourceArgs 
     public static final ServiceAccountArgs Empty = new ServiceAccountArgs();
 
     /**
-     * Optional free-form notes on the account&#39;s purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails at plan time instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
+     * Optional free-form notes on the account&#39;s purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails in the preview instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return Optional free-form notes on the account&#39;s purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails at plan time instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
+     * @return Optional free-form notes on the account&#39;s purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails in the preview instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
      * 
      */
     public Optional<Output<String>> description() {
@@ -72,7 +72,7 @@ public final class ServiceAccountArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param description Optional free-form notes on the account&#39;s purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails at plan time instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
+         * @param description Optional free-form notes on the account&#39;s purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails in the preview instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class ServiceAccountArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param description Optional free-form notes on the account&#39;s purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails at plan time instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
+         * @param description Optional free-form notes on the account&#39;s purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails in the preview instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
          * 
          * @return builder
          * 

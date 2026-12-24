@@ -38,26 +38,26 @@ import javax.annotation.Nullable;
  *   name must not exist yet. Changing `replaces`, `share`, `schema`, or `name`
  *   replaces the secure view. Pulumi drops the old one before adding the new
  *   one, so for a moment consumers see the source table when the share&#39;s
- *   `includePattern` matches it. With `includePattern = []` they see no table
+ *   `includePatterns` matches it. With `includePatterns = []` they see no table
  *   instead.
  * - Changing `query` updates the secure view in place with `ADD OR REPLACE`.
  *   Consumers switch to the new policy within a minute or two and never see the
  *   source table without a policy in between.
  * - Create uses plain `ADD`. If a secure view already exists on the share, the
- *   apply fails and returns its import ID instead of overwriting it.
+ *   update fails and returns its import ID instead of overwriting it.
  * - MotherDuck trims the body, so surrounding whitespace in `query`, such as the
  *   trailing newline of a heredoc, does not show as drift on refresh. Any other
  *   change made outside Pulumi plans an update. A secure view dropped outside
  *   Pulumi plans a create.
- * - When the secure view is written but cannot be read back, the apply succeeds
- *   with a warning and the next refresh reads it. The resource is not tainted, so
- *   no later apply drops and re-adds it.
+ * - When the secure view is written but cannot be read back, the update succeeds
+ *   with a warning and the next refresh reads it. The resource is not marked as failed, so
+ *   no later update drops and re-adds it.
  * - Replacing or dropping the share drops its secure views. Pass
  *   the share&#39;s `createdTs` to the `replacementTrigger` resource option so the
  *   same update recreates them.
  * - Destroying a replacing secure view makes its table visible to consumers again
- *   when the share&#39;s `includePattern` matches the table. With
- *   `includePattern = []`, the table disappears for consumers instead.
+ *   when the share&#39;s `includePatterns` matches the table. With
+ *   `includePatterns = []`, the table disappears for consumers instead.
  * - A role grant or revoke takes up to about a minute to reach
  *   `is_role_in_session()`, in open sessions as well as new ones. A column masked
  *   by role membership can stay visible to a revoked role for that long.
@@ -75,10 +75,10 @@ import javax.annotation.Nullable;
  * 
  * The imported `query` is the body MotherDuck stores, without surrounding
  * whitespace. When the configuration includes surrounding whitespace, such
- * as a heredoc&#39;s trailing newline, the first plan after import shows an in-place
+ * as a heredoc&#39;s trailing newline, the first update after import shows an in-place
  * update. Applying it rewrites the same body with `ADD OR REPLACE`, which does not
  * change what consumers see. To list every secure view on a share, including ones Pulumi does
- * not manage, read motherduck_share_secure_views.
+ * not manage, read `getShareSecureViews`.
  * 
  */
 @ResourceType(type="motherduck:index/shareSecureView:ShareSecureView")

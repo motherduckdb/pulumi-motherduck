@@ -105,7 +105,7 @@ def get_guide_versions(guide_id: Optional[_builtins.str] = None,
     """
     Lists version history for one MotherDuck Guide without returning content. Rows in the returned page are sorted newest version first.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 
@@ -144,7 +144,7 @@ def get_guide_versions_output(guide_id: pulumi.Input[Optional[_builtins.str]] = 
     """
     Lists version history for one MotherDuck Guide without returning content. Rows in the returned page are sorted newest version first.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 

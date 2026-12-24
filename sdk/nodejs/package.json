@@ -1,6 +1,6 @@
 {
     "name": "@motherduck/pulumi",
-    "version": "0.1.1",
+    "version": "0.1.2",
     "description": "A Pulumi package for creating and managing MotherDuck resources.",
     "keywords": [
         "pulumi",
@@ -24,7 +24,7 @@
     "pulumi": {
         "resource": true,
         "name": "motherduck",
-        "version": "0.1.1",
+        "version": "0.1.2",
         "server": "github://api.github.com/motherduckdb/pulumi-motherduck"
     }
 }

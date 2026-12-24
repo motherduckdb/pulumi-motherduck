@@ -399,7 +399,7 @@ class DiveRequiredResourceArgsDict(TypedDict):
     """
     url: pulumi.Input[_builtins.str]
     """
-    MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `motherduck_share.url`. This value is sensitive.
+    MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `share.url`. This value is sensitive.
     """
     resource_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -414,7 +414,7 @@ class DiveRequiredResourceArgs:
                  resource_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] alias: Alias exposed to the Dive content.
-        :param pulumi.Input[_builtins.str] url: MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `motherduck_share.url`. This value is sensitive.
+        :param pulumi.Input[_builtins.str] url: MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `share.url`. This value is sensitive.
         :param pulumi.Input[_builtins.str] resource_type: Kind of mounted resource reported by MotherDuck, `database` or `share`.
         """
         pulumi.set(__self__, "alias", alias)
@@ -438,7 +438,7 @@ class DiveRequiredResourceArgs:
     @pulumi.getter
     def url(self) -> pulumi.Input[_builtins.str]:
         """
-        MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `motherduck_share.url`. This value is sensitive.
+        MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `share.url`. This value is sensitive.
         """
         return pulumi.get(self, "url")
 
@@ -650,7 +650,7 @@ class GuideReferenceArgs:
 class GetDiveEmbedSessionRequiredResourceArgsDict(TypedDict):
     url: _builtins.str
     """
-    MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `motherduck_share.url`. Must be non-blank.
+    MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `share.url`. Must be non-blank.
     """
     alias: NotRequired[_builtins.str]
     """
@@ -663,7 +663,7 @@ class GetDiveEmbedSessionRequiredResourceArgs:
                  url: _builtins.str,
                  alias: Optional[_builtins.str] = None):
         """
-        :param _builtins.str url: MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `motherduck_share.url`. Must be non-blank.
+        :param _builtins.str url: MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `share.url`. Must be non-blank.
         :param _builtins.str alias: Optional alias exposed to the Dive content for this resource.
         """
         pulumi.set(__self__, "url", url)
@@ -674,7 +674,7 @@ class GetDiveEmbedSessionRequiredResourceArgs:
     @pulumi.getter
     def url(self) -> _builtins.str:
         """
-        MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `motherduck_share.url`. Must be non-blank.
+        MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `share.url`. Must be non-blank.
         """
         return pulumi.get(self, "url")
 

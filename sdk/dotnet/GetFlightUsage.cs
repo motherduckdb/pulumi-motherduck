@@ -18,7 +18,7 @@ namespace MotherDuckDB.MotherDuck
         /// Use a SQL token with query history access on a Business plan. Usage can arrive
         /// after the run finishes. An organization without published usage can return
         /// zero rows. For failures and in-progress runs, use
-        /// motherduck_flight_runs.
+        /// `getFlightRuns`.
         /// 
         /// Set `StartTime` and `EndTime` to bound the number of rows saved in state.
         /// A run counts in the window where it finished, including the lower bound and
@@ -38,7 +38,7 @@ namespace MotherDuckDB.MotherDuck
         /// Use a SQL token with query history access on a Business plan. Usage can arrive
         /// after the run finishes. An organization without published usage can return
         /// zero rows. For failures and in-progress runs, use
-        /// motherduck_flight_runs.
+        /// `getFlightRuns`.
         /// 
         /// Set `StartTime` and `EndTime` to bound the number of rows saved in state.
         /// A run counts in the window where it finished, including the lower bound and
@@ -58,7 +58,7 @@ namespace MotherDuckDB.MotherDuck
         /// Use a SQL token with query history access on a Business plan. Usage can arrive
         /// after the run finishes. An organization without published usage can return
         /// zero rows. For failures and in-progress runs, use
-        /// motherduck_flight_runs.
+        /// `getFlightRuns`.
         /// 
         /// Set `StartTime` and `EndTime` to bound the number of rows saved in state.
         /// A run counts in the window where it finished, including the lower bound and

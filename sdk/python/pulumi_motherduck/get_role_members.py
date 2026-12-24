@@ -79,7 +79,7 @@ def get_role_members(role_name: Optional[_builtins.str] = None,
     """
     Lists users and roles directly granted to one MotherDuck role using SHOW USERS OF ROLE and SHOW ROLES OF ROLE.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 
@@ -109,7 +109,7 @@ def get_role_members_output(role_name: pulumi.Input[Optional[_builtins.str]] = N
     """
     Lists users and roles directly granted to one MotherDuck role using SHOW USERS OF ROLE and SHOW ROLES OF ROLE.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 

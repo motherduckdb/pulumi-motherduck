@@ -478,7 +478,7 @@ type DiveRequiredResource struct {
 	Alias string `pulumi:"alias"`
 	// Kind of mounted resource reported by MotherDuck, `database` or `share`.
 	ResourceType *string `pulumi:"resourceType"`
-	// MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `motherduck_share.url`. This value is sensitive.
+	// MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `share.url`. This value is sensitive.
 	Url string `pulumi:"url"`
 }
 
@@ -498,7 +498,7 @@ type DiveRequiredResourceArgs struct {
 	Alias pulumi.StringInput `pulumi:"alias"`
 	// Kind of mounted resource reported by MotherDuck, `database` or `share`.
 	ResourceType pulumi.StringPtrInput `pulumi:"resourceType"`
-	// MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `motherduck_share.url`. This value is sensitive.
+	// MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `share.url`. This value is sensitive.
 	Url pulumi.StringInput `pulumi:"url"`
 }
 
@@ -563,7 +563,7 @@ func (o DiveRequiredResourceOutput) ResourceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DiveRequiredResource) *string { return v.ResourceType }).(pulumi.StringPtrOutput)
 }
 
-// MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `motherduck_share.url`. This value is sensitive.
+// MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `share.url`. This value is sensitive.
 func (o DiveRequiredResourceOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v DiveRequiredResource) string { return v.Url }).(pulumi.StringOutput)
 }
@@ -2044,7 +2044,7 @@ func (o GetDatabasesRowArrayOutput) Index(i pulumi.IntInput) GetDatabasesRowOutp
 type GetDiveEmbedSessionRequiredResource struct {
 	// Optional alias exposed to the Dive content for this resource.
 	Alias *string `pulumi:"alias"`
-	// MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `motherduck_share.url`. Must be non-blank.
+	// MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `share.url`. Must be non-blank.
 	Url string `pulumi:"url"`
 }
 
@@ -2062,7 +2062,7 @@ type GetDiveEmbedSessionRequiredResourceInput interface {
 type GetDiveEmbedSessionRequiredResourceArgs struct {
 	// Optional alias exposed to the Dive content for this resource.
 	Alias pulumi.StringPtrInput `pulumi:"alias"`
-	// MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `motherduck_share.url`. Must be non-blank.
+	// MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `share.url`. Must be non-blank.
 	Url pulumi.StringInput `pulumi:"url"`
 }
 
@@ -2122,7 +2122,7 @@ func (o GetDiveEmbedSessionRequiredResourceOutput) Alias() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v GetDiveEmbedSessionRequiredResource) *string { return v.Alias }).(pulumi.StringPtrOutput)
 }
 
-// MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `motherduck_share.url`. Must be non-blank.
+// MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `share.url`. Must be non-blank.
 func (o GetDiveEmbedSessionRequiredResourceOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDiveEmbedSessionRequiredResource) string { return v.Url }).(pulumi.StringOutput)
 }
@@ -6057,9 +6057,9 @@ type GetSharedWithMeRow struct {
 	Name string `pulumi:"name"`
 	// Share owner when exposed by MotherDuck.
 	Owner string `pulumi:"owner"`
-	// Always null. MotherDuck does not report the source database for received shares. Read it with the `Share` data source and the share `url`.
+	// Always null. MotherDuck does not report the source database for received shares. Read it with the `getShare` function and the share `url`.
 	//
-	// Deprecated: MotherDuck does not report the source database for received shares, so this attribute is always null. Use the Share data source with the share url instead.
+	// Deprecated: MotherDuck does not report the source database for received shares, so this attribute is always null. Use the `getShare` function with the share url instead.
 	SourceDatabase string `pulumi:"sourceDatabase"`
 	// Share update mode.
 	UpdateMode string `pulumi:"updateMode"`
@@ -6091,9 +6091,9 @@ type GetSharedWithMeRowArgs struct {
 	Name pulumi.StringInput `pulumi:"name"`
 	// Share owner when exposed by MotherDuck.
 	Owner pulumi.StringInput `pulumi:"owner"`
-	// Always null. MotherDuck does not report the source database for received shares. Read it with the `Share` data source and the share `url`.
+	// Always null. MotherDuck does not report the source database for received shares. Read it with the `getShare` function and the share `url`.
 	//
-	// Deprecated: MotherDuck does not report the source database for received shares, so this attribute is always null. Use the Share data source with the share url instead.
+	// Deprecated: MotherDuck does not report the source database for received shares, so this attribute is always null. Use the `getShare` function with the share url instead.
 	SourceDatabase pulumi.StringInput `pulumi:"sourceDatabase"`
 	// Share update mode.
 	UpdateMode pulumi.StringInput `pulumi:"updateMode"`
@@ -6176,9 +6176,9 @@ func (o GetSharedWithMeRowOutput) Owner() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSharedWithMeRow) string { return v.Owner }).(pulumi.StringOutput)
 }
 
-// Always null. MotherDuck does not report the source database for received shares. Read it with the `Share` data source and the share `url`.
+// Always null. MotherDuck does not report the source database for received shares. Read it with the `getShare` function and the share `url`.
 //
-// Deprecated: MotherDuck does not report the source database for received shares, so this attribute is always null. Use the Share data source with the share url instead.
+// Deprecated: MotherDuck does not report the source database for received shares, so this attribute is always null. Use the `getShare` function with the share url instead.
 func (o GetSharedWithMeRowOutput) SourceDatabase() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSharedWithMeRow) string { return v.SourceDatabase }).(pulumi.StringOutput)
 }

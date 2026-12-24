@@ -79,7 +79,7 @@ def get_user_tokens(username: Optional[_builtins.str] = None,
     """
     Lists metadata for the unexpired access tokens of a MotherDuck user or service account, sorted by token ID. MotherDuck omits expired and revoked tokens from the listing.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 
@@ -109,7 +109,7 @@ def get_user_tokens_output(username: pulumi.Input[Optional[_builtins.str]] = Non
     """
     Lists metadata for the unexpired access tokens of a MotherDuck user or service account, sorted by token ID. MotherDuck omits expired and revoked tokens from the listing.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 

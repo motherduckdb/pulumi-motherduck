@@ -170,7 +170,7 @@ def get_flight_logs(after_line_number: Optional[_builtins.int] = None,
     """
     Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = "desc"` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log. Set `filters` or `after_line_number` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `with_markers` reveals.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 
@@ -239,7 +239,7 @@ def get_flight_logs_output(after_line_number: pulumi.Input[Optional[Optional[_bu
     """
     Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = "desc"` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log. Set `filters` or `after_line_number` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `with_markers` reveals.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 

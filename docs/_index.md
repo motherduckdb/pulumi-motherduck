@@ -73,7 +73,7 @@ pulumi package add motherduck/motherduck
 Install the plugin:
 
 ```bash
-pulumi plugin install resource motherduck v0.1.1 --server github://api.github.com/motherduckdb/pulumi-motherduck
+pulumi plugin install resource motherduck v0.1.2 --server github://api.github.com/motherduckdb/pulumi-motherduck
 ```
 
 Declare the provider in the program, then run `pulumi install`:
@@ -83,7 +83,7 @@ terraform {
   required_providers {
     motherduck = {
       source  = "pulumi/motherduck"
-      version = "0.1.1"
+      version = "0.1.2"
     }
   }
 }

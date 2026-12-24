@@ -33,7 +33,7 @@ import javax.annotation.Nullable;
  * characters, so a plan that would create or rename to one fails.
  * 
  * `description` is sent only when MotherDuck creates the account. MotherDuck has
- * no API to read or change it, so the provider fails the plan when the configured
+ * no API to read or change it, so the provider fails the preview when the configured
  * description changes instead of replacing the account and deleting its data. A
  * rename still replaces the account, and the new account gets the configured
  * description. An imported account adopts the configured description once,
@@ -126,14 +126,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="motherduck:index/serviceAccount:ServiceAccount")
 public class ServiceAccount extends com.pulumi.resources.CustomResource {
     /**
-     * Optional free-form notes on the account&#39;s purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails at plan time instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
+     * Optional free-form notes on the account&#39;s purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails in the preview instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> description;
 
     /**
-     * @return Optional free-form notes on the account&#39;s purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails at plan time instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
+     * @return Optional free-form notes on the account&#39;s purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails in the preview instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
      * 
      */
     public Output<Optional<String>> description() {

@@ -17,7 +17,7 @@ namespace MotherDuckDB.MotherDuck
         /// 
         /// Storage usage covers every database in the organization, so MotherDuck only
         /// returns it to organization admins. Configure the provider `Token` (or
-        /// `MOTHERDUCK_TOKEN`) with an organization admin token for this data source. A
+        /// `MOTHERDUCK_TOKEN`) with an organization admin token for this function. A
         /// non-admin token fails the read with an organization admin permission error.
         /// 
         /// By default each database has one row with its latest storage figures. Set
@@ -25,7 +25,7 @@ namespace MotherDuckDB.MotherDuck
         /// `STORAGE_INFO_HISTORY`, and use `Limit` and `Offset` to page through long
         /// histories. Byte counts are reported as decimal strings.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
         /// them. See authentication.
         /// </summary>
@@ -37,7 +37,7 @@ namespace MotherDuckDB.MotherDuck
         /// 
         /// Storage usage covers every database in the organization, so MotherDuck only
         /// returns it to organization admins. Configure the provider `Token` (or
-        /// `MOTHERDUCK_TOKEN`) with an organization admin token for this data source. A
+        /// `MOTHERDUCK_TOKEN`) with an organization admin token for this function. A
         /// non-admin token fails the read with an organization admin permission error.
         /// 
         /// By default each database has one row with its latest storage figures. Set
@@ -45,7 +45,7 @@ namespace MotherDuckDB.MotherDuck
         /// `STORAGE_INFO_HISTORY`, and use `Limit` and `Offset` to page through long
         /// histories. Byte counts are reported as decimal strings.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
         /// them. See authentication.
         /// </summary>
@@ -57,7 +57,7 @@ namespace MotherDuckDB.MotherDuck
         /// 
         /// Storage usage covers every database in the organization, so MotherDuck only
         /// returns it to organization admins. Configure the provider `Token` (or
-        /// `MOTHERDUCK_TOKEN`) with an organization admin token for this data source. A
+        /// `MOTHERDUCK_TOKEN`) with an organization admin token for this function. A
         /// non-admin token fails the read with an organization admin permission error.
         /// 
         /// By default each database has one row with its latest storage figures. Set
@@ -65,7 +65,7 @@ namespace MotherDuckDB.MotherDuck
         /// `STORAGE_INFO_HISTORY`, and use `Limit` and `Offset` to page through long
         /// histories. Byte counts are reported as decimal strings.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
         /// them. See authentication.
         /// </summary>

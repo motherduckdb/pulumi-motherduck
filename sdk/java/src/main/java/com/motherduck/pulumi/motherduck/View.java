@@ -26,7 +26,7 @@ import javax.annotation.Nullable;
  * ## Writing the query
  * 
  * Supply the query body, not `CREATE VIEW ... AS`. Semicolons are rejected.
- * Use `templatefile` for longer SQL and pass resource names as template inputs.
+ * For longer SQL, read a file in the program and insert the resource names.
  * When a SQL file refers to a table without referencing its Pulumi resource,
  * add an explicit `dependsOn` so the table exists first.
  * 

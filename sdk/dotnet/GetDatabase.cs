@@ -47,9 +47,7 @@ namespace MotherDuckDB.MotherDuck
         /// });
         /// ```
         /// 
-        /// For dependencies known during planning, Pulumi reads this data source during
-        /// plan. Values that depend on pending resource changes can defer the read until
-        /// apply. See how to add a table to an existing database
+        /// For dependencies known during planning, Pulumi reads this function in the preview. Values that depend on pending resource changes can defer the read until the update. See how to add a table to an existing database
         /// using the `Name` it returns.
         /// 
         /// `HistoricalSnapshotRetention` preserves the server's interval text and may be
@@ -93,9 +91,7 @@ namespace MotherDuckDB.MotherDuck
         /// });
         /// ```
         /// 
-        /// For dependencies known during planning, Pulumi reads this data source during
-        /// plan. Values that depend on pending resource changes can defer the read until
-        /// apply. See how to add a table to an existing database
+        /// For dependencies known during planning, Pulumi reads this function in the preview. Values that depend on pending resource changes can defer the read until the update. See how to add a table to an existing database
         /// using the `Name` it returns.
         /// 
         /// `HistoricalSnapshotRetention` preserves the server's interval text and may be
@@ -139,9 +135,7 @@ namespace MotherDuckDB.MotherDuck
         /// });
         /// ```
         /// 
-        /// For dependencies known during planning, Pulumi reads this data source during
-        /// plan. Values that depend on pending resource changes can defer the read until
-        /// apply. See how to add a table to an existing database
+        /// For dependencies known during planning, Pulumi reads this function in the preview. Values that depend on pending resource changes can defer the read until the update. See how to add a table to an existing database
         /// using the `Name` it returns.
         /// 
         /// `HistoricalSnapshotRetention` preserves the server's interval text and may be

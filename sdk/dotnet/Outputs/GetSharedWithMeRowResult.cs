@@ -31,9 +31,9 @@ namespace MotherDuckDB.MotherDuck.Outputs
         /// </summary>
         public readonly string Owner;
         /// <summary>
-        /// Always null. MotherDuck does not report the source database for received shares. Read it with the `motherduck.Share` data source and the share `Url`.
+        /// Always null. MotherDuck does not report the source database for received shares. Read it with the `getShare` function and the share `Url`.
         /// </summary>
-        [Obsolete(@"MotherDuck does not report the source database for received shares, so this attribute is always null. Use the motherduck.Share data source with the share url instead.")]
+        [Obsolete(@"MotherDuck does not report the source database for received shares, so this attribute is always null. Use the `getShare` function with the share url instead.")]
         public readonly string SourceDatabase;
         /// <summary>
         /// Share update mode.

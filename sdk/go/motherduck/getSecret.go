@@ -12,9 +12,9 @@ import (
 )
 
 // Look up a secret by name when another Pulumi root or operator owns it.
-// When the name is known at plan time, a missing or inaccessible secret fails
-// planning. An unknown name defers the lookup until apply. The data source returns
-// metadata only. Neither the secret value nor its parameters enter the data source state.
+// When the name is known in the preview, a missing or inaccessible secret fails
+// planning. An unknown name defers the lookup until the update. The function returns
+// metadata only. Neither the secret value nor its parameters enter the function state.
 //
 // The match ignores the case of ASCII letters, as MotherDuck does when it
 // resolves a secret name, so `MySecret` finds a secret stored as `mysecret`.

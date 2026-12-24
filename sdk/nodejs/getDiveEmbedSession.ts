@@ -12,7 +12,7 @@ import * as utilities from "./utilities";
  * Business plan or an active free trial, and `username` must be a service account
  * in the same organization that can read the Dive. Share the Dive with the service
  * account, or with a role it belongs to, before creating a session, for example
- * with motherduck_dive_grant. MotherDuck
+ * with `DiveGrant`. MotherDuck
  * returns a 403 error if the service account cannot read the Dive.
  *
  * ## Example Usage
@@ -55,7 +55,7 @@ export interface GetDiveEmbedSessionArgs {
      */
     diveId: string;
     /**
-     * Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with `jsonencode()`. The JSON encoding must be at most 64 KiB.
+     * Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with the JSON function of your language. The JSON encoding must be at most 64 KiB.
      */
     initialState?: string;
     /**
@@ -95,7 +95,7 @@ export interface GetDiveEmbedSessionResult {
      */
     readonly diveId: string;
     /**
-     * Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with `jsonencode()`. The JSON encoding must be at most 64 KiB.
+     * Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with the JSON function of your language. The JSON encoding must be at most 64 KiB.
      */
     readonly initialState?: string;
     /**
@@ -131,7 +131,7 @@ export interface GetDiveEmbedSessionResult {
  * Business plan or an active free trial, and `username` must be a service account
  * in the same organization that can read the Dive. Share the Dive with the service
  * account, or with a role it belongs to, before creating a session, for example
- * with motherduck_dive_grant. MotherDuck
+ * with `DiveGrant`. MotherDuck
  * returns a 403 error if the service account cannot read the Dive.
  *
  * ## Example Usage
@@ -174,7 +174,7 @@ export interface GetDiveEmbedSessionOutputArgs {
      */
     diveId: pulumi.Input<string>;
     /**
-     * Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with `jsonencode()`. The JSON encoding must be at most 64 KiB.
+     * Optional JSON object that seeds the embedded Dive's UI state. Each key is read by the matching `useDiveState` call in the Dive. Build it with the JSON function of your language. The JSON encoding must be at most 64 KiB.
      */
     initialState?: pulumi.Input<string | undefined>;
     /**

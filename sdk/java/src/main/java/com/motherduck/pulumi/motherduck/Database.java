@@ -98,7 +98,7 @@ import javax.annotation.Nullable;
  * `endpoint`.
  * 
  * To import an Iceberg database, add the full `iceberg` block to the
- * configuration before the first apply. The first apply after import runs
+ * configuration before the first update. The first update after import runs
  * `ALTER DATABASE` with the configured in-place options and adopts the identity
  * options without replacing the database, because MotherDuck cannot report
  * which catalog the database points to. Check that `endpoint`, `warehouse`,

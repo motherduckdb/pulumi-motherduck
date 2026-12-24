@@ -105,7 +105,7 @@ def get_databases(limit: Optional[_builtins.int] = None,
     """
     Reads MotherDuck database metadata from MD_INFORMATION_SCHEMA.DATABASES.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 
@@ -144,7 +144,7 @@ def get_databases_output(limit: pulumi.Input[Optional[Optional[_builtins.int]]] 
     """
     Reads MotherDuck database metadata from MD_INFORMATION_SCHEMA.DATABASES.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 

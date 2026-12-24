@@ -65,7 +65,7 @@ namespace MotherDuckDB.MotherDuck
     /// - To manage organization access here, omit `Access` from the Guide and set
     ///   `GranteeType = "organization"` on the grant. Omit `GranteeName`.
     /// 
-    /// Refresh reads motherduck_guide_grantees.
+    /// Refresh reads `getGuideGrantees`.
     /// Pulumi recreates a grant revoked outside Pulumi. Destroy revokes only
     /// this grant, including one that existed before import. Other grants and role
     /// memberships may still give the principal access.

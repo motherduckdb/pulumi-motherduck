@@ -29,7 +29,7 @@ namespace MotherDuckDB.MotherDuck
     /// characters, so a plan that would create or rename to one fails.
     /// 
     /// `Description` is sent only when MotherDuck creates the account. MotherDuck has
-    /// no API to read or change it, so the provider fails the plan when the configured
+    /// no API to read or change it, so the provider fails the preview when the configured
     /// description changes instead of replacing the account and deleting its data. A
     /// rename still replaces the account, and the new account gets the configured
     /// description. An imported account adopts the configured description once,
@@ -107,7 +107,7 @@ namespace MotherDuckDB.MotherDuck
     public partial class ServiceAccount : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails at plan time instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
+        /// Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails in the preview instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
@@ -166,7 +166,7 @@ namespace MotherDuckDB.MotherDuck
     public sealed class ServiceAccountArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails at plan time instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
+        /// Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails in the preview instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -186,7 +186,7 @@ namespace MotherDuckDB.MotherDuck
     public sealed class ServiceAccountState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails at plan time instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
+        /// Optional free-form notes on the account's purpose. Must be non-blank and 1-1000 characters. MotherDuck sets the description only when it creates the account and has no API to read or change it, so changing it after creation fails in the preview instead of replacing the account and deleting its data. Removing it from the configuration only clears it from state.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }

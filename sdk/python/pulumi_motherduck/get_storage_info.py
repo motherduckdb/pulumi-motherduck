@@ -120,7 +120,7 @@ def get_storage_info(database_name: Optional[_builtins.str] = None,
 
     Storage usage covers every database in the organization, so MotherDuck only
     returns it to organization admins. Configure the provider `token` (or
-    `MOTHERDUCK_TOKEN`) with an organization admin token for this data source. A
+    `MOTHERDUCK_TOKEN`) with an organization admin token for this function. A
     non-admin token fails the read with an organization admin permission error.
 
     By default each database has one row with its latest storage figures. Set
@@ -128,7 +128,7 @@ def get_storage_info(database_name: Optional[_builtins.str] = None,
     `STORAGE_INFO_HISTORY`, and use `limit` and `offset` to page through long
     histories. Byte counts are reported as decimal strings.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 
@@ -163,7 +163,7 @@ def get_storage_info_output(database_name: pulumi.Input[Optional[Optional[_built
 
     Storage usage covers every database in the organization, so MotherDuck only
     returns it to organization admins. Configure the provider `token` (or
-    `MOTHERDUCK_TOKEN`) with an organization admin token for this data source. A
+    `MOTHERDUCK_TOKEN`) with an organization admin token for this function. A
     non-admin token fails the read with an organization admin permission error.
 
     By default each database has one row with its latest storage figures. Set
@@ -171,7 +171,7 @@ def get_storage_info_output(database_name: pulumi.Input[Optional[Optional[_built
     `STORAGE_INFO_HISTORY`, and use `limit` and `offset` to page through long
     histories. Byte counts are reported as decimal strings.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 

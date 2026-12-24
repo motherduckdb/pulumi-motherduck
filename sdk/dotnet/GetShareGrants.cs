@@ -38,7 +38,7 @@ namespace MotherDuckDB.MotherDuck
         /// and follow nested roles separately. The listing does not revoke unmanaged grants
         /// or replace a review of effective access.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
         /// them. See authentication.
         /// 
@@ -60,8 +60,8 @@ namespace MotherDuckDB.MotherDuck
         /// });
         /// ```
         /// 
-        /// Pulumi normally reads this data source during plan. Unknown inputs or pending
-        /// dependencies defer the read until apply. When auditing grants created in the same
+        /// Pulumi normally reads this function in the preview. Unknown inputs or pending
+        /// dependencies defer the read until the update. When auditing grants created in the same
         /// configuration, add an explicit `DependsOn` for those grant resources so the
         /// listing runs after they change.
         /// 
@@ -112,7 +112,7 @@ namespace MotherDuckDB.MotherDuck
         /// and follow nested roles separately. The listing does not revoke unmanaged grants
         /// or replace a review of effective access.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
         /// them. See authentication.
         /// 
@@ -134,8 +134,8 @@ namespace MotherDuckDB.MotherDuck
         /// });
         /// ```
         /// 
-        /// Pulumi normally reads this data source during plan. Unknown inputs or pending
-        /// dependencies defer the read until apply. When auditing grants created in the same
+        /// Pulumi normally reads this function in the preview. Unknown inputs or pending
+        /// dependencies defer the read until the update. When auditing grants created in the same
         /// configuration, add an explicit `DependsOn` for those grant resources so the
         /// listing runs after they change.
         /// 
@@ -186,7 +186,7 @@ namespace MotherDuckDB.MotherDuck
         /// and follow nested roles separately. The listing does not revoke unmanaged grants
         /// or replace a review of effective access.
         /// 
-        /// This data source inspects existing objects without taking lifecycle ownership.
+        /// This function inspects existing objects without taking lifecycle ownership.
         /// Use it after the referenced objects exist and with credentials that can read
         /// them. See authentication.
         /// 
@@ -208,8 +208,8 @@ namespace MotherDuckDB.MotherDuck
         /// });
         /// ```
         /// 
-        /// Pulumi normally reads this data source during plan. Unknown inputs or pending
-        /// dependencies defer the read until apply. When auditing grants created in the same
+        /// Pulumi normally reads this function in the preview. Unknown inputs or pending
+        /// dependencies defer the read until the update. When auditing grants created in the same
         /// configuration, add an explicit `DependsOn` for those grant resources so the
         /// listing runs after they change.
         /// 

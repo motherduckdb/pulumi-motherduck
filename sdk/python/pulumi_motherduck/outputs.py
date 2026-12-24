@@ -351,7 +351,7 @@ class DiveRequiredResource(dict):
                  resource_type: Optional[_builtins.str] = None):
         """
         :param _builtins.str alias: Alias exposed to the Dive content.
-        :param _builtins.str url: MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `motherduck_share.url`. This value is sensitive.
+        :param _builtins.str url: MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `share.url`. This value is sensitive.
         :param _builtins.str resource_type: Kind of mounted resource reported by MotherDuck, `database` or `share`.
         """
         pulumi.set(__self__, "alias", alias)
@@ -371,7 +371,7 @@ class DiveRequiredResource(dict):
     @pulumi.getter
     def url(self) -> _builtins.str:
         """
-        MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `motherduck_share.url`. This value is sensitive.
+        MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `share.url`. This value is sensitive.
         """
         return pulumi.get(self, "url")
 
@@ -1162,7 +1162,7 @@ class GetDiveEmbedSessionRequiredResourceResult(dict):
                  url: _builtins.str,
                  alias: Optional[_builtins.str] = None):
         """
-        :param _builtins.str url: MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `motherduck_share.url`. Must be non-blank.
+        :param _builtins.str url: MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `share.url`. Must be non-blank.
         :param _builtins.str alias: Optional alias exposed to the Dive content for this resource.
         """
         pulumi.set(__self__, "url", url)
@@ -1173,7 +1173,7 @@ class GetDiveEmbedSessionRequiredResourceResult(dict):
     @pulumi.getter
     def url(self) -> _builtins.str:
         """
-        MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `motherduck_share.url`. Must be non-blank.
+        MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `share.url`. Must be non-blank.
         """
         return pulumi.get(self, "url")
 
@@ -3457,7 +3457,7 @@ class GetSharedWithMeRowResult(dict):
         :param _builtins.str created_ts: Share creation timestamp.
         :param _builtins.str name: Share name.
         :param _builtins.str owner: Share owner when exposed by MotherDuck.
-        :param _builtins.str source_database: Always null. MotherDuck does not report the source database for received shares. Read it with the `Share` data source and the share `url`.
+        :param _builtins.str source_database: Always null. MotherDuck does not report the source database for received shares. Read it with the `getShare` function and the share `url`.
         :param _builtins.str update_mode: Share update mode.
         :param _builtins.str updated_ts: Timestamp of the latest share update.
         :param _builtins.str url: Share URL. This is sensitive because unrestricted share URLs can grant access.
@@ -3507,10 +3507,10 @@ class GetSharedWithMeRowResult(dict):
 
     @_builtins.property
     @pulumi.getter(name="sourceDatabase")
-    @_utilities.deprecated("""MotherDuck does not report the source database for received shares, so this attribute is always null. Use the Share data source with the share url instead.""")
+    @_utilities.deprecated("""MotherDuck does not report the source database for received shares, so this attribute is always null. Use the `getShare` function with the share url instead.""")
     def source_database(self) -> _builtins.str:
         """
-        Always null. MotherDuck does not report the source database for received shares. Read it with the `Share` data source and the share `url`.
+        Always null. MotherDuck does not report the source database for received shares. Read it with the `getShare` function and the share `url`.
         """
         return pulumi.get(self, "source_database")
 

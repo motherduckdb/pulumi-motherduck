@@ -91,7 +91,7 @@ namespace MotherDuckDB.MotherDuck
     /// `Endpoint`.
     /// 
     /// To import an Iceberg database, add the full `Iceberg` block to the
-    /// configuration before the first apply. The first apply after import runs
+    /// configuration before the first update. The first update after import runs
     /// `ALTER DATABASE` with the configured in-place options and adopts the identity
     /// options without replacing the database, because MotherDuck cannot report
     /// which catalog the database points to. Check that `Endpoint`, `Warehouse`,

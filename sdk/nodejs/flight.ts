@@ -26,8 +26,8 @@ import * as utilities from "./utilities";
  *
  * ## Definition and execution
  *
- * `sourceCode` and `requirementsTxt` can read version-controlled files with
- * `file(...)`. `config` supplies string runtime configuration. Keep credentials
+ * `sourceCode` and `requirementsTxt` can read version-controlled files from the
+ * program. `config` supplies string runtime configuration. Keep credentials
  * out of those values and use the supported Flight secret mechanisms.
  *
  * Creating or updating the definition does not mean that a data load has run or
@@ -67,8 +67,7 @@ import * as utilities from "./utilities";
  * changes plans. An update that sets a size the new plan does not offer is
  * rejected.
  *
- * The provider cannot see the organization's plan, so these limits fail at apply
- * time, not at plan time.
+ * The provider cannot see the organization's plan, so these limits fail during the update, not in the preview.
  *
  * MotherDuck can disable a schedule automatically, for example after the
  * organization moves to a plan without scheduled runs. `scheduleStatus` then
@@ -83,7 +82,7 @@ import * as utilities from "./utilities";
  * `scheduleCron` both mean no schedule, and switching between them sends no
  * update to MotherDuck.
  *
- * The provider checks at plan and apply time that `name` is nonblank,
+ * The provider checks in the preview and during the update that `name` is nonblank,
  * that `sourceCode` is 1 to 204,800 bytes,
  * that `requirementsTxt` is at most 20,480 bytes, that `instanceType` is a
  * MotherDuck size name (`F4`, `F8`, `F16`, or `F32`, case-sensitive, although no
@@ -105,8 +104,8 @@ import * as utilities from "./utilities";
  *
  * Only the owner can run, update, or delete a new Flight. To let other users,
  * roles, or the whole organization start runs, grant `run` with
- * motherduck_flight_grant. Review who can run a Flight with
- * motherduck_flight_grantees.
+ * `FlightGrant`. Review who can run a Flight with
+ * `getFlightGrantees`.
  *
  * See resource scope.
  *

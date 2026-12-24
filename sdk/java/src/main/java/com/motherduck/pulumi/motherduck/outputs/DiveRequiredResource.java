@@ -23,7 +23,7 @@ public final class DiveRequiredResource {
      */
     private @Nullable String resourceType;
     /**
-     * @return MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `motherduck_share.url`. This value is sensitive.
+     * @return MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `share.url`. This value is sensitive.
      * 
      */
     private String url;
@@ -44,7 +44,7 @@ public final class DiveRequiredResource {
         return Optional.ofNullable(this.resourceType);
     }
     /**
-     * @return MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `motherduck_share.url`. This value is sensitive.
+     * @return MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `share.url`. This value is sensitive.
      * 
      */
     public String url() {

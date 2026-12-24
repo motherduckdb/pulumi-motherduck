@@ -33,7 +33,7 @@ namespace MotherDuckDB.MotherDuck
     /// MotherDuck creates private Dives by default. Service accounts that
     /// embed a Dive also need a `read` grant. Manage the grants with
     /// motherduck.DiveGrant and review them with
-    /// motherduck_dive_grantees.
+    /// `getDiveGrantees`.
     /// 
     /// Import by Dive UUID. Refresh and import read `ApiVersion` and the mounted
     /// `RequiredResources` of the current Dive version from `MD_GET_DIVE`, so a mount
@@ -47,7 +47,7 @@ namespace MotherDuckDB.MotherDuck
     /// 
     /// Each `RequiredResources` URL must start with `md:`. Mount a database as
     /// `md:&lt;database&gt;` or a share with its share URL, for example from
-    /// `motherduck_share.url`. Refresh reports each mount's `ResourceType`, either
+    /// `share.url`. Refresh reports each mount's `ResourceType`, either
     /// `Database` or `Share`.
     /// 
     /// `VersionDescription` describes the Dive version that Pulumi writes.
@@ -56,20 +56,20 @@ namespace MotherDuckDB.MotherDuck
     /// sends the current `ApiVersion` so MotherDuck does not move the Dive to its
     /// default API version. `MD_CREATE_DIVE` cannot set it, so setting it at creation
     /// writes version 2 right after the Dive is created. If that second write fails,
-    /// the apply keeps the new Dive with a warning instead of tainting it, and the
-    /// next plan retries the write in place. When `VersionDescription` is omitted, a content change writes a version
+    /// the update keeps the new Dive with a warning instead of failing, and the
+    /// next update retries the write in place. When `VersionDescription` is omitted, a content change writes a version
     /// without a description.
     /// `VersionCreatedAt` and `OwnerId` are read from `MD_GET_DIVE`.
     /// 
     /// MotherDuck ignores an empty `Description` in a metadata update, so an existing
     /// description cannot be cleared in place. Setting it to `""` or removing it fails
-    /// the apply. Set a new non-empty description instead, or replace the Dive if it
+    /// the update. Set a new non-empty description instead, or replace the Dive if it
     /// must have none. Setting `endorsed` status requires the appropriate
     /// organization-admin permission. MotherDuck sets the status of a new Dive after
-    /// creating it. If MotherDuck rejects that status, the apply keeps the new Dive
-    /// with a warning instead of tainting it, and the next plan retries the status in
+    /// creating it. If MotherDuck rejects that status, the update keeps the new Dive
+    /// with a warning instead of failing, and the next update retries the status in
     /// place.
-    /// When an update writes new content and the status change then fails, the apply
+    /// When an update writes new content and the status change then fails, the update
     /// fails. The next update writes the content and the status again.
     /// 
     /// Destroy deletes the Dive. To change deployment tools without deleting it,
@@ -180,7 +180,7 @@ namespace MotherDuckDB.MotherDuck
         public Output<ImmutableArray<Outputs.DiveRequiredResource>> RequiredResources { get; private set; } = null!;
 
         /// <summary>
-        /// Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the apply keeps the Dive with a warning and the next plan retries the status in place. Removing a configured value keeps the last applied status.
+        /// Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the update keeps the Dive with a warning and the next update retries the status in place. Removing a configured value keeps the last applied status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -313,7 +313,7 @@ namespace MotherDuckDB.MotherDuck
         }
 
         /// <summary>
-        /// Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the apply keeps the Dive with a warning and the next plan retries the status in place. Removing a configured value keeps the last applied status.
+        /// Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the update keeps the Dive with a warning and the next update retries the status in place. Removing a configured value keeps the last applied status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -397,7 +397,7 @@ namespace MotherDuckDB.MotherDuck
         }
 
         /// <summary>
-        /// Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the apply keeps the Dive with a warning and the next plan retries the status in place. Removing a configured value keeps the last applied status.
+        /// Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the update keeps the Dive with a warning and the next update retries the status in place. Removing a configured value keeps the last applied status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

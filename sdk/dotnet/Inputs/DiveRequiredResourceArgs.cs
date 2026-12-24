@@ -29,7 +29,7 @@ namespace MotherDuckDB.MotherDuck.Inputs
         private Input<string>? _url;
 
         /// <summary>
-        /// MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `motherduck_share.url`. This value is sensitive.
+        /// MotherDuck URL of the database or share to mount into the Dive. It must start with `md:`, for example `md:analytics` for a database or a share URL from `share.url`. This value is sensitive.
         /// </summary>
         public Input<string>? Url
         {

@@ -19,7 +19,7 @@ namespace MotherDuckDB.MotherDuck.Outputs
         /// </summary>
         public readonly string? Alias;
         /// <summary>
-        /// MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `motherduck_share.url`. Must be non-blank.
+        /// MotherDuck share URL the Dive renders against. This value is sensitive and can be sourced from `share.url`. Must be non-blank.
         /// </summary>
         public readonly string Url;
 

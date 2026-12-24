@@ -36,7 +36,7 @@ class DiveArgs:
         :param pulumi.Input[_builtins.int] api_version: Dive API version passed to MotherDuck when creating or updating content. Omit this to use the MotherDuck default when content or mounts change. A write that changes only `version_description` sends the current API version. Refresh and import read the current version's API version from `MD_GET_DIVE`.
         :param pulumi.Input[_builtins.str] description: Optional Dive description. MotherDuck ignores an empty description in a metadata update, so an existing description cannot be cleared in place. Setting an existing description to an empty string or removing it is rejected. Replace the Dive to remove its description.
         :param pulumi.Input[Sequence[pulumi.Input['DiveRequiredResourceArgs']]] required_resources: Optional databases or shares to mount into the Dive. Refresh and import read the current version's mounted resources from `MD_GET_DIVE`, so a mount changed outside Pulumi plans an update. MotherDuck stores a share URL under the share's name. A configured URL that names the same share token keeps its spelling in state.
-        :param pulumi.Input[_builtins.str] status: Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the apply keeps the Dive with a warning and the next plan retries the status in place. Removing a configured value keeps the last applied status.
+        :param pulumi.Input[_builtins.str] status: Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the update keeps the Dive with a warning and the next update retries the status in place. Removing a configured value keeps the last applied status.
         :param pulumi.Input[_builtins.str] version_description: Description of the Dive version written by this configuration, sent as `description` to `MD_UPDATE_DIVE_CONTENT`. MotherDuck stores it on a version, so changing it writes a new Dive version with the same content. `MD_CREATE_DIVE` cannot set it, so setting it at creation writes a second version right away. Refresh and import read the current version's description from `MD_GET_DIVE`. When omitted, a content change writes a version without a description.
         """
         pulumi.set(__self__, "content", content)
@@ -116,7 +116,7 @@ class DiveArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the apply keeps the Dive with a warning and the next plan retries the status in place. Removing a configured value keeps the last applied status.
+        Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the update keeps the Dive with a warning and the next update retries the status in place. Removing a configured value keeps the last applied status.
         """
         return pulumi.get(self, "status")
 
@@ -167,7 +167,7 @@ class _DiveState:
         :param pulumi.Input[_builtins.str] owner_id: User UUID of the Dive owner reported by MotherDuck.
         :param pulumi.Input[_builtins.str] owner_name: MotherDuck owner name for the Dive.
         :param pulumi.Input[Sequence[pulumi.Input['DiveRequiredResourceArgs']]] required_resources: Optional databases or shares to mount into the Dive. Refresh and import read the current version's mounted resources from `MD_GET_DIVE`, so a mount changed outside Pulumi plans an update. MotherDuck stores a share URL under the share's name. A configured URL that names the same share token keeps its spelling in state.
-        :param pulumi.Input[_builtins.str] status: Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the apply keeps the Dive with a warning and the next plan retries the status in place. Removing a configured value keeps the last applied status.
+        :param pulumi.Input[_builtins.str] status: Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the update keeps the Dive with a warning and the next update retries the status in place. Removing a configured value keeps the last applied status.
         :param pulumi.Input[_builtins.int] status_applies_to_version: Dive version reviewed when the status was last explicitly set.
         :param pulumi.Input[_builtins.str] status_changed_at: Timestamp when the Dive status was last explicitly set.
         :param pulumi.Input[_builtins.str] status_set_by: User UUID that last explicitly set the Dive status.
@@ -309,7 +309,7 @@ class _DiveState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the apply keeps the Dive with a warning and the next plan retries the status in place. Removing a configured value keeps the last applied status.
+        Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the update keeps the Dive with a warning and the next update retries the status in place. Removing a configured value keeps the last applied status.
         """
         return pulumi.get(self, "status")
 
@@ -439,7 +439,7 @@ class Dive(pulumi.CustomResource):
         MotherDuck creates private Dives by default. Service accounts that
         embed a Dive also need a `read` grant. Manage the grants with
         DiveGrant and review them with
-        motherduck_dive_grantees.
+        `getDiveGrantees`.
 
         Import by Dive UUID. Refresh and import read `api_version` and the mounted
         `required_resources` of the current Dive version from `MD_GET_DIVE`, so a mount
@@ -453,7 +453,7 @@ class Dive(pulumi.CustomResource):
 
         Each `required_resources` URL must start with `md:`. Mount a database as
         `md:<database>` or a share with its share URL, for example from
-        `motherduck_share.url`. Refresh reports each mount's `resource_type`, either
+        `share.url`. Refresh reports each mount's `resource_type`, either
         `database` or `share`.
 
         `version_description` describes the Dive version that Pulumi writes.
@@ -462,20 +462,20 @@ class Dive(pulumi.CustomResource):
         sends the current `api_version` so MotherDuck does not move the Dive to its
         default API version. `MD_CREATE_DIVE` cannot set it, so setting it at creation
         writes version 2 right after the Dive is created. If that second write fails,
-        the apply keeps the new Dive with a warning instead of tainting it, and the
-        next plan retries the write in place. When `version_description` is omitted, a content change writes a version
+        the update keeps the new Dive with a warning instead of failing, and the
+        next update retries the write in place. When `version_description` is omitted, a content change writes a version
         without a description.
         `version_created_at` and `owner_id` are read from `MD_GET_DIVE`.
 
         MotherDuck ignores an empty `description` in a metadata update, so an existing
         description cannot be cleared in place. Setting it to `""` or removing it fails
-        the apply. Set a new non-empty description instead, or replace the Dive if it
+        the update. Set a new non-empty description instead, or replace the Dive if it
         must have none. Setting `endorsed` status requires the appropriate
         organization-admin permission. MotherDuck sets the status of a new Dive after
-        creating it. If MotherDuck rejects that status, the apply keeps the new Dive
-        with a warning instead of tainting it, and the next plan retries the status in
+        creating it. If MotherDuck rejects that status, the update keeps the new Dive
+        with a warning instead of failing, and the next update retries the status in
         place.
-        When an update writes new content and the status change then fails, the apply
+        When an update writes new content and the status change then fails, the update
         fails. The next update writes the content and the status again.
 
         Destroy deletes the Dive. To change deployment tools without deleting it,
@@ -522,7 +522,7 @@ class Dive(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] content: Dive content source sent to MotherDuck.
         :param pulumi.Input[_builtins.str] description: Optional Dive description. MotherDuck ignores an empty description in a metadata update, so an existing description cannot be cleared in place. Setting an existing description to an empty string or removing it is rejected. Replace the Dive to remove its description.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DiveRequiredResourceArgs', 'DiveRequiredResourceArgsDict', 'outputs.DiveRequiredResource']]]] required_resources: Optional databases or shares to mount into the Dive. Refresh and import read the current version's mounted resources from `MD_GET_DIVE`, so a mount changed outside Pulumi plans an update. MotherDuck stores a share URL under the share's name. A configured URL that names the same share token keeps its spelling in state.
-        :param pulumi.Input[_builtins.str] status: Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the apply keeps the Dive with a warning and the next plan retries the status in place. Removing a configured value keeps the last applied status.
+        :param pulumi.Input[_builtins.str] status: Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the update keeps the Dive with a warning and the next update retries the status in place. Removing a configured value keeps the last applied status.
         :param pulumi.Input[_builtins.str] title: Visible Dive title.
         :param pulumi.Input[_builtins.str] version_description: Description of the Dive version written by this configuration, sent as `description` to `MD_UPDATE_DIVE_CONTENT`. MotherDuck stores it on a version, so changing it writes a new Dive version with the same content. `MD_CREATE_DIVE` cannot set it, so setting it at creation writes a second version right away. Refresh and import read the current version's description from `MD_GET_DIVE`. When omitted, a content change writes a version without a description.
         """
@@ -555,7 +555,7 @@ class Dive(pulumi.CustomResource):
         MotherDuck creates private Dives by default. Service accounts that
         embed a Dive also need a `read` grant. Manage the grants with
         DiveGrant and review them with
-        motherduck_dive_grantees.
+        `getDiveGrantees`.
 
         Import by Dive UUID. Refresh and import read `api_version` and the mounted
         `required_resources` of the current Dive version from `MD_GET_DIVE`, so a mount
@@ -569,7 +569,7 @@ class Dive(pulumi.CustomResource):
 
         Each `required_resources` URL must start with `md:`. Mount a database as
         `md:<database>` or a share with its share URL, for example from
-        `motherduck_share.url`. Refresh reports each mount's `resource_type`, either
+        `share.url`. Refresh reports each mount's `resource_type`, either
         `database` or `share`.
 
         `version_description` describes the Dive version that Pulumi writes.
@@ -578,20 +578,20 @@ class Dive(pulumi.CustomResource):
         sends the current `api_version` so MotherDuck does not move the Dive to its
         default API version. `MD_CREATE_DIVE` cannot set it, so setting it at creation
         writes version 2 right after the Dive is created. If that second write fails,
-        the apply keeps the new Dive with a warning instead of tainting it, and the
-        next plan retries the write in place. When `version_description` is omitted, a content change writes a version
+        the update keeps the new Dive with a warning instead of failing, and the
+        next update retries the write in place. When `version_description` is omitted, a content change writes a version
         without a description.
         `version_created_at` and `owner_id` are read from `MD_GET_DIVE`.
 
         MotherDuck ignores an empty `description` in a metadata update, so an existing
         description cannot be cleared in place. Setting it to `""` or removing it fails
-        the apply. Set a new non-empty description instead, or replace the Dive if it
+        the update. Set a new non-empty description instead, or replace the Dive if it
         must have none. Setting `endorsed` status requires the appropriate
         organization-admin permission. MotherDuck sets the status of a new Dive after
-        creating it. If MotherDuck rejects that status, the apply keeps the new Dive
-        with a warning instead of tainting it, and the next plan retries the status in
+        creating it. If MotherDuck rejects that status, the update keeps the new Dive
+        with a warning instead of failing, and the next update retries the status in
         place.
-        When an update writes new content and the status change then fails, the apply
+        When an update writes new content and the status change then fails, the update
         fails. The next update writes the content and the status again.
 
         Destroy deletes the Dive. To change deployment tools without deleting it,
@@ -726,7 +726,7 @@ class Dive(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] owner_id: User UUID of the Dive owner reported by MotherDuck.
         :param pulumi.Input[_builtins.str] owner_name: MotherDuck owner name for the Dive.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DiveRequiredResourceArgs', 'DiveRequiredResourceArgsDict', 'outputs.DiveRequiredResource']]]] required_resources: Optional databases or shares to mount into the Dive. Refresh and import read the current version's mounted resources from `MD_GET_DIVE`, so a mount changed outside Pulumi plans an update. MotherDuck stores a share URL under the share's name. A configured URL that names the same share token keeps its spelling in state.
-        :param pulumi.Input[_builtins.str] status: Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the apply keeps the Dive with a warning and the next plan retries the status in place. Removing a configured value keeps the last applied status.
+        :param pulumi.Input[_builtins.str] status: Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the update keeps the Dive with a warning and the next update retries the status in place. Removing a configured value keeps the last applied status.
         :param pulumi.Input[_builtins.int] status_applies_to_version: Dive version reviewed when the status was last explicitly set.
         :param pulumi.Input[_builtins.str] status_changed_at: Timestamp when the Dive status was last explicitly set.
         :param pulumi.Input[_builtins.str] status_set_by: User UUID that last explicitly set the Dive status.
@@ -863,7 +863,7 @@ class Dive(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the apply keeps the Dive with a warning and the next plan retries the status in place. Removing a configured value keeps the last applied status.
+        Dive governance status. New Dives default to `draft`. Owners can set `draft`, `ready`, or `archived`, while `endorsed` requires organization-admin permission. If MotherDuck rejects the status of a new Dive, the update keeps the Dive with a warning and the next update retries the status in place. Removing a configured value keeps the last applied status.
         """
         return pulumi.get(self, "status")
 

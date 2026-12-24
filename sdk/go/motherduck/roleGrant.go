@@ -109,7 +109,7 @@ import (
 // ## Lifecycle
 //
 // This resource owns one **direct** grant. Inherited membership alone does not
-// satisfy it. If the direct grant is revoked outside Pulumi, the next apply
+// satisfy it. If the direct grant is revoked outside Pulumi, the next update
 // restores it. Destroy revokes that grant without deleting either role or principal.
 // Permissions received through other grants remain in effect.
 //

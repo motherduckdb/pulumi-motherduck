@@ -87,9 +87,9 @@ def get_dive_grantees(dive_id: Optional[_builtins.str] = None,
     the read fails. MotherDuck returns
     grantee names for the Dive owner and organization admins. Other
     readers may see grants without grantee names. To manage the
-    grants, use motherduck_dive_grant.
+    grants, use `DiveGrant`.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it with credentials that can read them. See
     authentication.
 
@@ -129,9 +129,9 @@ def get_dive_grantees_output(dive_id: pulumi.Input[Optional[_builtins.str]] = No
     the read fails. MotherDuck returns
     grantee names for the Dive owner and organization admins. Other
     readers may see grants without grantee names. To manage the
-    grants, use motherduck_dive_grant.
+    grants, use `DiveGrant`.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it with credentials that can read them. See
     authentication.
 

@@ -12,7 +12,7 @@ import * as utilities from "./utilities";
  * Use a SQL token with query history access on a Business plan. Usage can arrive
  * after the run finishes. An organization without published usage can return
  * zero rows. For failures and in-progress runs, use
- * motherduck_flight_runs.
+ * `getFlightRuns`.
  *
  * Set `startTime` and `endTime` to bound the number of rows saved in state.
  * A run counts in the window where it finished, including the lower bound and
@@ -109,7 +109,7 @@ export interface GetFlightUsageResult {
  * Use a SQL token with query history access on a Business plan. Usage can arrive
  * after the run finishes. An organization without published usage can return
  * zero rows. For failures and in-progress runs, use
- * motherduck_flight_runs.
+ * `getFlightRuns`.
  *
  * Set `startTime` and `endTime` to bound the number of rows saved in state.
  * A run counts in the window where it finished, including the lower bound and

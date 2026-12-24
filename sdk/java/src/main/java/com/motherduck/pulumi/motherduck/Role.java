@@ -25,7 +25,7 @@ import javax.annotation.Nullable;
  * | --- | --- |
  * | Preset `admin`, `builder`, or `explorer` | Reference its name in `motherduck.RoleGrant`. Do not create or import it as `motherduck.Role` |
  * | Existing custom role, managed elsewhere | Reference its name in `motherduck.RoleGrant`. Pulumi owns only that grant |
- * | Existing custom role that Pulumi should own | Declare `motherduck.Role` and import it before applying |
+ * | Existing custom role that Pulumi should own | Declare `motherduck.Role` and import it before updating |
  * | New custom role | Declare `motherduck.Role`, then reference its `.name` from grants |
  * 
  * A new custom role has no platform privileges until it inherits from a preset or
@@ -89,7 +89,7 @@ import javax.annotation.Nullable;
  * ```
  * 
  * Import transfers lifecycle ownership to Pulumi. Removing the imported role
- * resource from configuration will drop the role on apply. If you only want to
+ * resource from configuration will drop the role in the next update. If you only want to
  * assign an existing role, use a grant with its name instead.
  * 
  */

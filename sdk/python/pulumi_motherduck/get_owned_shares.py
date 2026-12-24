@@ -105,7 +105,7 @@ def get_owned_shares(limit: Optional[_builtins.int] = None,
     """
     Reads metadata for shares owned by the current MotherDuck account.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 
@@ -143,7 +143,7 @@ def get_owned_shares_output(limit: pulumi.Input[Optional[Optional[_builtins.int]
     """
     Reads metadata for shares owned by the current MotherDuck account.
 
-    This data source inspects existing objects without taking lifecycle ownership.
+    This function inspects existing objects without taking lifecycle ownership.
     Use it after the referenced objects exist and with credentials that can read
     them. See authentication.
 

@@ -18,7 +18,7 @@ import * as utilities from "./utilities";
  * MotherDuck records one row per agent run. Set `startTime` and `endTime` to
  * read a bounded window, and use `limit` and `offset` to page through it. Both
  * bounds must be RFC 3339 timestamps with a time zone offset, such as
- * `2026-11-01T00:00:00Z`. The data source returns runs that finished at or after `startTime` and before
+ * `2026-11-01T00:00:00Z`. The function returns runs that finished at or after `startTime` and before
  * `endTime`. AI units are reported as a decimal string. Use `tonumber()` to sum
  * them.
  *
@@ -30,12 +30,12 @@ import * as utilities from "./utilities";
  * The current MotherDuck client reports `startTime` and `endTime` and no longer
  * reports `runFinishedTs`.
  *
- * This data source requires a MotherDuck client that exposes `md_agent_usage`.
+ * This function requires a MotherDuck client that exposes `md_agent_usage`.
  * When the connected client does not, the read fails with a
  * `MotherDuck SQL function unavailable` error instead of returning no rows.
- * For Duckling compute usage, see motherduck_compute_usage.
+ * For Duckling compute usage, see `getComputeUsage`.
  *
- * This data source inspects existing objects without taking lifecycle ownership.
+ * This function inspects existing objects without taking lifecycle ownership.
  * Use it with credentials that can read them. See
  * authentication.
  */
@@ -122,7 +122,7 @@ export interface GetAgentUsageResult {
  * MotherDuck records one row per agent run. Set `startTime` and `endTime` to
  * read a bounded window, and use `limit` and `offset` to page through it. Both
  * bounds must be RFC 3339 timestamps with a time zone offset, such as
- * `2026-11-01T00:00:00Z`. The data source returns runs that finished at or after `startTime` and before
+ * `2026-11-01T00:00:00Z`. The function returns runs that finished at or after `startTime` and before
  * `endTime`. AI units are reported as a decimal string. Use `tonumber()` to sum
  * them.
  *
@@ -134,12 +134,12 @@ export interface GetAgentUsageResult {
  * The current MotherDuck client reports `startTime` and `endTime` and no longer
  * reports `runFinishedTs`.
  *
- * This data source requires a MotherDuck client that exposes `md_agent_usage`.
+ * This function requires a MotherDuck client that exposes `md_agent_usage`.
  * When the connected client does not, the read fails with a
  * `MotherDuck SQL function unavailable` error instead of returning no rows.
- * For Duckling compute usage, see motherduck_compute_usage.
+ * For Duckling compute usage, see `getComputeUsage`.
  *
- * This data source inspects existing objects without taking lifecycle ownership.
+ * This function inspects existing objects without taking lifecycle ownership.
  * Use it with credentials that can read them. See
  * authentication.
  */

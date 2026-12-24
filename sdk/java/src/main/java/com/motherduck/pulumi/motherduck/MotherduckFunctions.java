@@ -137,7 +137,7 @@ public final class MotherduckFunctions {
     /**
      * Reads preview active account and active Duckling metadata from the MotherDuck REST API.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -178,7 +178,7 @@ public final class MotherduckFunctions {
     /**
      * Reads preview active account and active Duckling metadata from the MotherDuck REST API.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -219,7 +219,7 @@ public final class MotherduckFunctions {
     /**
      * Reads preview active account and active Duckling metadata from the MotherDuck REST API.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -260,7 +260,7 @@ public final class MotherduckFunctions {
     /**
      * Reads preview active account and active Duckling metadata from the MotherDuck REST API.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -301,7 +301,7 @@ public final class MotherduckFunctions {
     /**
      * Reads preview active account and active Duckling metadata from the MotherDuck REST API.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -342,7 +342,7 @@ public final class MotherduckFunctions {
     /**
      * Reads preview active account and active Duckling metadata from the MotherDuck REST API.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -383,7 +383,7 @@ public final class MotherduckFunctions {
     /**
      * Reads preview active account and active Duckling metadata from the MotherDuck REST API.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -433,7 +433,7 @@ public final class MotherduckFunctions {
      * MotherDuck records one row per agent run. Set `startTime` and `endTime` to
      * read a bounded window, and use `limit` and `offset` to page through it. Both
      * bounds must be RFC 3339 timestamps with a time zone offset, such as
-     * `2026-11-01T00:00:00Z`. The data source returns runs that finished at or after `startTime` and before
+     * `2026-11-01T00:00:00Z`. The function returns runs that finished at or after `startTime` and before
      * `endTime`. AI units are reported as a decimal string. Use `tonumber()` to sum
      * them.
      * 
@@ -445,12 +445,12 @@ public final class MotherduckFunctions {
      * The current MotherDuck client reports `startTime` and `endTime` and no longer
      * reports `runFinishedTs`.
      * 
-     * This data source requires a MotherDuck client that exposes `md_agent_usage`.
+     * This function requires a MotherDuck client that exposes `md_agent_usage`.
      * When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
-     * For Duckling compute usage, see motherduck_compute_usage.
+     * For Duckling compute usage, see `getComputeUsage`.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
@@ -470,7 +470,7 @@ public final class MotherduckFunctions {
      * MotherDuck records one row per agent run. Set `startTime` and `endTime` to
      * read a bounded window, and use `limit` and `offset` to page through it. Both
      * bounds must be RFC 3339 timestamps with a time zone offset, such as
-     * `2026-11-01T00:00:00Z`. The data source returns runs that finished at or after `startTime` and before
+     * `2026-11-01T00:00:00Z`. The function returns runs that finished at or after `startTime` and before
      * `endTime`. AI units are reported as a decimal string. Use `tonumber()` to sum
      * them.
      * 
@@ -482,12 +482,12 @@ public final class MotherduckFunctions {
      * The current MotherDuck client reports `startTime` and `endTime` and no longer
      * reports `runFinishedTs`.
      * 
-     * This data source requires a MotherDuck client that exposes `md_agent_usage`.
+     * This function requires a MotherDuck client that exposes `md_agent_usage`.
      * When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
-     * For Duckling compute usage, see motherduck_compute_usage.
+     * For Duckling compute usage, see `getComputeUsage`.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
@@ -507,7 +507,7 @@ public final class MotherduckFunctions {
      * MotherDuck records one row per agent run. Set `startTime` and `endTime` to
      * read a bounded window, and use `limit` and `offset` to page through it. Both
      * bounds must be RFC 3339 timestamps with a time zone offset, such as
-     * `2026-11-01T00:00:00Z`. The data source returns runs that finished at or after `startTime` and before
+     * `2026-11-01T00:00:00Z`. The function returns runs that finished at or after `startTime` and before
      * `endTime`. AI units are reported as a decimal string. Use `tonumber()` to sum
      * them.
      * 
@@ -519,12 +519,12 @@ public final class MotherduckFunctions {
      * The current MotherDuck client reports `startTime` and `endTime` and no longer
      * reports `runFinishedTs`.
      * 
-     * This data source requires a MotherDuck client that exposes `md_agent_usage`.
+     * This function requires a MotherDuck client that exposes `md_agent_usage`.
      * When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
-     * For Duckling compute usage, see motherduck_compute_usage.
+     * For Duckling compute usage, see `getComputeUsage`.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
@@ -544,7 +544,7 @@ public final class MotherduckFunctions {
      * MotherDuck records one row per agent run. Set `startTime` and `endTime` to
      * read a bounded window, and use `limit` and `offset` to page through it. Both
      * bounds must be RFC 3339 timestamps with a time zone offset, such as
-     * `2026-11-01T00:00:00Z`. The data source returns runs that finished at or after `startTime` and before
+     * `2026-11-01T00:00:00Z`. The function returns runs that finished at or after `startTime` and before
      * `endTime`. AI units are reported as a decimal string. Use `tonumber()` to sum
      * them.
      * 
@@ -556,12 +556,12 @@ public final class MotherduckFunctions {
      * The current MotherDuck client reports `startTime` and `endTime` and no longer
      * reports `runFinishedTs`.
      * 
-     * This data source requires a MotherDuck client that exposes `md_agent_usage`.
+     * This function requires a MotherDuck client that exposes `md_agent_usage`.
      * When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
-     * For Duckling compute usage, see motherduck_compute_usage.
+     * For Duckling compute usage, see `getComputeUsage`.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
@@ -581,7 +581,7 @@ public final class MotherduckFunctions {
      * MotherDuck records one row per agent run. Set `startTime` and `endTime` to
      * read a bounded window, and use `limit` and `offset` to page through it. Both
      * bounds must be RFC 3339 timestamps with a time zone offset, such as
-     * `2026-11-01T00:00:00Z`. The data source returns runs that finished at or after `startTime` and before
+     * `2026-11-01T00:00:00Z`. The function returns runs that finished at or after `startTime` and before
      * `endTime`. AI units are reported as a decimal string. Use `tonumber()` to sum
      * them.
      * 
@@ -593,12 +593,12 @@ public final class MotherduckFunctions {
      * The current MotherDuck client reports `startTime` and `endTime` and no longer
      * reports `runFinishedTs`.
      * 
-     * This data source requires a MotherDuck client that exposes `md_agent_usage`.
+     * This function requires a MotherDuck client that exposes `md_agent_usage`.
      * When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
-     * For Duckling compute usage, see motherduck_compute_usage.
+     * For Duckling compute usage, see `getComputeUsage`.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
@@ -618,7 +618,7 @@ public final class MotherduckFunctions {
      * MotherDuck records one row per agent run. Set `startTime` and `endTime` to
      * read a bounded window, and use `limit` and `offset` to page through it. Both
      * bounds must be RFC 3339 timestamps with a time zone offset, such as
-     * `2026-11-01T00:00:00Z`. The data source returns runs that finished at or after `startTime` and before
+     * `2026-11-01T00:00:00Z`. The function returns runs that finished at or after `startTime` and before
      * `endTime`. AI units are reported as a decimal string. Use `tonumber()` to sum
      * them.
      * 
@@ -630,12 +630,12 @@ public final class MotherduckFunctions {
      * The current MotherDuck client reports `startTime` and `endTime` and no longer
      * reports `runFinishedTs`.
      * 
-     * This data source requires a MotherDuck client that exposes `md_agent_usage`.
+     * This function requires a MotherDuck client that exposes `md_agent_usage`.
      * When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
-     * For Duckling compute usage, see motherduck_compute_usage.
+     * For Duckling compute usage, see `getComputeUsage`.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
@@ -655,7 +655,7 @@ public final class MotherduckFunctions {
      * MotherDuck records one row per agent run. Set `startTime` and `endTime` to
      * read a bounded window, and use `limit` and `offset` to page through it. Both
      * bounds must be RFC 3339 timestamps with a time zone offset, such as
-     * `2026-11-01T00:00:00Z`. The data source returns runs that finished at or after `startTime` and before
+     * `2026-11-01T00:00:00Z`. The function returns runs that finished at or after `startTime` and before
      * `endTime`. AI units are reported as a decimal string. Use `tonumber()` to sum
      * them.
      * 
@@ -667,12 +667,12 @@ public final class MotherduckFunctions {
      * The current MotherDuck client reports `startTime` and `endTime` and no longer
      * reports `runFinishedTs`.
      * 
-     * This data source requires a MotherDuck client that exposes `md_agent_usage`.
+     * This function requires a MotherDuck client that exposes `md_agent_usage`.
      * When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
-     * For Duckling compute usage, see motherduck_compute_usage.
+     * For Duckling compute usage, see `getComputeUsage`.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
@@ -683,7 +683,7 @@ public final class MotherduckFunctions {
     /**
      * Reads databases attached to the current MotherDuck SQL session. Rows are sorted by alias and name.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -724,7 +724,7 @@ public final class MotherduckFunctions {
     /**
      * Reads databases attached to the current MotherDuck SQL session. Rows are sorted by alias and name.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -765,7 +765,7 @@ public final class MotherduckFunctions {
     /**
      * Reads databases attached to the current MotherDuck SQL session. Rows are sorted by alias and name.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -806,7 +806,7 @@ public final class MotherduckFunctions {
     /**
      * Reads databases attached to the current MotherDuck SQL session. Rows are sorted by alias and name.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -847,7 +847,7 @@ public final class MotherduckFunctions {
     /**
      * Reads databases attached to the current MotherDuck SQL session. Rows are sorted by alias and name.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -888,7 +888,7 @@ public final class MotherduckFunctions {
     /**
      * Reads databases attached to the current MotherDuck SQL session. Rows are sorted by alias and name.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -929,7 +929,7 @@ public final class MotherduckFunctions {
     /**
      * Reads databases attached to the current MotherDuck SQL session. Rows are sorted by alias and name.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -970,7 +970,7 @@ public final class MotherduckFunctions {
     /**
      * Lists object-storage buckets accessible through a MotherDuck secret. Rows are sorted by bucket name. Set `limit` and `offset` to page through large listings. Paging follows bucket name order, so pages are stable. Paging reads the full bucket listing, because MotherDuck filters buckets by the secret scope after listing them and cannot stop the listing early.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -1014,7 +1014,7 @@ public final class MotherduckFunctions {
     /**
      * Lists object-storage buckets accessible through a MotherDuck secret. Rows are sorted by bucket name. Set `limit` and `offset` to page through large listings. Paging follows bucket name order, so pages are stable. Paging reads the full bucket listing, because MotherDuck filters buckets by the secret scope after listing them and cannot stop the listing early.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -1058,7 +1058,7 @@ public final class MotherduckFunctions {
     /**
      * Lists object-storage buckets accessible through a MotherDuck secret. Rows are sorted by bucket name. Set `limit` and `offset` to page through large listings. Paging follows bucket name order, so pages are stable. Paging reads the full bucket listing, because MotherDuck filters buckets by the secret scope after listing them and cannot stop the listing early.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -1102,7 +1102,7 @@ public final class MotherduckFunctions {
     /**
      * Lists object-storage buckets accessible through a MotherDuck secret. Rows are sorted by bucket name. Set `limit` and `offset` to page through large listings. Paging follows bucket name order, so pages are stable. Paging reads the full bucket listing, because MotherDuck filters buckets by the secret scope after listing them and cannot stop the listing early.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -1146,7 +1146,7 @@ public final class MotherduckFunctions {
     /**
      * Lists object-storage buckets accessible through a MotherDuck secret. Rows are sorted by bucket name. Set `limit` and `offset` to page through large listings. Paging follows bucket name order, so pages are stable. Paging reads the full bucket listing, because MotherDuck filters buckets by the secret scope after listing them and cannot stop the listing early.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -1202,15 +1202,15 @@ public final class MotherduckFunctions {
      * timestamps with a time zone offset, such as `2026-11-01T00:00:00Z`. MotherDuck
      * reports uptime as a decimal string. Use `tonumber()` to sum it.
      * 
-     * This data source requires a MotherDuck client that exposes
+     * This function requires a MotherDuck client that exposes
      * `md_compute_usage`. When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
-     * For per-run Flight hours, see motherduck_flight_usage.
+     * For per-run Flight hours, see `getFlightUsage`.
      * 
      */
     public static Output<GetComputeUsageResult> getComputeUsage() {
@@ -1231,15 +1231,15 @@ public final class MotherduckFunctions {
      * timestamps with a time zone offset, such as `2026-11-01T00:00:00Z`. MotherDuck
      * reports uptime as a decimal string. Use `tonumber()` to sum it.
      * 
-     * This data source requires a MotherDuck client that exposes
+     * This function requires a MotherDuck client that exposes
      * `md_compute_usage`. When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
-     * For per-run Flight hours, see motherduck_flight_usage.
+     * For per-run Flight hours, see `getFlightUsage`.
      * 
      */
     public static CompletableFuture<GetComputeUsageResult> getComputeUsagePlain() {
@@ -1260,15 +1260,15 @@ public final class MotherduckFunctions {
      * timestamps with a time zone offset, such as `2026-11-01T00:00:00Z`. MotherDuck
      * reports uptime as a decimal string. Use `tonumber()` to sum it.
      * 
-     * This data source requires a MotherDuck client that exposes
+     * This function requires a MotherDuck client that exposes
      * `md_compute_usage`. When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
-     * For per-run Flight hours, see motherduck_flight_usage.
+     * For per-run Flight hours, see `getFlightUsage`.
      * 
      */
     public static Output<GetComputeUsageResult> getComputeUsage(GetComputeUsageArgs args) {
@@ -1289,15 +1289,15 @@ public final class MotherduckFunctions {
      * timestamps with a time zone offset, such as `2026-11-01T00:00:00Z`. MotherDuck
      * reports uptime as a decimal string. Use `tonumber()` to sum it.
      * 
-     * This data source requires a MotherDuck client that exposes
+     * This function requires a MotherDuck client that exposes
      * `md_compute_usage`. When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
-     * For per-run Flight hours, see motherduck_flight_usage.
+     * For per-run Flight hours, see `getFlightUsage`.
      * 
      */
     public static CompletableFuture<GetComputeUsageResult> getComputeUsagePlain(GetComputeUsagePlainArgs args) {
@@ -1318,15 +1318,15 @@ public final class MotherduckFunctions {
      * timestamps with a time zone offset, such as `2026-11-01T00:00:00Z`. MotherDuck
      * reports uptime as a decimal string. Use `tonumber()` to sum it.
      * 
-     * This data source requires a MotherDuck client that exposes
+     * This function requires a MotherDuck client that exposes
      * `md_compute_usage`. When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
-     * For per-run Flight hours, see motherduck_flight_usage.
+     * For per-run Flight hours, see `getFlightUsage`.
      * 
      */
     public static Output<GetComputeUsageResult> getComputeUsage(GetComputeUsageArgs args, InvokeOptions options) {
@@ -1347,15 +1347,15 @@ public final class MotherduckFunctions {
      * timestamps with a time zone offset, such as `2026-11-01T00:00:00Z`. MotherDuck
      * reports uptime as a decimal string. Use `tonumber()` to sum it.
      * 
-     * This data source requires a MotherDuck client that exposes
+     * This function requires a MotherDuck client that exposes
      * `md_compute_usage`. When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
-     * For per-run Flight hours, see motherduck_flight_usage.
+     * For per-run Flight hours, see `getFlightUsage`.
      * 
      */
     public static Output<GetComputeUsageResult> getComputeUsage(GetComputeUsageArgs args, InvokeOutputOptions options) {
@@ -1376,15 +1376,15 @@ public final class MotherduckFunctions {
      * timestamps with a time zone offset, such as `2026-11-01T00:00:00Z`. MotherDuck
      * reports uptime as a decimal string. Use `tonumber()` to sum it.
      * 
-     * This data source requires a MotherDuck client that exposes
+     * This function requires a MotherDuck client that exposes
      * `md_compute_usage`. When the connected client does not, the read fails with a
      * `MotherDuck SQL function unavailable` error instead of returning no rows.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
-     * For per-run Flight hours, see motherduck_flight_usage.
+     * For per-run Flight hours, see `getFlightUsage`.
      * 
      */
     public static CompletableFuture<GetComputeUsageResult> getComputeUsagePlain(GetComputeUsagePlainArgs args, InvokeOptions options) {
@@ -1393,7 +1393,7 @@ public final class MotherduckFunctions {
     /**
      * Reads the MotherDuck user for the current SQL session. `value` is the session user from `md_user()`. The other attributes come from `md_user_info()` and are null when the session does not expose them. When `md_user_info()` fails, they are null and the read adds a warning instead of failing.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -1434,7 +1434,7 @@ public final class MotherduckFunctions {
     /**
      * Reads the MotherDuck user for the current SQL session. `value` is the session user from `md_user()`. The other attributes come from `md_user_info()` and are null when the session does not expose them. When `md_user_info()` fails, they are null and the read adds a warning instead of failing.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -1475,7 +1475,7 @@ public final class MotherduckFunctions {
     /**
      * Reads the MotherDuck user for the current SQL session. `value` is the session user from `md_user()`. The other attributes come from `md_user_info()` and are null when the session does not expose them. When `md_user_info()` fails, they are null and the read adds a warning instead of failing.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -1516,7 +1516,7 @@ public final class MotherduckFunctions {
     /**
      * Reads the MotherDuck user for the current SQL session. `value` is the session user from `md_user()`. The other attributes come from `md_user_info()` and are null when the session does not expose them. When `md_user_info()` fails, they are null and the read adds a warning instead of failing.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -1557,7 +1557,7 @@ public final class MotherduckFunctions {
     /**
      * Reads the MotherDuck user for the current SQL session. `value` is the session user from `md_user()`. The other attributes come from `md_user_info()` and are null when the session does not expose them. When `md_user_info()` fails, they are null and the read adds a warning instead of failing.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -1598,7 +1598,7 @@ public final class MotherduckFunctions {
     /**
      * Reads the MotherDuck user for the current SQL session. `value` is the session user from `md_user()`. The other attributes come from `md_user_info()` and are null when the session does not expose them. When `md_user_info()` fails, they are null and the read adds a warning instead of failing.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -1639,7 +1639,7 @@ public final class MotherduckFunctions {
     /**
      * Reads the MotherDuck user for the current SQL session. `value` is the session user from `md_user()`. The other attributes come from `md_user_info()` and are null when the session does not expose them. When `md_user_info()` fails, they are null and the read adds a warning instead of failing.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -1691,7 +1691,7 @@ public final class MotherduckFunctions {
      * motherduck.AccessToken with an organization
      * admin token over the REST API.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -1715,7 +1715,7 @@ public final class MotherduckFunctions {
      * motherduck.AccessToken with an organization
      * admin token over the REST API.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -1739,7 +1739,7 @@ public final class MotherduckFunctions {
      * motherduck.AccessToken with an organization
      * admin token over the REST API.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -1763,7 +1763,7 @@ public final class MotherduckFunctions {
      * motherduck.AccessToken with an organization
      * admin token over the REST API.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -1787,7 +1787,7 @@ public final class MotherduckFunctions {
      * motherduck.AccessToken with an organization
      * admin token over the REST API.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -1811,7 +1811,7 @@ public final class MotherduckFunctions {
      * motherduck.AccessToken with an organization
      * admin token over the REST API.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -1835,7 +1835,7 @@ public final class MotherduckFunctions {
      * motherduck.AccessToken with an organization
      * admin token over the REST API.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -1892,9 +1892,7 @@ public final class MotherduckFunctions {
      * }
      * </pre>
      * 
-     * For dependencies known during planning, Pulumi reads this data source during
-     * plan. Values that depend on pending resource changes can defer the read until
-     * apply. See how to add a table to an existing database
+     * For dependencies known during planning, Pulumi reads this function in the preview. Values that depend on pending resource changes can defer the read until the update. See how to add a table to an existing database
      * using the `name` it returns.
      * 
      * `historicalSnapshotRetention` preserves the server&#39;s interval text and may be
@@ -1951,9 +1949,7 @@ public final class MotherduckFunctions {
      * }
      * </pre>
      * 
-     * For dependencies known during planning, Pulumi reads this data source during
-     * plan. Values that depend on pending resource changes can defer the read until
-     * apply. See how to add a table to an existing database
+     * For dependencies known during planning, Pulumi reads this function in the preview. Values that depend on pending resource changes can defer the read until the update. See how to add a table to an existing database
      * using the `name` it returns.
      * 
      * `historicalSnapshotRetention` preserves the server&#39;s interval text and may be
@@ -2010,9 +2006,7 @@ public final class MotherduckFunctions {
      * }
      * </pre>
      * 
-     * For dependencies known during planning, Pulumi reads this data source during
-     * plan. Values that depend on pending resource changes can defer the read until
-     * apply. See how to add a table to an existing database
+     * For dependencies known during planning, Pulumi reads this function in the preview. Values that depend on pending resource changes can defer the read until the update. See how to add a table to an existing database
      * using the `name` it returns.
      * 
      * `historicalSnapshotRetention` preserves the server&#39;s interval text and may be
@@ -2069,9 +2063,7 @@ public final class MotherduckFunctions {
      * }
      * </pre>
      * 
-     * For dependencies known during planning, Pulumi reads this data source during
-     * plan. Values that depend on pending resource changes can defer the read until
-     * apply. See how to add a table to an existing database
+     * For dependencies known during planning, Pulumi reads this function in the preview. Values that depend on pending resource changes can defer the read until the update. See how to add a table to an existing database
      * using the `name` it returns.
      * 
      * `historicalSnapshotRetention` preserves the server&#39;s interval text and may be
@@ -2128,9 +2120,7 @@ public final class MotherduckFunctions {
      * }
      * </pre>
      * 
-     * For dependencies known during planning, Pulumi reads this data source during
-     * plan. Values that depend on pending resource changes can defer the read until
-     * apply. See how to add a table to an existing database
+     * For dependencies known during planning, Pulumi reads this function in the preview. Values that depend on pending resource changes can defer the read until the update. See how to add a table to an existing database
      * using the `name` it returns.
      * 
      * `historicalSnapshotRetention` preserves the server&#39;s interval text and may be
@@ -2248,7 +2238,7 @@ public final class MotherduckFunctions {
     /**
      * Reads MotherDuck database metadata from MD_INFORMATION_SCHEMA.DATABASES.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -2293,7 +2283,7 @@ public final class MotherduckFunctions {
     /**
      * Reads MotherDuck database metadata from MD_INFORMATION_SCHEMA.DATABASES.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -2338,7 +2328,7 @@ public final class MotherduckFunctions {
     /**
      * Reads MotherDuck database metadata from MD_INFORMATION_SCHEMA.DATABASES.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -2383,7 +2373,7 @@ public final class MotherduckFunctions {
     /**
      * Reads MotherDuck database metadata from MD_INFORMATION_SCHEMA.DATABASES.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -2428,7 +2418,7 @@ public final class MotherduckFunctions {
     /**
      * Reads MotherDuck database metadata from MD_INFORMATION_SCHEMA.DATABASES.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -2473,7 +2463,7 @@ public final class MotherduckFunctions {
     /**
      * Reads MotherDuck database metadata from MD_INFORMATION_SCHEMA.DATABASES.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -2518,7 +2508,7 @@ public final class MotherduckFunctions {
     /**
      * Reads MotherDuck database metadata from MD_INFORMATION_SCHEMA.DATABASES.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -2563,7 +2553,7 @@ public final class MotherduckFunctions {
     /**
      * Reads metadata for one MotherDuck Dive, including its current version and content.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -2607,7 +2597,7 @@ public final class MotherduckFunctions {
     /**
      * Reads metadata for one MotherDuck Dive, including its current version and content.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -2651,7 +2641,7 @@ public final class MotherduckFunctions {
     /**
      * Reads metadata for one MotherDuck Dive, including its current version and content.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -2695,7 +2685,7 @@ public final class MotherduckFunctions {
     /**
      * Reads metadata for one MotherDuck Dive, including its current version and content.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -2739,7 +2729,7 @@ public final class MotherduckFunctions {
     /**
      * Reads metadata for one MotherDuck Dive, including its current version and content.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -2786,7 +2776,7 @@ public final class MotherduckFunctions {
      * Business plan or an active free trial, and `username` must be a service account
      * in the same organization that can read the Dive. Share the Dive with the service
      * account, or with a role it belongs to, before creating a session, for example
-     * with motherduck_dive_grant. MotherDuck
+     * with `DiveGrant`. MotherDuck
      * returns a 403 error if the service account cannot read the Dive.
      * 
      * ## Example Usage
@@ -2834,7 +2824,7 @@ public final class MotherduckFunctions {
      * Business plan or an active free trial, and `username` must be a service account
      * in the same organization that can read the Dive. Share the Dive with the service
      * account, or with a role it belongs to, before creating a session, for example
-     * with motherduck_dive_grant. MotherDuck
+     * with `DiveGrant`. MotherDuck
      * returns a 403 error if the service account cannot read the Dive.
      * 
      * ## Example Usage
@@ -2882,7 +2872,7 @@ public final class MotherduckFunctions {
      * Business plan or an active free trial, and `username` must be a service account
      * in the same organization that can read the Dive. Share the Dive with the service
      * account, or with a role it belongs to, before creating a session, for example
-     * with motherduck_dive_grant. MotherDuck
+     * with `DiveGrant`. MotherDuck
      * returns a 403 error if the service account cannot read the Dive.
      * 
      * ## Example Usage
@@ -2930,7 +2920,7 @@ public final class MotherduckFunctions {
      * Business plan or an active free trial, and `username` must be a service account
      * in the same organization that can read the Dive. Share the Dive with the service
      * account, or with a role it belongs to, before creating a session, for example
-     * with motherduck_dive_grant. MotherDuck
+     * with `DiveGrant`. MotherDuck
      * returns a 403 error if the service account cannot read the Dive.
      * 
      * ## Example Usage
@@ -2978,7 +2968,7 @@ public final class MotherduckFunctions {
      * Business plan or an active free trial, and `username` must be a service account
      * in the same organization that can read the Dive. Share the Dive with the service
      * account, or with a role it belongs to, before creating a session, for example
-     * with motherduck_dive_grant. MotherDuck
+     * with `DiveGrant`. MotherDuck
      * returns a 403 error if the service account cannot read the Dive.
      * 
      * ## Example Usage
@@ -3031,9 +3021,9 @@ public final class MotherduckFunctions {
      * the read fails. MotherDuck returns
      * grantee names for the Dive owner and organization admins. Other
      * readers may see grants without grantee names. To manage the
-     * grants, use motherduck_dive_grant.
+     * grants, use `DiveGrant`.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
@@ -3054,9 +3044,9 @@ public final class MotherduckFunctions {
      * the read fails. MotherDuck returns
      * grantee names for the Dive owner and organization admins. Other
      * readers may see grants without grantee names. To manage the
-     * grants, use motherduck_dive_grant.
+     * grants, use `DiveGrant`.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
@@ -3077,9 +3067,9 @@ public final class MotherduckFunctions {
      * the read fails. MotherDuck returns
      * grantee names for the Dive owner and organization admins. Other
      * readers may see grants without grantee names. To manage the
-     * grants, use motherduck_dive_grant.
+     * grants, use `DiveGrant`.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
@@ -3100,9 +3090,9 @@ public final class MotherduckFunctions {
      * the read fails. MotherDuck returns
      * grantee names for the Dive owner and organization admins. Other
      * readers may see grants without grantee names. To manage the
-     * grants, use motherduck_dive_grant.
+     * grants, use `DiveGrant`.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
@@ -3123,9 +3113,9 @@ public final class MotherduckFunctions {
      * the read fails. MotherDuck returns
      * grantee names for the Dive owner and organization admins. Other
      * readers may see grants without grantee names. To manage the
-     * grants, use motherduck_dive_grant.
+     * grants, use `DiveGrant`.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
@@ -3138,7 +3128,7 @@ public final class MotherduckFunctions {
     /**
      * Lists versions for one MotherDuck Dive. Set `limit` and `offset` to page through the version history. Rows in the returned page are sorted newest version first.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -3182,7 +3172,7 @@ public final class MotherduckFunctions {
     /**
      * Lists versions for one MotherDuck Dive. Set `limit` and `offset` to page through the version history. Rows in the returned page are sorted newest version first.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -3226,7 +3216,7 @@ public final class MotherduckFunctions {
     /**
      * Lists versions for one MotherDuck Dive. Set `limit` and `offset` to page through the version history. Rows in the returned page are sorted newest version first.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -3270,7 +3260,7 @@ public final class MotherduckFunctions {
     /**
      * Lists versions for one MotherDuck Dive. Set `limit` and `offset` to page through the version history. Rows in the returned page are sorted newest version first.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -3314,7 +3304,7 @@ public final class MotherduckFunctions {
     /**
      * Lists versions for one MotherDuck Dive. Set `limit` and `offset` to page through the version history. Rows in the returned page are sorted newest version first.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -3358,7 +3348,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck Dives available to the current account. Rows in the returned page are sorted by Dive ID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -3403,7 +3393,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck Dives available to the current account. Rows in the returned page are sorted by Dive ID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -3448,7 +3438,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck Dives available to the current account. Rows in the returned page are sorted by Dive ID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -3493,7 +3483,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck Dives available to the current account. Rows in the returned page are sorted by Dive ID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -3538,7 +3528,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck Dives available to the current account. Rows in the returned page are sorted by Dive ID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -3583,7 +3573,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck Dives available to the current account. Rows in the returned page are sorted by Dive ID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -3628,7 +3618,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck Dives available to the current account. Rows in the returned page are sorted by Dive ID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -3673,7 +3663,7 @@ public final class MotherduckFunctions {
     /**
      * Lists files and folders for an object-storage path through MotherDuck SQL. Rows are sorted by name. Set `limit` and `offset` to page through large listings. Paging follows object key order, where a folder sorts as its name followed by a slash, so pages are stable. MotherDuck stops listing once it has returned one entry more than `limit` plus `offset`, or lists everything when that sum exceeds 4294967294.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -3717,7 +3707,7 @@ public final class MotherduckFunctions {
     /**
      * Lists files and folders for an object-storage path through MotherDuck SQL. Rows are sorted by name. Set `limit` and `offset` to page through large listings. Paging follows object key order, where a folder sorts as its name followed by a slash, so pages are stable. MotherDuck stops listing once it has returned one entry more than `limit` plus `offset`, or lists everything when that sum exceeds 4294967294.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -3761,7 +3751,7 @@ public final class MotherduckFunctions {
     /**
      * Lists files and folders for an object-storage path through MotherDuck SQL. Rows are sorted by name. Set `limit` and `offset` to page through large listings. Paging follows object key order, where a folder sorts as its name followed by a slash, so pages are stable. MotherDuck stops listing once it has returned one entry more than `limit` plus `offset`, or lists everything when that sum exceeds 4294967294.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -3805,7 +3795,7 @@ public final class MotherduckFunctions {
     /**
      * Lists files and folders for an object-storage path through MotherDuck SQL. Rows are sorted by name. Set `limit` and `offset` to page through large listings. Paging follows object key order, where a folder sorts as its name followed by a slash, so pages are stable. MotherDuck stops listing once it has returned one entry more than `limit` plus `offset`, or lists everything when that sum exceeds 4294967294.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -3849,7 +3839,7 @@ public final class MotherduckFunctions {
     /**
      * Lists files and folders for an object-storage path through MotherDuck SQL. Rows are sorted by name. Set `limit` and `offset` to page through large listings. Paging follows object key order, where a folder sorts as its name followed by a slash, so pages are stable. MotherDuck stops listing once it has returned one entry more than `limit` plus `offset`, or lists everything when that sum exceeds 4294967294.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -3893,7 +3883,7 @@ public final class MotherduckFunctions {
     /**
      * Reads metadata for one MotherDuck Flight.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -3937,7 +3927,7 @@ public final class MotherduckFunctions {
     /**
      * Reads metadata for one MotherDuck Flight.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -3981,7 +3971,7 @@ public final class MotherduckFunctions {
     /**
      * Reads metadata for one MotherDuck Flight.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -4025,7 +4015,7 @@ public final class MotherduckFunctions {
     /**
      * Reads metadata for one MotherDuck Flight.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -4069,7 +4059,7 @@ public final class MotherduckFunctions {
     /**
      * Reads metadata for one MotherDuck Flight.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -4120,9 +4110,9 @@ public final class MotherduckFunctions {
      * The Flight must be visible to the current principal. MotherDuck reports a
      * Flight the principal cannot see as not found, and the read fails. MotherDuck
      * names the grantees for the owner of the Flight and for organization admins. To
-     * manage the grants, use motherduck_flight_grant.
+     * manage the grants, use `FlightGrant`.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
@@ -4142,9 +4132,9 @@ public final class MotherduckFunctions {
      * The Flight must be visible to the current principal. MotherDuck reports a
      * Flight the principal cannot see as not found, and the read fails. MotherDuck
      * names the grantees for the owner of the Flight and for organization admins. To
-     * manage the grants, use motherduck_flight_grant.
+     * manage the grants, use `FlightGrant`.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
@@ -4164,9 +4154,9 @@ public final class MotherduckFunctions {
      * The Flight must be visible to the current principal. MotherDuck reports a
      * Flight the principal cannot see as not found, and the read fails. MotherDuck
      * names the grantees for the owner of the Flight and for organization admins. To
-     * manage the grants, use motherduck_flight_grant.
+     * manage the grants, use `FlightGrant`.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
@@ -4186,9 +4176,9 @@ public final class MotherduckFunctions {
      * The Flight must be visible to the current principal. MotherDuck reports a
      * Flight the principal cannot see as not found, and the read fails. MotherDuck
      * names the grantees for the owner of the Flight and for organization admins. To
-     * manage the grants, use motherduck_flight_grant.
+     * manage the grants, use `FlightGrant`.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
@@ -4208,9 +4198,9 @@ public final class MotherduckFunctions {
      * The Flight must be visible to the current principal. MotherDuck reports a
      * Flight the principal cannot see as not found, and the read fails. MotherDuck
      * names the grantees for the owner of the Flight and for organization admins. To
-     * manage the grants, use motherduck_flight_grant.
+     * manage the grants, use `FlightGrant`.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it with credentials that can read them. See
      * authentication.
      * 
@@ -4223,7 +4213,7 @@ public final class MotherduckFunctions {
     /**
      * Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = &#34;desc&#34;` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log. Set `filters` or `afterLineNumber` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `withMarkers` reveals.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -4280,7 +4270,7 @@ public final class MotherduckFunctions {
     /**
      * Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = &#34;desc&#34;` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log. Set `filters` or `afterLineNumber` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `withMarkers` reveals.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -4337,7 +4327,7 @@ public final class MotherduckFunctions {
     /**
      * Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = &#34;desc&#34;` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log. Set `filters` or `afterLineNumber` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `withMarkers` reveals.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -4394,7 +4384,7 @@ public final class MotherduckFunctions {
     /**
      * Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = &#34;desc&#34;` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log. Set `filters` or `afterLineNumber` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `withMarkers` reveals.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -4451,7 +4441,7 @@ public final class MotherduckFunctions {
     /**
      * Reads line-oriented logs for one MotherDuck Flight run, in ascending line order. Without `limit`, MotherDuck returns only the most recent 100 lines. Set `limit` to read a window of lines from the start of the log, add `offset` to skip lines, and set `order = &#34;desc&#34;` to count the window from the end of the log instead. MotherDuck applies the window on the server, so large logs are not transferred in full. An `offset` without `limit` skips lines within the most recent 100. Set `limit` to read more of a long log. Set `filters` or `afterLineNumber` to search forward through the whole log instead. One such read covers up to 20,000 matching lines and can stop early on a very long log, which `withMarkers` reveals.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -4508,7 +4498,7 @@ public final class MotherduckFunctions {
     /**
      * Lists runs for one MotherDuck Flight, newest first. MotherDuck skips `offset` runs and returns up to `limit` runs, defaulting to 50. New runs can shift the results between page requests.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -4521,7 +4511,7 @@ public final class MotherduckFunctions {
     /**
      * Lists runs for one MotherDuck Flight, newest first. MotherDuck skips `offset` runs and returns up to `limit` runs, defaulting to 50. New runs can shift the results between page requests.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -4534,7 +4524,7 @@ public final class MotherduckFunctions {
     /**
      * Lists runs for one MotherDuck Flight, newest first. MotherDuck skips `offset` runs and returns up to `limit` runs, defaulting to 50. New runs can shift the results between page requests.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -4547,7 +4537,7 @@ public final class MotherduckFunctions {
     /**
      * Lists runs for one MotherDuck Flight, newest first. MotherDuck skips `offset` runs and returns up to `limit` runs, defaulting to 50. New runs can shift the results between page requests.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -4560,7 +4550,7 @@ public final class MotherduckFunctions {
     /**
      * Lists runs for one MotherDuck Flight, newest first. MotherDuck skips `offset` runs and returns up to `limit` runs, defaulting to 50. New runs can shift the results between page requests.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -4576,7 +4566,7 @@ public final class MotherduckFunctions {
      * Use a SQL token with query history access on a Business plan. Usage can arrive
      * after the run finishes. An organization without published usage can return
      * zero rows. For failures and in-progress runs, use
-     * motherduck_flight_runs.
+     * `getFlightRuns`.
      * 
      * Set `startTime` and `endTime` to bound the number of rows saved in state.
      * A run counts in the window where it finished, including the lower bound and
@@ -4597,7 +4587,7 @@ public final class MotherduckFunctions {
      * Use a SQL token with query history access on a Business plan. Usage can arrive
      * after the run finishes. An organization without published usage can return
      * zero rows. For failures and in-progress runs, use
-     * motherduck_flight_runs.
+     * `getFlightRuns`.
      * 
      * Set `startTime` and `endTime` to bound the number of rows saved in state.
      * A run counts in the window where it finished, including the lower bound and
@@ -4618,7 +4608,7 @@ public final class MotherduckFunctions {
      * Use a SQL token with query history access on a Business plan. Usage can arrive
      * after the run finishes. An organization without published usage can return
      * zero rows. For failures and in-progress runs, use
-     * motherduck_flight_runs.
+     * `getFlightRuns`.
      * 
      * Set `startTime` and `endTime` to bound the number of rows saved in state.
      * A run counts in the window where it finished, including the lower bound and
@@ -4639,7 +4629,7 @@ public final class MotherduckFunctions {
      * Use a SQL token with query history access on a Business plan. Usage can arrive
      * after the run finishes. An organization without published usage can return
      * zero rows. For failures and in-progress runs, use
-     * motherduck_flight_runs.
+     * `getFlightRuns`.
      * 
      * Set `startTime` and `endTime` to bound the number of rows saved in state.
      * A run counts in the window where it finished, including the lower bound and
@@ -4660,7 +4650,7 @@ public final class MotherduckFunctions {
      * Use a SQL token with query history access on a Business plan. Usage can arrive
      * after the run finishes. An organization without published usage can return
      * zero rows. For failures and in-progress runs, use
-     * motherduck_flight_runs.
+     * `getFlightRuns`.
      * 
      * Set `startTime` and `endTime` to bound the number of rows saved in state.
      * A run counts in the window where it finished, including the lower bound and
@@ -4681,7 +4671,7 @@ public final class MotherduckFunctions {
      * Use a SQL token with query history access on a Business plan. Usage can arrive
      * after the run finishes. An organization without published usage can return
      * zero rows. For failures and in-progress runs, use
-     * motherduck_flight_runs.
+     * `getFlightRuns`.
      * 
      * Set `startTime` and `endTime` to bound the number of rows saved in state.
      * A run counts in the window where it finished, including the lower bound and
@@ -4702,7 +4692,7 @@ public final class MotherduckFunctions {
      * Use a SQL token with query history access on a Business plan. Usage can arrive
      * after the run finishes. An organization without published usage can return
      * zero rows. For failures and in-progress runs, use
-     * motherduck_flight_runs.
+     * `getFlightRuns`.
      * 
      * Set `startTime` and `endTime` to bound the number of rows saved in state.
      * A run counts in the window where it finished, including the lower bound and
@@ -4720,7 +4710,7 @@ public final class MotherduckFunctions {
     /**
      * Lists versions for one MotherDuck Flight. MotherDuck returns up to 5,000 versions when `limit` is omitted. Set `limit` and `offset` to page through more. Rows in the returned page are sorted newest version first and include the `instanceType` of each version.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -4765,7 +4755,7 @@ public final class MotherduckFunctions {
     /**
      * Lists versions for one MotherDuck Flight. MotherDuck returns up to 5,000 versions when `limit` is omitted. Set `limit` and `offset` to page through more. Rows in the returned page are sorted newest version first and include the `instanceType` of each version.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -4810,7 +4800,7 @@ public final class MotherduckFunctions {
     /**
      * Lists versions for one MotherDuck Flight. MotherDuck returns up to 5,000 versions when `limit` is omitted. Set `limit` and `offset` to page through more. Rows in the returned page are sorted newest version first and include the `instanceType` of each version.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -4855,7 +4845,7 @@ public final class MotherduckFunctions {
     /**
      * Lists versions for one MotherDuck Flight. MotherDuck returns up to 5,000 versions when `limit` is omitted. Set `limit` and `offset` to page through more. Rows in the returned page are sorted newest version first and include the `instanceType` of each version.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -4900,7 +4890,7 @@ public final class MotherduckFunctions {
     /**
      * Lists versions for one MotherDuck Flight. MotherDuck returns up to 5,000 versions when `limit` is omitted. Set `limit` and `offset` to page through more. Rows in the returned page are sorted newest version first and include the `instanceType` of each version.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -4945,7 +4935,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck Flights available to the current account. Callers with organization-wide Flight visibility can restrict results to their own Flights. MotherDuck returns up to 5,000 Flights when `limit` is omitted. Set `limit` and `offset` to page through larger accounts. Rows in the returned page are sorted by Flight ID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -4990,7 +4980,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck Flights available to the current account. Callers with organization-wide Flight visibility can restrict results to their own Flights. MotherDuck returns up to 5,000 Flights when `limit` is omitted. Set `limit` and `offset` to page through larger accounts. Rows in the returned page are sorted by Flight ID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -5035,7 +5025,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck Flights available to the current account. Callers with organization-wide Flight visibility can restrict results to their own Flights. MotherDuck returns up to 5,000 Flights when `limit` is omitted. Set `limit` and `offset` to page through larger accounts. Rows in the returned page are sorted by Flight ID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -5080,7 +5070,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck Flights available to the current account. Callers with organization-wide Flight visibility can restrict results to their own Flights. MotherDuck returns up to 5,000 Flights when `limit` is omitted. Set `limit` and `offset` to page through larger accounts. Rows in the returned page are sorted by Flight ID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -5125,7 +5115,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck Flights available to the current account. Callers with organization-wide Flight visibility can restrict results to their own Flights. MotherDuck returns up to 5,000 Flights when `limit` is omitted. Set `limit` and `offset` to page through larger accounts. Rows in the returned page are sorted by Flight ID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -5170,7 +5160,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck Flights available to the current account. Callers with organization-wide Flight visibility can restrict results to their own Flights. MotherDuck returns up to 5,000 Flights when `limit` is omitted. Set `limit` and `offset` to page through larger accounts. Rows in the returned page are sorted by Flight ID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -5215,7 +5205,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck Flights available to the current account. Callers with organization-wide Flight visibility can restrict results to their own Flights. MotherDuck returns up to 5,000 Flights when `limit` is omitted. Set `limit` and `offset` to page through larger accounts. Rows in the returned page are sorted by Flight ID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -5262,7 +5252,7 @@ public final class MotherduckFunctions {
      * 
      * Check for an active installation and the intended repository before deploying
      * a Flight from GitHub. The list can be
-     * empty when the integration is unavailable. This data source cannot install the
+     * empty when the integration is unavailable. This function cannot install the
      * app or change its permissions.
      * 
      * Decode each installation&#39;s `repositories` with `jsondecode()`. Repositories
@@ -5280,7 +5270,7 @@ public final class MotherduckFunctions {
      * 
      * Check for an active installation and the intended repository before deploying
      * a Flight from GitHub. The list can be
-     * empty when the integration is unavailable. This data source cannot install the
+     * empty when the integration is unavailable. This function cannot install the
      * app or change its permissions.
      * 
      * Decode each installation&#39;s `repositories` with `jsondecode()`. Repositories
@@ -5298,7 +5288,7 @@ public final class MotherduckFunctions {
      * 
      * Check for an active installation and the intended repository before deploying
      * a Flight from GitHub. The list can be
-     * empty when the integration is unavailable. This data source cannot install the
+     * empty when the integration is unavailable. This function cannot install the
      * app or change its permissions.
      * 
      * Decode each installation&#39;s `repositories` with `jsondecode()`. Repositories
@@ -5316,7 +5306,7 @@ public final class MotherduckFunctions {
      * 
      * Check for an active installation and the intended repository before deploying
      * a Flight from GitHub. The list can be
-     * empty when the integration is unavailable. This data source cannot install the
+     * empty when the integration is unavailable. This function cannot install the
      * app or change its permissions.
      * 
      * Decode each installation&#39;s `repositories` with `jsondecode()`. Repositories
@@ -5334,7 +5324,7 @@ public final class MotherduckFunctions {
      * 
      * Check for an active installation and the intended repository before deploying
      * a Flight from GitHub. The list can be
-     * empty when the integration is unavailable. This data source cannot install the
+     * empty when the integration is unavailable. This function cannot install the
      * app or change its permissions.
      * 
      * Decode each installation&#39;s `repositories` with `jsondecode()`. Repositories
@@ -5352,7 +5342,7 @@ public final class MotherduckFunctions {
      * 
      * Check for an active installation and the intended repository before deploying
      * a Flight from GitHub. The list can be
-     * empty when the integration is unavailable. This data source cannot install the
+     * empty when the integration is unavailable. This function cannot install the
      * app or change its permissions.
      * 
      * Decode each installation&#39;s `repositories` with `jsondecode()`. Repositories
@@ -5370,7 +5360,7 @@ public final class MotherduckFunctions {
      * 
      * Check for an active installation and the intended repository before deploying
      * a Flight from GitHub. The list can be
-     * empty when the integration is unavailable. This data source cannot install the
+     * empty when the integration is unavailable. This function cannot install the
      * app or change its permissions.
      * 
      * Decode each installation&#39;s `repositories` with `jsondecode()`. Repositories
@@ -5386,7 +5376,7 @@ public final class MotherduckFunctions {
     /**
      * Reads one MotherDuck Guide, including its content and references. Reads the current version unless `version` is set.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -5430,7 +5420,7 @@ public final class MotherduckFunctions {
     /**
      * Reads one MotherDuck Guide, including its content and references. Reads the current version unless `version` is set.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -5474,7 +5464,7 @@ public final class MotherduckFunctions {
     /**
      * Reads one MotherDuck Guide, including its content and references. Reads the current version unless `version` is set.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -5518,7 +5508,7 @@ public final class MotherduckFunctions {
     /**
      * Reads one MotherDuck Guide, including its content and references. Reads the current version unless `version` is set.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -5562,7 +5552,7 @@ public final class MotherduckFunctions {
     /**
      * Reads one MotherDuck Guide, including its content and references. Reads the current version unless `version` is set.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -5611,9 +5601,9 @@ public final class MotherduckFunctions {
      * or an organization admin to see names. Other readers can see grant types
      * with null names.
      * 
-     * Earlier experimental versions of this data source expected only roles.
+     * Earlier experimental versions of this function expected only roles.
      * To select roles from the full listing, filter on `row.grantee_type == &#34;role&#34;`.
-     * To manage a grant, use motherduck_guide_grant.
+     * To manage a grant, use `GuideGrant`.
      * 
      * ## Example Usage
      * 
@@ -5629,9 +5619,9 @@ public final class MotherduckFunctions {
      * or an organization admin to see names. Other readers can see grant types
      * with null names.
      * 
-     * Earlier experimental versions of this data source expected only roles.
+     * Earlier experimental versions of this function expected only roles.
      * To select roles from the full listing, filter on `row.grantee_type == &#34;role&#34;`.
-     * To manage a grant, use motherduck_guide_grant.
+     * To manage a grant, use `GuideGrant`.
      * 
      * ## Example Usage
      * 
@@ -5647,9 +5637,9 @@ public final class MotherduckFunctions {
      * or an organization admin to see names. Other readers can see grant types
      * with null names.
      * 
-     * Earlier experimental versions of this data source expected only roles.
+     * Earlier experimental versions of this function expected only roles.
      * To select roles from the full listing, filter on `row.grantee_type == &#34;role&#34;`.
-     * To manage a grant, use motherduck_guide_grant.
+     * To manage a grant, use `GuideGrant`.
      * 
      * ## Example Usage
      * 
@@ -5665,9 +5655,9 @@ public final class MotherduckFunctions {
      * or an organization admin to see names. Other readers can see grant types
      * with null names.
      * 
-     * Earlier experimental versions of this data source expected only roles.
+     * Earlier experimental versions of this function expected only roles.
      * To select roles from the full listing, filter on `row.grantee_type == &#34;role&#34;`.
-     * To manage a grant, use motherduck_guide_grant.
+     * To manage a grant, use `GuideGrant`.
      * 
      * ## Example Usage
      * 
@@ -5683,9 +5673,9 @@ public final class MotherduckFunctions {
      * or an organization admin to see names. Other readers can see grant types
      * with null names.
      * 
-     * Earlier experimental versions of this data source expected only roles.
+     * Earlier experimental versions of this function expected only roles.
      * To select roles from the full listing, filter on `row.grantee_type == &#34;role&#34;`.
-     * To manage a grant, use motherduck_guide_grant.
+     * To manage a grant, use `GuideGrant`.
      * 
      * ## Example Usage
      * 
@@ -5696,7 +5686,7 @@ public final class MotherduckFunctions {
     /**
      * Lists version history for one MotherDuck Guide without returning content. Rows in the returned page are sorted newest version first.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -5741,7 +5731,7 @@ public final class MotherduckFunctions {
     /**
      * Lists version history for one MotherDuck Guide without returning content. Rows in the returned page are sorted newest version first.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -5786,7 +5776,7 @@ public final class MotherduckFunctions {
     /**
      * Lists version history for one MotherDuck Guide without returning content. Rows in the returned page are sorted newest version first.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -5831,7 +5821,7 @@ public final class MotherduckFunctions {
     /**
      * Lists version history for one MotherDuck Guide without returning content. Rows in the returned page are sorted newest version first.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -5876,7 +5866,7 @@ public final class MotherduckFunctions {
     /**
      * Lists version history for one MotherDuck Guide without returning content. Rows in the returned page are sorted newest version first.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -5921,7 +5911,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck Guides visible to the current account, optionally filtered by topic or referenced object. Rows in the returned page are sorted by Guide ID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -5966,7 +5956,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck Guides visible to the current account, optionally filtered by topic or referenced object. Rows in the returned page are sorted by Guide ID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6011,7 +6001,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck Guides visible to the current account, optionally filtered by topic or referenced object. Rows in the returned page are sorted by Guide ID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6056,7 +6046,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck Guides visible to the current account, optionally filtered by topic or referenced object. Rows in the returned page are sorted by Guide ID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6101,7 +6091,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck Guides visible to the current account, optionally filtered by topic or referenced object. Rows in the returned page are sorted by Guide ID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6146,7 +6136,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck Guides visible to the current account, optionally filtered by topic or referenced object. Rows in the returned page are sorted by Guide ID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6191,7 +6181,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck Guides visible to the current account, optionally filtered by topic or referenced object. Rows in the returned page are sorted by Guide ID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6236,7 +6226,7 @@ public final class MotherduckFunctions {
     /**
      * Reads the live Duckling size for the current SQL session.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6277,7 +6267,7 @@ public final class MotherduckFunctions {
     /**
      * Reads the live Duckling size for the current SQL session.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6318,7 +6308,7 @@ public final class MotherduckFunctions {
     /**
      * Reads the live Duckling size for the current SQL session.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6359,7 +6349,7 @@ public final class MotherduckFunctions {
     /**
      * Reads the live Duckling size for the current SQL session.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6400,7 +6390,7 @@ public final class MotherduckFunctions {
     /**
      * Reads the live Duckling size for the current SQL session.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6441,7 +6431,7 @@ public final class MotherduckFunctions {
     /**
      * Reads the live Duckling size for the current SQL session.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6482,7 +6472,7 @@ public final class MotherduckFunctions {
     /**
      * Reads the live Duckling size for the current SQL session.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6523,7 +6513,7 @@ public final class MotherduckFunctions {
     /**
      * Reads one MotherDuck share owned by the current account.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6567,7 +6557,7 @@ public final class MotherduckFunctions {
     /**
      * Reads one MotherDuck share owned by the current account.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6611,7 +6601,7 @@ public final class MotherduckFunctions {
     /**
      * Reads one MotherDuck share owned by the current account.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6655,7 +6645,7 @@ public final class MotherduckFunctions {
     /**
      * Reads one MotherDuck share owned by the current account.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6699,7 +6689,7 @@ public final class MotherduckFunctions {
     /**
      * Reads one MotherDuck share owned by the current account.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6743,7 +6733,7 @@ public final class MotherduckFunctions {
     /**
      * Reads metadata for shares owned by the current MotherDuck account.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6787,7 +6777,7 @@ public final class MotherduckFunctions {
     /**
      * Reads metadata for shares owned by the current MotherDuck account.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6831,7 +6821,7 @@ public final class MotherduckFunctions {
     /**
      * Reads metadata for shares owned by the current MotherDuck account.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6875,7 +6865,7 @@ public final class MotherduckFunctions {
     /**
      * Reads metadata for shares owned by the current MotherDuck account.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6919,7 +6909,7 @@ public final class MotherduckFunctions {
     /**
      * Reads metadata for shares owned by the current MotherDuck account.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -6963,7 +6953,7 @@ public final class MotherduckFunctions {
     /**
      * Reads metadata for shares owned by the current MotherDuck account.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7007,7 +6997,7 @@ public final class MotherduckFunctions {
     /**
      * Reads metadata for shares owned by the current MotherDuck account.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7051,7 +7041,7 @@ public final class MotherduckFunctions {
     /**
      * Lists users and roles directly granted to one MotherDuck role using SHOW USERS OF ROLE and SHOW ROLES OF ROLE.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7095,7 +7085,7 @@ public final class MotherduckFunctions {
     /**
      * Lists users and roles directly granted to one MotherDuck role using SHOW USERS OF ROLE and SHOW ROLES OF ROLE.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7139,7 +7129,7 @@ public final class MotherduckFunctions {
     /**
      * Lists users and roles directly granted to one MotherDuck role using SHOW USERS OF ROLE and SHOW ROLES OF ROLE.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7183,7 +7173,7 @@ public final class MotherduckFunctions {
     /**
      * Lists users and roles directly granted to one MotherDuck role using SHOW USERS OF ROLE and SHOW ROLES OF ROLE.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7227,7 +7217,7 @@ public final class MotherduckFunctions {
     /**
      * Lists users and roles directly granted to one MotherDuck role using SHOW USERS OF ROLE and SHOW ROLES OF ROLE.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7271,7 +7261,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck roles visible to the current account.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7312,7 +7302,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck roles visible to the current account.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7353,7 +7343,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck roles visible to the current account.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7394,7 +7384,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck roles visible to the current account.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7435,7 +7425,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck roles visible to the current account.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7476,7 +7466,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck roles visible to the current account.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7517,7 +7507,7 @@ public final class MotherduckFunctions {
     /**
      * Lists MotherDuck roles visible to the current account.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7558,7 +7548,7 @@ public final class MotherduckFunctions {
     /**
      * Lists roles granted to one MotherDuck role, including inherited membership.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7602,7 +7592,7 @@ public final class MotherduckFunctions {
     /**
      * Lists roles granted to one MotherDuck role, including inherited membership.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7646,7 +7636,7 @@ public final class MotherduckFunctions {
     /**
      * Lists roles granted to one MotherDuck role, including inherited membership.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7690,7 +7680,7 @@ public final class MotherduckFunctions {
     /**
      * Lists roles granted to one MotherDuck role, including inherited membership.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7734,7 +7724,7 @@ public final class MotherduckFunctions {
     /**
      * Lists roles granted to one MotherDuck role, including inherited membership.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7778,7 +7768,7 @@ public final class MotherduckFunctions {
     /**
      * Lists roles granted to one MotherDuck user, including inherited membership.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7822,7 +7812,7 @@ public final class MotherduckFunctions {
     /**
      * Lists roles granted to one MotherDuck user, including inherited membership.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7866,7 +7856,7 @@ public final class MotherduckFunctions {
     /**
      * Lists roles granted to one MotherDuck user, including inherited membership.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7910,7 +7900,7 @@ public final class MotherduckFunctions {
     /**
      * Lists roles granted to one MotherDuck user, including inherited membership.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7954,7 +7944,7 @@ public final class MotherduckFunctions {
     /**
      * Lists roles granted to one MotherDuck user, including inherited membership.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -7997,9 +7987,9 @@ public final class MotherduckFunctions {
     }
     /**
      * Look up a secret by name when another Pulumi root or operator owns it.
-     * When the name is known at plan time, a missing or inaccessible secret fails
-     * planning. An unknown name defers the lookup until apply. The data source returns
-     * metadata only. Neither the secret value nor its parameters enter the data source state.
+     * When the name is known in the preview, a missing or inaccessible secret fails
+     * planning. An unknown name defers the lookup until the update. The function returns
+     * metadata only. Neither the secret value nor its parameters enter the function state.
      * 
      * The match ignores the case of ASCII letters, as MotherDuck does when it
      * resolves a secret name, so `MySecret` finds a secret stored as `mysecret`.
@@ -8069,9 +8059,9 @@ public final class MotherduckFunctions {
     }
     /**
      * Look up a secret by name when another Pulumi root or operator owns it.
-     * When the name is known at plan time, a missing or inaccessible secret fails
-     * planning. An unknown name defers the lookup until apply. The data source returns
-     * metadata only. Neither the secret value nor its parameters enter the data source state.
+     * When the name is known in the preview, a missing or inaccessible secret fails
+     * planning. An unknown name defers the lookup until the update. The function returns
+     * metadata only. Neither the secret value nor its parameters enter the function state.
      * 
      * The match ignores the case of ASCII letters, as MotherDuck does when it
      * resolves a secret name, so `MySecret` finds a secret stored as `mysecret`.
@@ -8141,9 +8131,9 @@ public final class MotherduckFunctions {
     }
     /**
      * Look up a secret by name when another Pulumi root or operator owns it.
-     * When the name is known at plan time, a missing or inaccessible secret fails
-     * planning. An unknown name defers the lookup until apply. The data source returns
-     * metadata only. Neither the secret value nor its parameters enter the data source state.
+     * When the name is known in the preview, a missing or inaccessible secret fails
+     * planning. An unknown name defers the lookup until the update. The function returns
+     * metadata only. Neither the secret value nor its parameters enter the function state.
      * 
      * The match ignores the case of ASCII letters, as MotherDuck does when it
      * resolves a secret name, so `MySecret` finds a secret stored as `mysecret`.
@@ -8213,9 +8203,9 @@ public final class MotherduckFunctions {
     }
     /**
      * Look up a secret by name when another Pulumi root or operator owns it.
-     * When the name is known at plan time, a missing or inaccessible secret fails
-     * planning. An unknown name defers the lookup until apply. The data source returns
-     * metadata only. Neither the secret value nor its parameters enter the data source state.
+     * When the name is known in the preview, a missing or inaccessible secret fails
+     * planning. An unknown name defers the lookup until the update. The function returns
+     * metadata only. Neither the secret value nor its parameters enter the function state.
      * 
      * The match ignores the case of ASCII letters, as MotherDuck does when it
      * resolves a secret name, so `MySecret` finds a secret stored as `mysecret`.
@@ -8285,9 +8275,9 @@ public final class MotherduckFunctions {
     }
     /**
      * Look up a secret by name when another Pulumi root or operator owns it.
-     * When the name is known at plan time, a missing or inaccessible secret fails
-     * planning. An unknown name defers the lookup until apply. The data source returns
-     * metadata only. Neither the secret value nor its parameters enter the data source state.
+     * When the name is known in the preview, a missing or inaccessible secret fails
+     * planning. An unknown name defers the lookup until the update. The function returns
+     * metadata only. Neither the secret value nor its parameters enter the function state.
      * 
      * The match ignores the case of ASCII letters, as MotherDuck does when it
      * resolves a secret name, so `MySecret` finds a secret stored as `mysecret`.
@@ -8358,7 +8348,7 @@ public final class MotherduckFunctions {
     /**
      * Reads MotherDuck-managed secret metadata without exposing secret values.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -8402,7 +8392,7 @@ public final class MotherduckFunctions {
     /**
      * Reads MotherDuck-managed secret metadata without exposing secret values.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -8446,7 +8436,7 @@ public final class MotherduckFunctions {
     /**
      * Reads MotherDuck-managed secret metadata without exposing secret values.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -8490,7 +8480,7 @@ public final class MotherduckFunctions {
     /**
      * Reads MotherDuck-managed secret metadata without exposing secret values.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -8534,7 +8524,7 @@ public final class MotherduckFunctions {
     /**
      * Reads MotherDuck-managed secret metadata without exposing secret values.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -8578,7 +8568,7 @@ public final class MotherduckFunctions {
     /**
      * Reads MotherDuck-managed secret metadata without exposing secret values.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -8622,7 +8612,7 @@ public final class MotherduckFunctions {
     /**
      * Reads MotherDuck-managed secret metadata without exposing secret values.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -8672,21 +8662,21 @@ public final class MotherduckFunctions {
      *   not resolve the name of a share received from another account.
      * - `url` reads any share the caller can access, including a received share.
      *   The URL is sensitive, so pass it through a sensitive variable or another
-     *   sensitive value and keep it out of logs. The data source redacts share
+     *   sensitive value and keep it out of logs. The function redacts share
      *   URLs from error messages.
      * 
-     * The data source keeps the configured spelling of `name` or `url` instead of
+     * The function keeps the configured spelling of `name` or `url` instead of
      * the canonical value MotherDuck reports, so references to it stay stable.
      * 
      * `motherduck.getSharedWithMe` does not report the source database of received
-     * shares. Use this data source with the share URL to read `sourceDatabase` and
+     * shares. Use this function with the share URL to read `sourceDatabase` and
      * `sourceDatabaseUuid` for a received share.
      * 
      * `access`, `visibility`, and `updateMode` are lowercase so they compare
      * directly with the motherduck.Share resource arguments.
      * A share that does not exist or is not visible to the caller fails the read.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -8744,21 +8734,21 @@ public final class MotherduckFunctions {
      *   not resolve the name of a share received from another account.
      * - `url` reads any share the caller can access, including a received share.
      *   The URL is sensitive, so pass it through a sensitive variable or another
-     *   sensitive value and keep it out of logs. The data source redacts share
+     *   sensitive value and keep it out of logs. The function redacts share
      *   URLs from error messages.
      * 
-     * The data source keeps the configured spelling of `name` or `url` instead of
+     * The function keeps the configured spelling of `name` or `url` instead of
      * the canonical value MotherDuck reports, so references to it stay stable.
      * 
      * `motherduck.getSharedWithMe` does not report the source database of received
-     * shares. Use this data source with the share URL to read `sourceDatabase` and
+     * shares. Use this function with the share URL to read `sourceDatabase` and
      * `sourceDatabaseUuid` for a received share.
      * 
      * `access`, `visibility`, and `updateMode` are lowercase so they compare
      * directly with the motherduck.Share resource arguments.
      * A share that does not exist or is not visible to the caller fails the read.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -8816,21 +8806,21 @@ public final class MotherduckFunctions {
      *   not resolve the name of a share received from another account.
      * - `url` reads any share the caller can access, including a received share.
      *   The URL is sensitive, so pass it through a sensitive variable or another
-     *   sensitive value and keep it out of logs. The data source redacts share
+     *   sensitive value and keep it out of logs. The function redacts share
      *   URLs from error messages.
      * 
-     * The data source keeps the configured spelling of `name` or `url` instead of
+     * The function keeps the configured spelling of `name` or `url` instead of
      * the canonical value MotherDuck reports, so references to it stay stable.
      * 
      * `motherduck.getSharedWithMe` does not report the source database of received
-     * shares. Use this data source with the share URL to read `sourceDatabase` and
+     * shares. Use this function with the share URL to read `sourceDatabase` and
      * `sourceDatabaseUuid` for a received share.
      * 
      * `access`, `visibility`, and `updateMode` are lowercase so they compare
      * directly with the motherduck.Share resource arguments.
      * A share that does not exist or is not visible to the caller fails the read.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -8888,21 +8878,21 @@ public final class MotherduckFunctions {
      *   not resolve the name of a share received from another account.
      * - `url` reads any share the caller can access, including a received share.
      *   The URL is sensitive, so pass it through a sensitive variable or another
-     *   sensitive value and keep it out of logs. The data source redacts share
+     *   sensitive value and keep it out of logs. The function redacts share
      *   URLs from error messages.
      * 
-     * The data source keeps the configured spelling of `name` or `url` instead of
+     * The function keeps the configured spelling of `name` or `url` instead of
      * the canonical value MotherDuck reports, so references to it stay stable.
      * 
      * `motherduck.getSharedWithMe` does not report the source database of received
-     * shares. Use this data source with the share URL to read `sourceDatabase` and
+     * shares. Use this function with the share URL to read `sourceDatabase` and
      * `sourceDatabaseUuid` for a received share.
      * 
      * `access`, `visibility`, and `updateMode` are lowercase so they compare
      * directly with the motherduck.Share resource arguments.
      * A share that does not exist or is not visible to the caller fails the read.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -8960,21 +8950,21 @@ public final class MotherduckFunctions {
      *   not resolve the name of a share received from another account.
      * - `url` reads any share the caller can access, including a received share.
      *   The URL is sensitive, so pass it through a sensitive variable or another
-     *   sensitive value and keep it out of logs. The data source redacts share
+     *   sensitive value and keep it out of logs. The function redacts share
      *   URLs from error messages.
      * 
-     * The data source keeps the configured spelling of `name` or `url` instead of
+     * The function keeps the configured spelling of `name` or `url` instead of
      * the canonical value MotherDuck reports, so references to it stay stable.
      * 
      * `motherduck.getSharedWithMe` does not report the source database of received
-     * shares. Use this data source with the share URL to read `sourceDatabase` and
+     * shares. Use this function with the share URL to read `sourceDatabase` and
      * `sourceDatabaseUuid` for a received share.
      * 
      * `access`, `visibility`, and `updateMode` are lowercase so they compare
      * directly with the motherduck.Share resource arguments.
      * A share that does not exist or is not visible to the caller fails the read.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -9032,21 +9022,21 @@ public final class MotherduckFunctions {
      *   not resolve the name of a share received from another account.
      * - `url` reads any share the caller can access, including a received share.
      *   The URL is sensitive, so pass it through a sensitive variable or another
-     *   sensitive value and keep it out of logs. The data source redacts share
+     *   sensitive value and keep it out of logs. The function redacts share
      *   URLs from error messages.
      * 
-     * The data source keeps the configured spelling of `name` or `url` instead of
+     * The function keeps the configured spelling of `name` or `url` instead of
      * the canonical value MotherDuck reports, so references to it stay stable.
      * 
      * `motherduck.getSharedWithMe` does not report the source database of received
-     * shares. Use this data source with the share URL to read `sourceDatabase` and
+     * shares. Use this function with the share URL to read `sourceDatabase` and
      * `sourceDatabaseUuid` for a received share.
      * 
      * `access`, `visibility`, and `updateMode` are lowercase so they compare
      * directly with the motherduck.Share resource arguments.
      * A share that does not exist or is not visible to the caller fails the read.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -9104,21 +9094,21 @@ public final class MotherduckFunctions {
      *   not resolve the name of a share received from another account.
      * - `url` reads any share the caller can access, including a received share.
      *   The URL is sensitive, so pass it through a sensitive variable or another
-     *   sensitive value and keep it out of logs. The data source redacts share
+     *   sensitive value and keep it out of logs. The function redacts share
      *   URLs from error messages.
      * 
-     * The data source keeps the configured spelling of `name` or `url` instead of
+     * The function keeps the configured spelling of `name` or `url` instead of
      * the canonical value MotherDuck reports, so references to it stay stable.
      * 
      * `motherduck.getSharedWithMe` does not report the source database of received
-     * shares. Use this data source with the share URL to read `sourceDatabase` and
+     * shares. Use this function with the share URL to read `sourceDatabase` and
      * `sourceDatabaseUuid` for a received share.
      * 
      * `access`, `visibility`, and `updateMode` are lowercase so they compare
      * directly with the motherduck.Share resource arguments.
      * A share that does not exist or is not visible to the caller fails the read.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -9193,7 +9183,7 @@ public final class MotherduckFunctions {
      * and follow nested roles separately. The listing does not revoke unmanaged grants
      * or replace a review of effective access.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -9230,8 +9220,8 @@ public final class MotherduckFunctions {
      * }
      * </pre>
      * 
-     * Pulumi normally reads this data source during plan. Unknown inputs or pending
-     * dependencies defer the read until apply. When auditing grants created in the same
+     * Pulumi normally reads this function in the preview. Unknown inputs or pending
+     * dependencies defer the read until the update. When auditing grants created in the same
      * configuration, add an explicit `dependsOn` for those grant resources so the
      * listing runs after they change.
      * 
@@ -9267,7 +9257,7 @@ public final class MotherduckFunctions {
      * and follow nested roles separately. The listing does not revoke unmanaged grants
      * or replace a review of effective access.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -9304,8 +9294,8 @@ public final class MotherduckFunctions {
      * }
      * </pre>
      * 
-     * Pulumi normally reads this data source during plan. Unknown inputs or pending
-     * dependencies defer the read until apply. When auditing grants created in the same
+     * Pulumi normally reads this function in the preview. Unknown inputs or pending
+     * dependencies defer the read until the update. When auditing grants created in the same
      * configuration, add an explicit `dependsOn` for those grant resources so the
      * listing runs after they change.
      * 
@@ -9341,7 +9331,7 @@ public final class MotherduckFunctions {
      * and follow nested roles separately. The listing does not revoke unmanaged grants
      * or replace a review of effective access.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -9378,8 +9368,8 @@ public final class MotherduckFunctions {
      * }
      * </pre>
      * 
-     * Pulumi normally reads this data source during plan. Unknown inputs or pending
-     * dependencies defer the read until apply. When auditing grants created in the same
+     * Pulumi normally reads this function in the preview. Unknown inputs or pending
+     * dependencies defer the read until the update. When auditing grants created in the same
      * configuration, add an explicit `dependsOn` for those grant resources so the
      * listing runs after they change.
      * 
@@ -9415,7 +9405,7 @@ public final class MotherduckFunctions {
      * and follow nested roles separately. The listing does not revoke unmanaged grants
      * or replace a review of effective access.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -9452,8 +9442,8 @@ public final class MotherduckFunctions {
      * }
      * </pre>
      * 
-     * Pulumi normally reads this data source during plan. Unknown inputs or pending
-     * dependencies defer the read until apply. When auditing grants created in the same
+     * Pulumi normally reads this function in the preview. Unknown inputs or pending
+     * dependencies defer the read until the update. When auditing grants created in the same
      * configuration, add an explicit `dependsOn` for those grant resources so the
      * listing runs after they change.
      * 
@@ -9489,7 +9479,7 @@ public final class MotherduckFunctions {
      * and follow nested roles separately. The listing does not revoke unmanaged grants
      * or replace a review of effective access.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -9526,8 +9516,8 @@ public final class MotherduckFunctions {
      * }
      * </pre>
      * 
-     * Pulumi normally reads this data source during plan. Unknown inputs or pending
-     * dependencies defer the read until apply. When auditing grants created in the same
+     * Pulumi normally reads this function in the preview. Unknown inputs or pending
+     * dependencies defer the read until the update. When auditing grants created in the same
      * configuration, add an explicit `dependsOn` for those grant resources so the
      * listing runs after they change.
      * 
@@ -9618,10 +9608,10 @@ public final class MotherduckFunctions {
      * Rows mirror `MD_INFORMATION_SCHEMA.SHARED_WITH_ME`. MotherDuck does not report
      * the source database of a received share in that catalog, so
      * `rows[*].source_database` is deprecated and always null. Pass a row&#39;s `url` to
-     * the motherduck.Share data source to read the source database and
+     * the `getShare` function to read the source database and
      * its UUID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -9670,10 +9660,10 @@ public final class MotherduckFunctions {
      * Rows mirror `MD_INFORMATION_SCHEMA.SHARED_WITH_ME`. MotherDuck does not report
      * the source database of a received share in that catalog, so
      * `rows[*].source_database` is deprecated and always null. Pass a row&#39;s `url` to
-     * the motherduck.Share data source to read the source database and
+     * the `getShare` function to read the source database and
      * its UUID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -9722,10 +9712,10 @@ public final class MotherduckFunctions {
      * Rows mirror `MD_INFORMATION_SCHEMA.SHARED_WITH_ME`. MotherDuck does not report
      * the source database of a received share in that catalog, so
      * `rows[*].source_database` is deprecated and always null. Pass a row&#39;s `url` to
-     * the motherduck.Share data source to read the source database and
+     * the `getShare` function to read the source database and
      * its UUID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -9774,10 +9764,10 @@ public final class MotherduckFunctions {
      * Rows mirror `MD_INFORMATION_SCHEMA.SHARED_WITH_ME`. MotherDuck does not report
      * the source database of a received share in that catalog, so
      * `rows[*].source_database` is deprecated and always null. Pass a row&#39;s `url` to
-     * the motherduck.Share data source to read the source database and
+     * the `getShare` function to read the source database and
      * its UUID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -9826,10 +9816,10 @@ public final class MotherduckFunctions {
      * Rows mirror `MD_INFORMATION_SCHEMA.SHARED_WITH_ME`. MotherDuck does not report
      * the source database of a received share in that catalog, so
      * `rows[*].source_database` is deprecated and always null. Pass a row&#39;s `url` to
-     * the motherduck.Share data source to read the source database and
+     * the `getShare` function to read the source database and
      * its UUID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -9878,10 +9868,10 @@ public final class MotherduckFunctions {
      * Rows mirror `MD_INFORMATION_SCHEMA.SHARED_WITH_ME`. MotherDuck does not report
      * the source database of a received share in that catalog, so
      * `rows[*].source_database` is deprecated and always null. Pass a row&#39;s `url` to
-     * the motherduck.Share data source to read the source database and
+     * the `getShare` function to read the source database and
      * its UUID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -9930,10 +9920,10 @@ public final class MotherduckFunctions {
      * Rows mirror `MD_INFORMATION_SCHEMA.SHARED_WITH_ME`. MotherDuck does not report
      * the source database of a received share in that catalog, so
      * `rows[*].source_database` is deprecated and always null. Pass a row&#39;s `url` to
-     * the motherduck.Share data source to read the source database and
+     * the `getShare` function to read the source database and
      * its UUID.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -9981,7 +9971,7 @@ public final class MotherduckFunctions {
      * 
      * Storage usage covers every database in the organization, so MotherDuck only
      * returns it to organization admins. Configure the provider `token` (or
-     * `MOTHERDUCK_TOKEN`) with an organization admin token for this data source. A
+     * `MOTHERDUCK_TOKEN`) with an organization admin token for this function. A
      * non-admin token fails the read with an organization admin permission error.
      * 
      * By default each database has one row with its latest storage figures. Set
@@ -9989,7 +9979,7 @@ public final class MotherduckFunctions {
      * `STORAGE_INFO_HISTORY`, and use `limit` and `offset` to page through long
      * histories. Byte counts are reported as decimal strings.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10002,7 +9992,7 @@ public final class MotherduckFunctions {
      * 
      * Storage usage covers every database in the organization, so MotherDuck only
      * returns it to organization admins. Configure the provider `token` (or
-     * `MOTHERDUCK_TOKEN`) with an organization admin token for this data source. A
+     * `MOTHERDUCK_TOKEN`) with an organization admin token for this function. A
      * non-admin token fails the read with an organization admin permission error.
      * 
      * By default each database has one row with its latest storage figures. Set
@@ -10010,7 +10000,7 @@ public final class MotherduckFunctions {
      * `STORAGE_INFO_HISTORY`, and use `limit` and `offset` to page through long
      * histories. Byte counts are reported as decimal strings.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10023,7 +10013,7 @@ public final class MotherduckFunctions {
      * 
      * Storage usage covers every database in the organization, so MotherDuck only
      * returns it to organization admins. Configure the provider `token` (or
-     * `MOTHERDUCK_TOKEN`) with an organization admin token for this data source. A
+     * `MOTHERDUCK_TOKEN`) with an organization admin token for this function. A
      * non-admin token fails the read with an organization admin permission error.
      * 
      * By default each database has one row with its latest storage figures. Set
@@ -10031,7 +10021,7 @@ public final class MotherduckFunctions {
      * `STORAGE_INFO_HISTORY`, and use `limit` and `offset` to page through long
      * histories. Byte counts are reported as decimal strings.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10044,7 +10034,7 @@ public final class MotherduckFunctions {
      * 
      * Storage usage covers every database in the organization, so MotherDuck only
      * returns it to organization admins. Configure the provider `token` (or
-     * `MOTHERDUCK_TOKEN`) with an organization admin token for this data source. A
+     * `MOTHERDUCK_TOKEN`) with an organization admin token for this function. A
      * non-admin token fails the read with an organization admin permission error.
      * 
      * By default each database has one row with its latest storage figures. Set
@@ -10052,7 +10042,7 @@ public final class MotherduckFunctions {
      * `STORAGE_INFO_HISTORY`, and use `limit` and `offset` to page through long
      * histories. Byte counts are reported as decimal strings.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10065,7 +10055,7 @@ public final class MotherduckFunctions {
      * 
      * Storage usage covers every database in the organization, so MotherDuck only
      * returns it to organization admins. Configure the provider `token` (or
-     * `MOTHERDUCK_TOKEN`) with an organization admin token for this data source. A
+     * `MOTHERDUCK_TOKEN`) with an organization admin token for this function. A
      * non-admin token fails the read with an organization admin permission error.
      * 
      * By default each database has one row with its latest storage figures. Set
@@ -10073,7 +10063,7 @@ public final class MotherduckFunctions {
      * `STORAGE_INFO_HISTORY`, and use `limit` and `offset` to page through long
      * histories. Byte counts are reported as decimal strings.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10086,7 +10076,7 @@ public final class MotherduckFunctions {
      * 
      * Storage usage covers every database in the organization, so MotherDuck only
      * returns it to organization admins. Configure the provider `token` (or
-     * `MOTHERDUCK_TOKEN`) with an organization admin token for this data source. A
+     * `MOTHERDUCK_TOKEN`) with an organization admin token for this function. A
      * non-admin token fails the read with an organization admin permission error.
      * 
      * By default each database has one row with its latest storage figures. Set
@@ -10094,7 +10084,7 @@ public final class MotherduckFunctions {
      * `STORAGE_INFO_HISTORY`, and use `limit` and `offset` to page through long
      * histories. Byte counts are reported as decimal strings.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10107,7 +10097,7 @@ public final class MotherduckFunctions {
      * 
      * Storage usage covers every database in the organization, so MotherDuck only
      * returns it to organization admins. Configure the provider `token` (or
-     * `MOTHERDUCK_TOKEN`) with an organization admin token for this data source. A
+     * `MOTHERDUCK_TOKEN`) with an organization admin token for this function. A
      * non-admin token fails the read with an organization admin permission error.
      * 
      * By default each database has one row with its latest storage figures. Set
@@ -10115,7 +10105,7 @@ public final class MotherduckFunctions {
      * `STORAGE_INFO_HISTORY`, and use `limit` and `offset` to page through long
      * histories. Byte counts are reported as decimal strings.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10126,7 +10116,7 @@ public final class MotherduckFunctions {
     /**
      * Lists metadata for the unexpired access tokens of a MotherDuck user or service account, sorted by token ID. MotherDuck omits expired and revoked tokens from the listing.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10170,7 +10160,7 @@ public final class MotherduckFunctions {
     /**
      * Lists metadata for the unexpired access tokens of a MotherDuck user or service account, sorted by token ID. MotherDuck omits expired and revoked tokens from the listing.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10214,7 +10204,7 @@ public final class MotherduckFunctions {
     /**
      * Lists metadata for the unexpired access tokens of a MotherDuck user or service account, sorted by token ID. MotherDuck omits expired and revoked tokens from the listing.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10258,7 +10248,7 @@ public final class MotherduckFunctions {
     /**
      * Lists metadata for the unexpired access tokens of a MotherDuck user or service account, sorted by token ID. MotherDuck omits expired and revoked tokens from the listing.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10302,7 +10292,7 @@ public final class MotherduckFunctions {
     /**
      * Lists metadata for the unexpired access tokens of a MotherDuck user or service account, sorted by token ID. MotherDuck omits expired and revoked tokens from the listing.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10346,7 +10336,7 @@ public final class MotherduckFunctions {
     /**
      * Lists the users and service accounts in the organization of the admin token, sorted by username. The provider reads every page of the listing. The token needs the `member_management.view_all_members` privilege, which the built-in `admin`, `builder` and `explorer` roles include.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10359,7 +10349,7 @@ public final class MotherduckFunctions {
     /**
      * Lists the users and service accounts in the organization of the admin token, sorted by username. The provider reads every page of the listing. The token needs the `member_management.view_all_members` privilege, which the built-in `admin`, `builder` and `explorer` roles include.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10372,7 +10362,7 @@ public final class MotherduckFunctions {
     /**
      * Lists the users and service accounts in the organization of the admin token, sorted by username. The provider reads every page of the listing. The token needs the `member_management.view_all_members` privilege, which the built-in `admin`, `builder` and `explorer` roles include.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10385,7 +10375,7 @@ public final class MotherduckFunctions {
     /**
      * Lists the users and service accounts in the organization of the admin token, sorted by username. The provider reads every page of the listing. The token needs the `member_management.view_all_members` privilege, which the built-in `admin`, `builder` and `explorer` roles include.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10398,7 +10388,7 @@ public final class MotherduckFunctions {
     /**
      * Lists the users and service accounts in the organization of the admin token, sorted by username. The provider reads every page of the listing. The token needs the `member_management.view_all_members` privilege, which the built-in `admin`, `builder` and `explorer` roles include.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10411,7 +10401,7 @@ public final class MotherduckFunctions {
     /**
      * Lists the users and service accounts in the organization of the admin token, sorted by username. The provider reads every page of the listing. The token needs the `member_management.view_all_members` privilege, which the built-in `admin`, `builder` and `explorer` roles include.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10424,7 +10414,7 @@ public final class MotherduckFunctions {
     /**
      * Lists the users and service accounts in the organization of the admin token, sorted by username. The provider reads every page of the listing. The token needs the `member_management.view_all_members` privilege, which the built-in `admin`, `builder` and `explorer` roles include.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10437,7 +10427,7 @@ public final class MotherduckFunctions {
     /**
      * Reads the MotherDuck version for the current SQL session.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10478,7 +10468,7 @@ public final class MotherduckFunctions {
     /**
      * Reads the MotherDuck version for the current SQL session.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10519,7 +10509,7 @@ public final class MotherduckFunctions {
     /**
      * Reads the MotherDuck version for the current SQL session.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10560,7 +10550,7 @@ public final class MotherduckFunctions {
     /**
      * Reads the MotherDuck version for the current SQL session.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10601,7 +10591,7 @@ public final class MotherduckFunctions {
     /**
      * Reads the MotherDuck version for the current SQL session.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10642,7 +10632,7 @@ public final class MotherduckFunctions {
     /**
      * Reads the MotherDuck version for the current SQL session.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
@@ -10683,7 +10673,7 @@ public final class MotherduckFunctions {
     /**
      * Reads the MotherDuck version for the current SQL session.
      * 
-     * This data source inspects existing objects without taking lifecycle ownership.
+     * This function inspects existing objects without taking lifecycle ownership.
      * Use it after the referenced objects exist and with credentials that can read
      * them. See authentication.
      * 
