@@ -269,6 +269,80 @@ class ShareSecureView(pulumi.CustomResource):
           `ShareGrant` to the secure views so a new consumer is never granted
           a share whose policies do not exist yet.
 
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_motherduck as motherduck
+
+        usage = motherduck.Database("usage", name="usage")
+        app = motherduck.Schema("app",
+            database=usage.name,
+            name="app")
+        policy = motherduck.Schema("policy",
+            database=usage.name,
+            name="policy")
+        daily_usage = motherduck.Table("daily_usage",
+            database=usage.name,
+            schema=app.name,
+            name="daily_usage",
+            columns={
+                "tenant_id": "VARCHAR",
+                "usage_date": "DATE",
+                "event_count": "BIGINT",
+                "contact_email": "VARCHAR",
+            })
+        tenant_readers = motherduck.Table("tenant_readers",
+            database=usage.name,
+            schema=policy.name,
+            name="tenant_readers",
+            columns={
+                "reader_name": "VARCHAR",
+                "tenant_id": "VARCHAR",
+            })
+        # An empty include pattern exposes only the secure views. A missing policy
+        # hides its table instead of exposing it.
+        usage_share = motherduck.Share("usage",
+            name="usage_share",
+            source_database=usage.name,
+            access="restricted",
+            visibility="hidden",
+            update_mode="automatic",
+            include_patterns=[],
+            opts = pulumi.ResourceOptions(depends_on=[
+                    daily_usage,
+                    tenant_readers,
+                ]))
+        # Role grants and revokes take up to about a minute to reach
+        # is_role_in_session(), so contact_email masking follows role changes with
+        # that delay.
+        daily_usage_share_secure_view = motherduck.ShareSecureView("daily_usage",
+            share=usage_share.name,
+            schema=daily_usage.schema,
+            name=daily_usage.name,
+            replaces=True,
+            query=\"\"\"SELECT
+          u.tenant_id,
+          u.usage_date,
+          u.event_count,
+          CASE WHEN is_role_in_session('usage_pii_readers')
+            THEN u.contact_email
+          END AS contact_email
+        FROM app.daily_usage AS u
+        JOIN policy.tenant_readers AS r ON r.tenant_id = u.tenant_id
+        WHERE r.reader_name = current_user
+        \"\"\")
+        config = pulumi.Config()
+        # Existing grantable MotherDuck user or service-account principal.
+        reader_username = config.get("readerUsername")
+        if reader_username is None:
+            reader_username = "svc_reader_acme"
+        reader = motherduck.ShareGrant("reader",
+            share=usage_share.name,
+            username=reader_username,
+            opts = pulumi.ResourceOptions(depends_on=[daily_usage_share_secure_view]))
+        ```
+
         ## Import
 
         Import with `<share>.<schema>.<name>`:
@@ -348,6 +422,80 @@ class ShareSecureView(pulumi.CustomResource):
         - Pulumi orders resources only by references. Add `depends_on` from
           `ShareGrant` to the secure views so a new consumer is never granted
           a share whose policies do not exist yet.
+
+        ## Example Usage
+
+        ```python
+        import pulumi
+        import pulumi_motherduck as motherduck
+
+        usage = motherduck.Database("usage", name="usage")
+        app = motherduck.Schema("app",
+            database=usage.name,
+            name="app")
+        policy = motherduck.Schema("policy",
+            database=usage.name,
+            name="policy")
+        daily_usage = motherduck.Table("daily_usage",
+            database=usage.name,
+            schema=app.name,
+            name="daily_usage",
+            columns={
+                "tenant_id": "VARCHAR",
+                "usage_date": "DATE",
+                "event_count": "BIGINT",
+                "contact_email": "VARCHAR",
+            })
+        tenant_readers = motherduck.Table("tenant_readers",
+            database=usage.name,
+            schema=policy.name,
+            name="tenant_readers",
+            columns={
+                "reader_name": "VARCHAR",
+                "tenant_id": "VARCHAR",
+            })
+        # An empty include pattern exposes only the secure views. A missing policy
+        # hides its table instead of exposing it.
+        usage_share = motherduck.Share("usage",
+            name="usage_share",
+            source_database=usage.name,
+            access="restricted",
+            visibility="hidden",
+            update_mode="automatic",
+            include_patterns=[],
+            opts = pulumi.ResourceOptions(depends_on=[
+                    daily_usage,
+                    tenant_readers,
+                ]))
+        # Role grants and revokes take up to about a minute to reach
+        # is_role_in_session(), so contact_email masking follows role changes with
+        # that delay.
+        daily_usage_share_secure_view = motherduck.ShareSecureView("daily_usage",
+            share=usage_share.name,
+            schema=daily_usage.schema,
+            name=daily_usage.name,
+            replaces=True,
+            query=\"\"\"SELECT
+          u.tenant_id,
+          u.usage_date,
+          u.event_count,
+          CASE WHEN is_role_in_session('usage_pii_readers')
+            THEN u.contact_email
+          END AS contact_email
+        FROM app.daily_usage AS u
+        JOIN policy.tenant_readers AS r ON r.tenant_id = u.tenant_id
+        WHERE r.reader_name = current_user
+        \"\"\")
+        config = pulumi.Config()
+        # Existing grantable MotherDuck user or service-account principal.
+        reader_username = config.get("readerUsername")
+        if reader_username is None:
+            reader_username = "svc_reader_acme"
+        reader = motherduck.ShareGrant("reader",
+            share=usage_share.name,
+            username=reader_username,
+            opts = pulumi.ResourceOptions(depends_on=[daily_usage_share_secure_view]))
+        ```
 
         ## Import
 

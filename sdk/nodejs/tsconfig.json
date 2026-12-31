@@ -89,6 +89,7 @@
         "shareSecureView.ts",
         "snapshot.ts",
         "table.ts",
+        "trigger.ts",
         "types/index.ts",
         "types/input.ts",
         "types/output.ts",

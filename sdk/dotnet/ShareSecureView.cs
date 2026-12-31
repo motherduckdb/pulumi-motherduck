@@ -60,6 +60,118 @@ namespace MotherDuckDB.MotherDuck
     ///   `motherduck.ShareGrant` to the secure views so a new consumer is never granted
     ///   a share whose policies do not exist yet.
     /// 
+    /// ## Example Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using MotherDuck = MotherDuckDB.MotherDuck;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var usage = new MotherDuck.Database("usage", new()
+    ///     {
+    ///         Name = "usage",
+    ///     });
+    /// 
+    ///     var app = new MotherDuck.Schema("app", new()
+    ///     {
+    ///         Database = usage.Name,
+    ///         Name = "app",
+    ///     });
+    /// 
+    ///     var policy = new MotherDuck.Schema("policy", new()
+    ///     {
+    ///         Database = usage.Name,
+    ///         Name = "policy",
+    ///     });
+    /// 
+    ///     var dailyUsage = new MotherDuck.Table("daily_usage", new()
+    ///     {
+    ///         Database = usage.Name,
+    ///         Schema = app.Name,
+    ///         Name = "daily_usage",
+    ///         Columns = 
+    ///         {
+    ///             { "tenant_id", "VARCHAR" },
+    ///             { "usage_date", "DATE" },
+    ///             { "event_count", "BIGINT" },
+    ///             { "contact_email", "VARCHAR" },
+    ///         },
+    ///     });
+    /// 
+    ///     var tenantReaders = new MotherDuck.Table("tenant_readers", new()
+    ///     {
+    ///         Database = usage.Name,
+    ///         Schema = policy.Name,
+    ///         Name = "tenant_readers",
+    ///         Columns = 
+    ///         {
+    ///             { "reader_name", "VARCHAR" },
+    ///             { "tenant_id", "VARCHAR" },
+    ///         },
+    ///     });
+    /// 
+    ///     // An empty include pattern exposes only the secure views. A missing policy
+    ///     // hides its table instead of exposing it.
+    ///     var usageShare = new MotherDuck.Share("usage", new()
+    ///     {
+    ///         Name = "usage_share",
+    ///         SourceDatabase = usage.Name,
+    ///         Access = "restricted",
+    ///         Visibility = "hidden",
+    ///         UpdateMode = "automatic",
+    ///         IncludePatterns = new() {},
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         DependsOn =
+    ///         {
+    ///             dailyUsage,
+    ///             tenantReaders,
+    ///         },
+    ///     });
+    /// 
+    ///     // Role grants and revokes take up to about a minute to reach
+    ///     // is_role_in_session(), so contact_email masking follows role changes with
+    ///     // that delay.
+    ///     var dailyUsageShareSecureView = new MotherDuck.ShareSecureView("daily_usage", new()
+    ///     {
+    ///         Share = usageShare.Name,
+    ///         Schema = dailyUsage.Schema,
+    ///         Name = dailyUsage.Name,
+    ///         Replaces = true,
+    ///         Query = @"SELECT
+    ///   u.tenant_id,
+    ///   u.usage_date,
+    ///   u.event_count,
+    ///   CASE WHEN is_role_in_session('usage_pii_readers')
+    ///     THEN u.contact_email
+    ///   END AS contact_email
+    /// FROM app.daily_usage AS u
+    /// JOIN policy.tenant_readers AS r ON r.tenant_id = u.tenant_id
+    /// WHERE r.reader_name = current_user
+    /// ",
+    ///     });
+    /// 
+    ///     var config = new Config();
+    ///     // Existing grantable MotherDuck user or service-account principal.
+    ///     var readerUsername = config.Get("readerUsername") ?? "svc_reader_acme";
+    ///     var reader = new MotherDuck.ShareGrant("reader", new()
+    ///     {
+    ///         Share = usageShare.Name,
+    ///         Username = readerUsername,
+    ///     }, new CustomResourceOptions
+    ///     {
+    ///         DependsOn =
+    ///         {
+    ///             dailyUsageShareSecureView,
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Import
     /// 
     /// Import with `&lt;share&gt;.&lt;schema&gt;.&lt;name&gt;`:

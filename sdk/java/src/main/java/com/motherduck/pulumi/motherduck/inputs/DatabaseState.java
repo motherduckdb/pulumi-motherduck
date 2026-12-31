@@ -79,14 +79,14 @@ public final class DatabaseState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+     * DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
      * 
      */
     @Import(name="encrypted")
     private @Nullable Output<Boolean> encrypted;
 
     /**
-     * @return DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+     * @return DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
      * 
      */
     public Optional<Output<Boolean>> encrypted() {
@@ -286,7 +286,7 @@ public final class DatabaseState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param encrypted DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+         * @param encrypted DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
          * 
          * @return builder
          * 
@@ -297,7 +297,7 @@ public final class DatabaseState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param encrypted DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+         * @param encrypted DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
          * 
          * @return builder
          * 

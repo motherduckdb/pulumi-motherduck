@@ -338,6 +338,11 @@ export type Table = import("./table").Table;
 export const Table: typeof import("./table").Table = null as any;
 utilities.lazyLoad(exports, ["Table"], () => require("./table"));
 
+export { TriggerArgs, TriggerState } from "./trigger";
+export type Trigger = import("./trigger").Trigger;
+export const Trigger: typeof import("./trigger").Trigger = null as any;
+utilities.lazyLoad(exports, ["Trigger"], () => require("./trigger"));
+
 export { ViewArgs, ViewState } from "./view";
 export type View = import("./view").View;
 export const View: typeof import("./view").View = null as any;
@@ -399,6 +404,8 @@ const _module = {
                 return new Snapshot(name, <any>undefined, { urn })
             case "motherduck:index/table:Table":
                 return new Table(name, <any>undefined, { urn })
+            case "motherduck:index/trigger:Trigger":
+                return new Trigger(name, <any>undefined, { urn })
             case "motherduck:index/view:View":
                 return new View(name, <any>undefined, { urn })
             default:
@@ -427,6 +434,7 @@ pulumi.runtime.registerResourceModule("motherduck", "index/shareGrant", _module)
 pulumi.runtime.registerResourceModule("motherduck", "index/shareSecureView", _module)
 pulumi.runtime.registerResourceModule("motherduck", "index/snapshot", _module)
 pulumi.runtime.registerResourceModule("motherduck", "index/table", _module)
+pulumi.runtime.registerResourceModule("motherduck", "index/trigger", _module)
 pulumi.runtime.registerResourceModule("motherduck", "index/view", _module)
 pulumi.runtime.registerResourcePackage("motherduck", {
     version: utilities.getVersion(),

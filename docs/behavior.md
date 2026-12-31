@@ -16,6 +16,24 @@ the new one is created, because both cannot exist at once.
 as `+-` in `pulumi preview`, before running `pulumi up`. Set the `protect`
 resource option on databases and service accounts that hold production data.
 
+Replacing a table also drops its triggers. When `table` of a `Trigger` is an output
+of the `Table` resource, the same update creates the trigger again. MotherDuck does
+not drop a table that the `statement` of a trigger uses. Pass such a table to the
+`replaceWith` resource option of the trigger, so that Pulumi deletes the trigger
+before it replaces the table:
+
+```typescript
+new motherduck.Trigger("audit", {
+    database: orders.database,
+    schema: orders.schema,
+    table: orders.name,
+    name: "audit",
+    event: "insert",
+    newTable: "new_rows",
+    statement: pulumi.interpolate`INSERT INTO ${log.database}.${log.schema}.${log.name} SELECT * FROM new_rows`,
+}, { replaceWith: [log] });
+```
+
 Access tokens work the other way around. The new token is created before the old
 one is revoked. Token names must be unique among a user's unexpired tokens, so
 change `name` whenever another change replaces the token. To keep the name, set

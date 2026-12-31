@@ -47,6 +47,17 @@ var docEdits = []docEdit{
 	{"flight.md", "with\n`file(...)`", "from the\nprogram"},
 	{"view.md", "Use `templatefile` for longer SQL and pass resource names as template inputs.", "For longer SQL, read a file in the program and insert the resource names."},
 	{"flight_logs.md", "Set `filter` or `after_line_number`", "Set `filters` or `after_line_number`"},
+	{"table.md", " and `replace_triggered_by` so that the same\napply creates them again.", " so that the same\napply creates them again."},
+	{"trigger.md", "both `statement` and `row` triggers", "both statement and row triggers"},
+	// Pulumi replaces a trigger together with the table that fires it, because
+	// that table is an input that forces a replacement. The statement is not.
+	// replaceWith deletes the trigger first, replacementTrigger is too late.
+	{"trigger.md", "Reference the tables through their resources so that Terraform creates them\nfirst, and add them to `replace_triggered_by` as the example does:\n\n- Replacing the table that fires the trigger also drops the trigger. Without\n  `replace_triggered_by`, it stays missing until the next apply.\n- MotherDuck refuses to drop a table that the statement uses. Without\n  `replace_triggered_by`, replacing that table fails.", "Reference the tables through their resources so that Terraform creates them\nfirst:\n\n- Replacing the table that fires the trigger also drops the trigger. The same\n  apply creates it again.\n- MotherDuck refuses to drop a table that the statement uses. Pass that table\n  to the `replace_with` resource option. Terraform then deletes the trigger\n  before it replaces the table, and creates it again afterwards."},
+	// The converter drops examples with replace_triggered_by.
+	{"trigger.md", "\n  # Create the trigger again when Terraform replaces a table it depends on.\n  lifecycle {\n    replace_triggered_by = [\n      motherduck_table.products.id,\n      motherduck_table.price_changes.id,\n    ]\n  }\n", ""},
+	// The YAML converter escapes quotes in a block, which breaks the SQL.
+	{"trigger.md", "INSERT INTO \"${motherduck_table.price_changes.database}\".\"${motherduck_table.price_changes.schema}\".\"${motherduck_table.price_changes.name}\"", "INSERT INTO ${motherduck_table.price_changes.database}.${motherduck_table.price_changes.schema}.${motherduck_table.price_changes.name}"},
+	{"share_secure_view.md", "\n  # Replacing the share drops its secure views. Recreate them in the same apply.\n  lifecycle {\n    replace_triggered_by = [motherduck_share.usage.created_ts]\n  }\n", ""},
 }
 
 // propertyEdit rewrites a description that comes from the upstream schema
@@ -81,6 +92,12 @@ var propertyEdits = []propertyEdit{
 		"motherduck:index/getFlightLogs:getFlightLogs",
 		regexp.MustCompile("<span [^>]*pulumi-lang-hcl=\"`filter`\">[^<]*</span>"),
 		"`filters`",
+	},
+	{
+		// Here statement is a value of level, not the property.
+		"motherduck:index/trigger:Trigger",
+		regexp.MustCompile("(once for each |Defaults to )<span [^>]*pulumi-lang-hcl=\"(`statement`)\">[^<]*</span>"),
+		"${1}${2}",
 	},
 }
 
@@ -301,7 +318,7 @@ func propertyNames(spec *schema.PackageSpec) map[string]bool {
 var languageSpan = regexp.MustCompile("<span pulumi-lang-nodejs=\"`([^`\"]*)`\"[^>]*pulumi-lang-hcl=\"(`[^`\"]*`)\">[^<]*</span>")
 
 // resourceOptions are names that belong to Pulumi rather than to this package.
-var resourceOptions = map[string]bool{"dependsOn": true, "protect": true, "replacementTrigger": true}
+var resourceOptions = map[string]bool{"dependsOn": true, "protect": true, "replaceWith": true, "replacementTrigger": true}
 
 // keepLiterals restores values such as `read_scaling`. The bridge takes every
 // word in backticks for a name and would document the value as `readScaling`,

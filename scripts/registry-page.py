@@ -107,7 +107,7 @@ layout: package
 
 The MotherDuck provider for Pulumi manages [MotherDuck](https://motherduck.com), the
 cloud data warehouse built on DuckDB. It covers databases, schemas, tables, views,
-shares, snapshots, secrets, service accounts, access tokens, roles and grants,
+triggers, shares, snapshots, secrets, service accounts, access tokens, roles and grants,
 Duckling configuration, Flights, Dives, and Guides.
 
 ## Installation

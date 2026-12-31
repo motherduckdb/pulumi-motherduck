@@ -1,7 +1,7 @@
 # MotherDuck provider for Pulumi
 
 Manage [MotherDuck](https://motherduck.com) with Pulumi in TypeScript, Python,
-Go, C#, Java, or YAML: databases, schemas, tables, views, shares, snapshots, secrets,
+Go, C#, Java, or YAML: databases, schemas, tables, views, triggers, shares, snapshots, secrets,
 service accounts, access tokens, roles and grants, Duckling configuration,
 Flights, Dives, and Guides.
 
@@ -23,9 +23,9 @@ generate the package inside the project. Run both commands in the project
 directory:
 
 ```shell
-pulumi plugin install resource motherduck v0.1.2 \
+pulumi plugin install resource motherduck v0.1.3 \
   --server github://api.github.com/motherduckdb/pulumi-motherduck
-pulumi package add motherduck@0.1.2
+pulumi package add motherduck@0.1.3
 ```
 
 Commit the generated `sdks/` directory. Other machines and CI runners then

@@ -56,7 +56,8 @@ import javax.annotation.Nullable;
  * 
  * Import uses the database name. Public catalogs do not reconstruct DuckLake
  * `dataPath`, `encrypted`, or `dataInliningRowLimit`. Omit `dataPath` and
- * `encrypted` after import unless replacement is intentional. A
+ * `encrypted = true` after import unless replacement is intentional.
+ * `encrypted = false` means the same as leaving it unset and keeps the database. A
  * `dataInliningRowLimit` added after import is recorded without replacement.
  * 
  * ## Iceberg catalogs
@@ -257,14 +258,14 @@ public class Database extends com.pulumi.resources.CustomResource {
         return this.databaseType;
     }
     /**
-     * DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+     * DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
      * 
      */
     @Export(name="encrypted", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> encrypted;
 
     /**
-     * @return DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+     * @return DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
      * 
      */
     public Output<Optional<Boolean>> encrypted() {
