@@ -48,6 +48,7 @@ var deleteBeforeReplace = []string{
 	"motherduck_share_secure_view",
 	"motherduck_snapshot",
 	"motherduck_table",
+	"motherduck_trigger",
 	"motherduck_view",
 }
 

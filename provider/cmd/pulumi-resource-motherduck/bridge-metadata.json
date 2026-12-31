@@ -108,6 +108,14 @@
                     }
                 }
             },
+            "motherduck_trigger": {
+                "current": "motherduck:index/trigger:Trigger",
+                "fields": {
+                    "update_columns": {
+                        "maxItemsOne": false
+                    }
+                }
+            },
             "motherduck_view": {
                 "current": "motherduck:index/view:View"
             }
@@ -486,6 +494,7 @@
             "motherduck_share_secure_view": {},
             "motherduck_snapshot": {},
             "motherduck_table": {},
+            "motherduck_trigger": {},
             "motherduck_view": {}
         }
     }

@@ -36,7 +36,7 @@ class DatabaseArgs:
         :param pulumi.Input[_builtins.int] data_inlining_row_limit: DuckLake-only. Maximum number of rows an insert can keep inline in the DuckLake catalog instead of writing a data file. Emits the `DATA_INLINING_ROW_LIMIT` database option at creation. MotherDuck accepts this option only when creating a DuckLake database and does not report it back, so Pulumi keeps the configured value. Changing a recorded value replaces the database. Adding it to a database whose state has no recorded value, such as an imported database or one created by an earlier provider release, records the value in place without SQL and does not verify it. Removing it keeps the database.
         :param pulumi.Input[_builtins.str] data_path: DuckLake-only non-empty data path used when creating the database.
         :param pulumi.Input[_builtins.str] database_type: `default`, `ducklake`, or `iceberg`. Use `transient = true` for transient databases. An `iceberg` database registers an existing Iceberg REST catalog and needs the `iceberg` block.
-        :param pulumi.Input[_builtins.bool] encrypted: DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+        :param pulumi.Input[_builtins.bool] encrypted: DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
         :param pulumi.Input['DatabaseIcebergArgs'] iceberg: Options for an Iceberg REST catalog database. Required when `database_type = "iceberg"` and invalid otherwise. MotherDuck does not report these options back, so Pulumi keeps the configured values and does not detect changes made outside Pulumi. Removing the whole block together with `database_type` keeps the database and stops managing its options. Catalog credentials belong in a `Secret`, not here.
         :param pulumi.Input[_builtins.int] snapshot_retention_days: Historical snapshot retention in days. Must be nonnegative. MotherDuck enforces any account-specific upper bound.
         :param pulumi.Input[_builtins.bool] transient: Whether to create the database as transient. Omit for the MotherDuck default.
@@ -109,7 +109,7 @@ class DatabaseArgs:
     @pulumi.getter
     def encrypted(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+        DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
         """
         return pulumi.get(self, "encrypted")
 
@@ -174,7 +174,7 @@ class _DatabaseState:
         :param pulumi.Input[_builtins.int] data_inlining_row_limit: DuckLake-only. Maximum number of rows an insert can keep inline in the DuckLake catalog instead of writing a data file. Emits the `DATA_INLINING_ROW_LIMIT` database option at creation. MotherDuck accepts this option only when creating a DuckLake database and does not report it back, so Pulumi keeps the configured value. Changing a recorded value replaces the database. Adding it to a database whose state has no recorded value, such as an imported database or one created by an earlier provider release, records the value in place without SQL and does not verify it. Removing it keeps the database.
         :param pulumi.Input[_builtins.str] data_path: DuckLake-only non-empty data path used when creating the database.
         :param pulumi.Input[_builtins.str] database_type: `default`, `ducklake`, or `iceberg`. Use `transient = true` for transient databases. An `iceberg` database registers an existing Iceberg REST catalog and needs the `iceberg` block.
-        :param pulumi.Input[_builtins.bool] encrypted: DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+        :param pulumi.Input[_builtins.bool] encrypted: DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
         :param pulumi.Input['DatabaseIcebergArgs'] iceberg: Options for an Iceberg REST catalog database. Required when `database_type = "iceberg"` and invalid otherwise. MotherDuck does not report these options back, so Pulumi keeps the configured values and does not detect changes made outside Pulumi. Removing the whole block together with `database_type` keeps the database and stops managing its options. Catalog credentials belong in a `Secret`, not here.
         :param pulumi.Input[_builtins.str] name: Database name. Must be a single MotherDuck SQL identifier of at most 254 characters without a forward slash. MotherDuck compares database names case-insensitively, so changing only the letter case updates state in place instead of replacing the database.
         :param pulumi.Input[_builtins.int] snapshot_retention_days: Historical snapshot retention in days. Must be nonnegative. MotherDuck enforces any account-specific upper bound.
@@ -254,7 +254,7 @@ class _DatabaseState:
     @pulumi.getter
     def encrypted(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+        DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
         """
         return pulumi.get(self, "encrypted")
 
@@ -377,7 +377,8 @@ class Database(pulumi.CustomResource):
 
         Import uses the database name. Public catalogs do not reconstruct DuckLake
         `data_path`, `encrypted`, or `data_inlining_row_limit`. Omit `data_path` and
-        `encrypted` after import unless replacement is intentional. A
+        `encrypted = true` after import unless replacement is intentional.
+        `encrypted = false` means the same as leaving it unset and keeps the database. A
         `data_inlining_row_limit` added after import is recorded without replacement.
 
         ## Iceberg catalogs
@@ -477,7 +478,7 @@ class Database(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] data_inlining_row_limit: DuckLake-only. Maximum number of rows an insert can keep inline in the DuckLake catalog instead of writing a data file. Emits the `DATA_INLINING_ROW_LIMIT` database option at creation. MotherDuck accepts this option only when creating a DuckLake database and does not report it back, so Pulumi keeps the configured value. Changing a recorded value replaces the database. Adding it to a database whose state has no recorded value, such as an imported database or one created by an earlier provider release, records the value in place without SQL and does not verify it. Removing it keeps the database.
         :param pulumi.Input[_builtins.str] data_path: DuckLake-only non-empty data path used when creating the database.
         :param pulumi.Input[_builtins.str] database_type: `default`, `ducklake`, or `iceberg`. Use `transient = true` for transient databases. An `iceberg` database registers an existing Iceberg REST catalog and needs the `iceberg` block.
-        :param pulumi.Input[_builtins.bool] encrypted: DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+        :param pulumi.Input[_builtins.bool] encrypted: DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
         :param pulumi.Input[Union['DatabaseIcebergArgs', 'DatabaseIcebergArgsDict', 'outputs.DatabaseIceberg']] iceberg: Options for an Iceberg REST catalog database. Required when `database_type = "iceberg"` and invalid otherwise. MotherDuck does not report these options back, so Pulumi keeps the configured values and does not detect changes made outside Pulumi. Removing the whole block together with `database_type` keeps the database and stops managing its options. Catalog credentials belong in a `Secret`, not here.
         :param pulumi.Input[_builtins.str] name: Database name. Must be a single MotherDuck SQL identifier of at most 254 characters without a forward slash. MotherDuck compares database names case-insensitively, so changing only the letter case updates state in place instead of replacing the database.
         :param pulumi.Input[_builtins.int] snapshot_retention_days: Historical snapshot retention in days. Must be nonnegative. MotherDuck enforces any account-specific upper bound.
@@ -528,7 +529,8 @@ class Database(pulumi.CustomResource):
 
         Import uses the database name. Public catalogs do not reconstruct DuckLake
         `data_path`, `encrypted`, or `data_inlining_row_limit`. Omit `data_path` and
-        `encrypted` after import unless replacement is intentional. A
+        `encrypted = true` after import unless replacement is intentional.
+        `encrypted = false` means the same as leaving it unset and keeps the database. A
         `data_inlining_row_limit` added after import is recorded without replacement.
 
         ## Iceberg catalogs
@@ -698,7 +700,7 @@ class Database(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] data_inlining_row_limit: DuckLake-only. Maximum number of rows an insert can keep inline in the DuckLake catalog instead of writing a data file. Emits the `DATA_INLINING_ROW_LIMIT` database option at creation. MotherDuck accepts this option only when creating a DuckLake database and does not report it back, so Pulumi keeps the configured value. Changing a recorded value replaces the database. Adding it to a database whose state has no recorded value, such as an imported database or one created by an earlier provider release, records the value in place without SQL and does not verify it. Removing it keeps the database.
         :param pulumi.Input[_builtins.str] data_path: DuckLake-only non-empty data path used when creating the database.
         :param pulumi.Input[_builtins.str] database_type: `default`, `ducklake`, or `iceberg`. Use `transient = true` for transient databases. An `iceberg` database registers an existing Iceberg REST catalog and needs the `iceberg` block.
-        :param pulumi.Input[_builtins.bool] encrypted: DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+        :param pulumi.Input[_builtins.bool] encrypted: DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
         :param pulumi.Input[Union['DatabaseIcebergArgs', 'DatabaseIcebergArgsDict', 'outputs.DatabaseIceberg']] iceberg: Options for an Iceberg REST catalog database. Required when `database_type = "iceberg"` and invalid otherwise. MotherDuck does not report these options back, so Pulumi keeps the configured values and does not detect changes made outside Pulumi. Removing the whole block together with `database_type` keeps the database and stops managing its options. Catalog credentials belong in a `Secret`, not here.
         :param pulumi.Input[_builtins.str] name: Database name. Must be a single MotherDuck SQL identifier of at most 254 characters without a forward slash. MotherDuck compares database names case-insensitively, so changing only the letter case updates state in place instead of replacing the database.
         :param pulumi.Input[_builtins.int] snapshot_retention_days: Historical snapshot retention in days. Must be nonnegative. MotherDuck enforces any account-specific upper bound.
@@ -783,7 +785,7 @@ class Database(pulumi.CustomResource):
     @pulumi.getter
     def encrypted(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+        DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
         """
         return pulumi.get(self, "encrypted")
 

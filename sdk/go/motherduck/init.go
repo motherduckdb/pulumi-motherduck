@@ -63,6 +63,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Snapshot{}
 	case "motherduck:index/table:Table":
 		r = &Table{}
+	case "motherduck:index/trigger:Trigger":
+		r = &Trigger{}
 	case "motherduck:index/view:View":
 		r = &View{}
 	default:
@@ -199,6 +201,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"motherduck",
 		"index/table",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"motherduck",
+		"index/trigger",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

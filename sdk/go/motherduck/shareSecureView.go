@@ -61,6 +61,129 @@ import (
 //     `ShareGrant` to the secure views so a new consumer is never granted
 //     a share whose policies do not exist yet.
 //
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/motherduckdb/pulumi-motherduck/sdk/go/motherduck"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			usage, err := motherduck.NewDatabase(ctx, "usage", &motherduck.DatabaseArgs{
+//				Name: pulumi.String("usage"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			app, err := motherduck.NewSchema(ctx, "app", &motherduck.SchemaArgs{
+//				Database: usage.Name,
+//				Name:     pulumi.String("app"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			policy, err := motherduck.NewSchema(ctx, "policy", &motherduck.SchemaArgs{
+//				Database: usage.Name,
+//				Name:     pulumi.String("policy"),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			dailyUsage, err := motherduck.NewTable(ctx, "daily_usage", &motherduck.TableArgs{
+//				Database: usage.Name,
+//				Schema:   app.Name,
+//				Name:     pulumi.String("daily_usage"),
+//				Columns: pulumi.StringMap{
+//					"tenant_id":     pulumi.String("VARCHAR"),
+//					"usage_date":    pulumi.String("DATE"),
+//					"event_count":   pulumi.String("BIGINT"),
+//					"contact_email": pulumi.String("VARCHAR"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			tenantReaders, err := motherduck.NewTable(ctx, "tenant_readers", &motherduck.TableArgs{
+//				Database: usage.Name,
+//				Schema:   policy.Name,
+//				Name:     pulumi.String("tenant_readers"),
+//				Columns: pulumi.StringMap{
+//					"reader_name": pulumi.String("VARCHAR"),
+//					"tenant_id":   pulumi.String("VARCHAR"),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			// An empty include pattern exposes only the secure views. A missing policy
+//			// hides its table instead of exposing it.
+//			usageShare, err := motherduck.NewShare(ctx, "usage", &motherduck.ShareArgs{
+//				Name:            pulumi.String("usage_share"),
+//				SourceDatabase:  usage.Name,
+//				Access:          pulumi.String("restricted"),
+//				Visibility:      pulumi.String("hidden"),
+//				UpdateMode:      pulumi.String("automatic"),
+//				IncludePatterns: pulumi.StringArray{},
+//			}, pulumi.DependsOn([]pulumi.Resource{
+//				dailyUsage,
+//				tenantReaders,
+//			}))
+//			if err != nil {
+//				return err
+//			}
+//			// Role grants and revokes take up to about a minute to reach
+//			// is_role_in_session(), so contact_email masking follows role changes with
+//			// that delay.
+//			dailyUsageShareSecureView, err := motherduck.NewShareSecureView(ctx, "daily_usage", &motherduck.ShareSecureViewArgs{
+//				Share:    usageShare.Name,
+//				Schema:   dailyUsage.Schema,
+//				Name:     dailyUsage.Name,
+//				Replaces: pulumi.Bool(true),
+//				Query: pulumi.String(`SELECT
+//	  u.tenant_id,
+//	  u.usage_date,
+//	  u.event_count,
+//	  CASE WHEN is_role_in_session('usage_pii_readers')
+//	    THEN u.contact_email
+//	  END AS contact_email
+//
+// FROM app.daily_usage AS u
+// JOIN policy.tenant_readers AS r ON r.tenant_id = u.tenant_id
+// WHERE r.reader_name = current_user
+// `),
+//
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			cfg := config.New(ctx, "")
+//			// Existing grantable MotherDuck user or service-account principal.
+//			readerUsername := "svc_reader_acme"
+//			if param := cfg.Get("readerUsername"); param != "" {
+//				readerUsername = param
+//			}
+//			_, err = motherduck.NewShareGrant(ctx, "reader", &motherduck.ShareGrantArgs{
+//				Share:    usageShare.Name,
+//				Username: pulumi.String(readerUsername),
+//			}, pulumi.DependsOn([]pulumi.Resource{
+//				dailyUsageShareSecureView,
+//			}))
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
+//
 // ## Import
 //
 // Import with `<share>.<schema>.<name>`:

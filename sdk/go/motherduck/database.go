@@ -50,7 +50,8 @@ import (
 //
 // Import uses the database name. Public catalogs do not reconstruct DuckLake
 // `dataPath`, `encrypted`, or `dataInliningRowLimit`. Omit `dataPath` and
-// `encrypted` after import unless replacement is intentional. A
+// `encrypted = true` after import unless replacement is intentional.
+// `encrypted = false` means the same as leaving it unset and keeps the database. A
 // `dataInliningRowLimit` added after import is recorded without replacement.
 //
 // ## Iceberg catalogs
@@ -186,7 +187,7 @@ type Database struct {
 	DataPath pulumi.StringPtrOutput `pulumi:"dataPath"`
 	// `default`, `ducklake`, or `iceberg`. Use `transient = true` for transient databases. An `iceberg` database registers an existing Iceberg REST catalog and needs the `iceberg` block.
 	DatabaseType pulumi.StringOutput `pulumi:"databaseType"`
-	// DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+	// DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
 	Encrypted pulumi.BoolPtrOutput `pulumi:"encrypted"`
 	// Options for an Iceberg REST catalog database. Required when `databaseType = "iceberg"` and invalid otherwise. MotherDuck does not report these options back, so Pulumi keeps the configured values and does not detect changes made outside Pulumi. Removing the whole block together with `databaseType` keeps the database and stops managing its options. Catalog credentials belong in a `Secret`, not here.
 	Iceberg DatabaseIcebergPtrOutput `pulumi:"iceberg"`
@@ -241,7 +242,7 @@ type databaseState struct {
 	DataPath *string `pulumi:"dataPath"`
 	// `default`, `ducklake`, or `iceberg`. Use `transient = true` for transient databases. An `iceberg` database registers an existing Iceberg REST catalog and needs the `iceberg` block.
 	DatabaseType *string `pulumi:"databaseType"`
-	// DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+	// DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
 	Encrypted *bool `pulumi:"encrypted"`
 	// Options for an Iceberg REST catalog database. Required when `databaseType = "iceberg"` and invalid otherwise. MotherDuck does not report these options back, so Pulumi keeps the configured values and does not detect changes made outside Pulumi. Removing the whole block together with `databaseType` keeps the database and stops managing its options. Catalog credentials belong in a `Secret`, not here.
 	Iceberg *DatabaseIceberg `pulumi:"iceberg"`
@@ -264,7 +265,7 @@ type DatabaseState struct {
 	DataPath pulumi.StringPtrInput
 	// `default`, `ducklake`, or `iceberg`. Use `transient = true` for transient databases. An `iceberg` database registers an existing Iceberg REST catalog and needs the `iceberg` block.
 	DatabaseType pulumi.StringPtrInput
-	// DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+	// DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
 	Encrypted pulumi.BoolPtrInput
 	// Options for an Iceberg REST catalog database. Required when `databaseType = "iceberg"` and invalid otherwise. MotherDuck does not report these options back, so Pulumi keeps the configured values and does not detect changes made outside Pulumi. Removing the whole block together with `databaseType` keeps the database and stops managing its options. Catalog credentials belong in a `Secret`, not here.
 	Iceberg DatabaseIcebergPtrInput
@@ -295,7 +296,7 @@ type databaseArgs struct {
 	DataPath *string `pulumi:"dataPath"`
 	// `default`, `ducklake`, or `iceberg`. Use `transient = true` for transient databases. An `iceberg` database registers an existing Iceberg REST catalog and needs the `iceberg` block.
 	DatabaseType *string `pulumi:"databaseType"`
-	// DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+	// DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
 	Encrypted *bool `pulumi:"encrypted"`
 	// Options for an Iceberg REST catalog database. Required when `databaseType = "iceberg"` and invalid otherwise. MotherDuck does not report these options back, so Pulumi keeps the configured values and does not detect changes made outside Pulumi. Removing the whole block together with `databaseType` keeps the database and stops managing its options. Catalog credentials belong in a `Secret`, not here.
 	Iceberg *DatabaseIceberg `pulumi:"iceberg"`
@@ -315,7 +316,7 @@ type DatabaseArgs struct {
 	DataPath pulumi.StringPtrInput
 	// `default`, `ducklake`, or `iceberg`. Use `transient = true` for transient databases. An `iceberg` database registers an existing Iceberg REST catalog and needs the `iceberg` block.
 	DatabaseType pulumi.StringPtrInput
-	// DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+	// DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
 	Encrypted pulumi.BoolPtrInput
 	// Options for an Iceberg REST catalog database. Required when `databaseType = "iceberg"` and invalid otherwise. MotherDuck does not report these options back, so Pulumi keeps the configured values and does not detect changes made outside Pulumi. Removing the whole block together with `databaseType` keeps the database and stops managing its options. Catalog credentials belong in a `Secret`, not here.
 	Iceberg DatabaseIcebergPtrInput
@@ -434,7 +435,7 @@ func (o DatabaseOutput) DatabaseType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Database) pulumi.StringOutput { return v.DatabaseType }).(pulumi.StringOutput)
 }
 
-// DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+// DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
 func (o DatabaseOutput) Encrypted() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Database) pulumi.BoolPtrOutput { return v.Encrypted }).(pulumi.BoolPtrOutput)
 }

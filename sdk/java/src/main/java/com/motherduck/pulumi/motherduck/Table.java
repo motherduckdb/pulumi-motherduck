@@ -45,9 +45,9 @@ import javax.annotation.Nullable;
  * For a rename that must preserve values, plan a data migration before changing
  * the configuration. Give one tool ownership of the table definition.
  * 
- * A table replacement also drops its triggers. This resource does not manage
- * triggers. Keep their definitions in your migration scripts and restore them
- * after a replacement.
+ * A table replacement also drops its triggers. Manage them with
+ * motherduck.Trigger so that the same
+ * update creates them again. Restore triggers defined outside Pulumi yourself.
  * 
  * ## Order and constraints
  * 

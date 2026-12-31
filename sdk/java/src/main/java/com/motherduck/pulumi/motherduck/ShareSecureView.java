@@ -65,6 +65,128 @@ import javax.annotation.Nullable;
  *   `motherduck.ShareGrant` to the secure views so a new consumer is never granted
  *   a share whose policies do not exist yet.
  * 
+ * ## Example Usage
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.motherduck.pulumi.motherduck.Database;
+ * import com.motherduck.pulumi.motherduck.DatabaseArgs;
+ * import com.motherduck.pulumi.motherduck.Schema;
+ * import com.motherduck.pulumi.motherduck.SchemaArgs;
+ * import com.motherduck.pulumi.motherduck.Table;
+ * import com.motherduck.pulumi.motherduck.TableArgs;
+ * import com.motherduck.pulumi.motherduck.Share;
+ * import com.motherduck.pulumi.motherduck.ShareArgs;
+ * import com.motherduck.pulumi.motherduck.ShareSecureView;
+ * import com.motherduck.pulumi.motherduck.ShareSecureViewArgs;
+ * import com.motherduck.pulumi.motherduck.ShareGrant;
+ * import com.motherduck.pulumi.motherduck.ShareGrantArgs;
+ * import com.pulumi.resources.CustomResourceOptions;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         final var config = ctx.config();
+ *         var usage = new Database("usage", DatabaseArgs.builder()
+ *             .name("usage")
+ *             .build());
+ * 
+ *         var app = new Schema("app", SchemaArgs.builder()
+ *             .database(usage.name())
+ *             .name("app")
+ *             .build());
+ * 
+ *         var policy = new Schema("policy", SchemaArgs.builder()
+ *             .database(usage.name())
+ *             .name("policy")
+ *             .build());
+ * 
+ *         var dailyUsage = new Table("dailyUsage", TableArgs.builder()
+ *             .database(usage.name())
+ *             .schema(app.name())
+ *             .name("daily_usage")
+ *             .columns(Map.ofEntries(
+ *                 Map.entry("tenant_id", "VARCHAR"),
+ *                 Map.entry("usage_date", "DATE"),
+ *                 Map.entry("event_count", "BIGINT"),
+ *                 Map.entry("contact_email", "VARCHAR")
+ *             ))
+ *             .build());
+ * 
+ *         var tenantReaders = new Table("tenantReaders", TableArgs.builder()
+ *             .database(usage.name())
+ *             .schema(policy.name())
+ *             .name("tenant_readers")
+ *             .columns(Map.ofEntries(
+ *                 Map.entry("reader_name", "VARCHAR"),
+ *                 Map.entry("tenant_id", "VARCHAR")
+ *             ))
+ *             .build());
+ * 
+ *         // An empty include pattern exposes only the secure views. A missing policy
+ *         // hides its table instead of exposing it.
+ *         var usageShare = new Share("usageShare", ShareArgs.builder()
+ *             .name("usage_share")
+ *             .sourceDatabase(usage.name())
+ *             .access("restricted")
+ *             .visibility("hidden")
+ *             .updateMode("automatic")
+ *             .includePatterns()
+ *             .build(), CustomResourceOptions.builder()
+ *                 .dependsOn(                
+ *                     dailyUsage,
+ *                     tenantReaders)
+ *                 .build());
+ * 
+ *         // Role grants and revokes take up to about a minute to reach
+ *         // is_role_in_session(), so contact_email masking follows role changes with
+ *         // that delay.
+ *         var dailyUsageShareSecureView = new ShareSecureView("dailyUsageShareSecureView", ShareSecureViewArgs.builder()
+ *             .share(usageShare.name())
+ *             .schema(dailyUsage.schema())
+ *             .name(dailyUsage.name())
+ *             .replaces(true)
+ *             .query("""
+ * SELECT
+ *   u.tenant_id,
+ *   u.usage_date,
+ *   u.event_count,
+ *   CASE WHEN is_role_in_session('usage_pii_readers')
+ *     THEN u.contact_email
+ *   END AS contact_email
+ * FROM app.daily_usage AS u
+ * JOIN policy.tenant_readers AS r ON r.tenant_id = u.tenant_id
+ * WHERE r.reader_name = current_user
+ *             """)
+ *             .build());
+ * 
+ *         final var readerUsername = config.get("readerUsername").orElse("svc_reader_acme");
+ *         var reader = new ShareGrant("reader", ShareGrantArgs.builder()
+ *             .share(usageShare.name())
+ *             .username(readerUsername)
+ *             .build(), CustomResourceOptions.builder()
+ *                 .dependsOn(dailyUsageShareSecureView)
+ *                 .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Import
  * 
  * Import with `&lt;share&gt;.&lt;schema&gt;.&lt;name&gt;`:

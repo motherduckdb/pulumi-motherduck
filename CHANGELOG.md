@@ -2,6 +2,10 @@
 
 Each release has a notes file under `release-notes/`.
 
+## v0.1.3 (2026-12-31)
+
+Adds the `Trigger` resource. A database is no longer replaced when `encrypted` changes between `false` and unset, and a share that loses its filter is detected. Updates the MotherDuck Terraform provider to v0.4.11. See the [v0.1.3 release notes](release-notes/v0.1.3.md).
+
 ## v0.1.2 (2026-12-24)
 
 Fixes a role that could not recover from a failed create, long `customTimeouts`, interrupted updates, and the import of Dives. Corrects property names in the documentation. See the [v0.1.2 release notes](release-notes/v0.1.2.md).

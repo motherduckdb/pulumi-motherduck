@@ -25,6 +25,8 @@ namespace MotherDuckDB.MotherDuck
     /// 
     /// Name, source database, access mode, visibility, and update mode are replacement-only. MotherDuck resolves share and database names case-insensitively, so a change in the letter case of `Name` or `SourceDatabase` only updates state and keeps the share URL. `IncludePatterns` updates in place with `ALTER SHARE`.
     /// 
+    /// Omitting `IncludePatterns` shares the entire database, and `IncludePatterns = []` shares no objects. Refresh and import keep the two apart, so a filter that is reset outside Pulumi plans an update that restores the configured one. If you import a share that shares no objects, configure `IncludePatterns = []`. Omitting it plans a reset that exposes the entire database.
+    /// 
     /// `IncludePatterns` creates a filtered share that exposes only the matching schemas and tables. Filtered shares are available on the Business plan and during an active free trial. Standard MotherDuck databases and MotherDuck-hosted DuckLake databases can be filtered. MotherDuck rejects include patterns on DuckLake databases with their own data path, and Iceberg databases cannot be shared. MotherDuck trims each pattern and drops blank ones, so Pulumi rejects blank entries and entries with leading or trailing whitespace.
     /// 
     /// Secure views filter rows, hide columns, and mask values for consumers of a share. Manage them with `ShareSecureView`. Replacing a share drops its secure views, so configure each secure view with the `ReplacementTrigger` resource option set to the share's `CreatedTs`. Combine them with `IncludePatterns = []` so a missing secure view hides its table. See secure shared rows and columns.

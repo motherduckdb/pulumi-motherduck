@@ -73,6 +73,7 @@ from .share_grant import *
 from .share_secure_view import *
 from .snapshot import *
 from .table import *
+from .trigger import *
 from .view import *
 from ._inputs import *
 from . import outputs
@@ -253,6 +254,14 @@ _utilities.register(
   "fqn": "pulumi_motherduck",
   "classes": {
    "motherduck:index/table:Table": "Table"
+  }
+ },
+ {
+  "pkg": "motherduck",
+  "mod": "index/trigger",
+  "fqn": "pulumi_motherduck",
+  "classes": {
+   "motherduck:index/trigger:Trigger": "Trigger"
   }
  },
  {

@@ -45,7 +45,8 @@ import * as utilities from "./utilities";
  *
  * Import uses the database name. Public catalogs do not reconstruct DuckLake
  * `dataPath`, `encrypted`, or `dataInliningRowLimit`. Omit `dataPath` and
- * `encrypted` after import unless replacement is intentional. A
+ * `encrypted = true` after import unless replacement is intentional.
+ * `encrypted = false` means the same as leaving it unset and keeps the database. A
  * `dataInliningRowLimit` added after import is recorded without replacement.
  *
  * ## Iceberg catalogs
@@ -197,7 +198,7 @@ export class Database extends pulumi.CustomResource {
      */
     declare public readonly databaseType: pulumi.Output<string>;
     /**
-     * DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+     * DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
      */
     declare public readonly encrypted: pulumi.Output<boolean | undefined>;
     /**
@@ -286,7 +287,7 @@ export interface DatabaseState {
      */
     databaseType?: pulumi.Input<string | undefined>;
     /**
-     * DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+     * DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
      */
     encrypted?: pulumi.Input<boolean | undefined>;
     /**
@@ -328,7 +329,7 @@ export interface DatabaseArgs {
      */
     databaseType?: pulumi.Input<string | undefined>;
     /**
-     * DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+     * DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
      */
     encrypted?: pulumi.Input<boolean | undefined>;
     /**

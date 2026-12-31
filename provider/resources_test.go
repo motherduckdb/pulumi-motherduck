@@ -245,6 +245,7 @@ func TestDescriptionsKeepLiterals(t *testing.T) {
 		{spec.Resources["motherduck:index/accessToken:AccessToken"].InputProperties["tokenType"].Description, "`read_scaling`"},
 		{spec.Resources["motherduck:index/flightFromGithub:FlightFromGithub"].Properties["linkState"].Description, "`sync_failed`"},
 		{spec.Types["motherduck:index/getFlightRow:getFlightRow"].Properties["githubLink"].Description, "`include_config`"},
+		{spec.Resources["motherduck:index/trigger:Trigger"].InputProperties["level"].Description, "Defaults to `statement`"},
 	} {
 		if !strings.Contains(languageSpan.ReplaceAllString(check.text, ""), check.value) {
 			t.Errorf("description does not contain the literal %s: %s", check.value, check.text)

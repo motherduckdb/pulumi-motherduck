@@ -49,7 +49,8 @@ namespace MotherDuckDB.MotherDuck
     /// 
     /// Import uses the database name. Public catalogs do not reconstruct DuckLake
     /// `DataPath`, `Encrypted`, or `DataInliningRowLimit`. Omit `DataPath` and
-    /// `Encrypted` after import unless replacement is intentional. A
+    /// `encrypted = true` after import unless replacement is intentional.
+    /// `encrypted = false` means the same as leaving it unset and keeps the database. A
     /// `DataInliningRowLimit` added after import is recorded without replacement.
     /// 
     /// ## Iceberg catalogs
@@ -188,7 +189,7 @@ namespace MotherDuckDB.MotherDuck
         public Output<string> DatabaseType { get; private set; } = null!;
 
         /// <summary>
-        /// DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+        /// DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
         /// </summary>
         [Output("encrypted")]
         public Output<bool?> Encrypted { get; private set; } = null!;
@@ -289,7 +290,7 @@ namespace MotherDuckDB.MotherDuck
         public Input<string>? DatabaseType { get; set; }
 
         /// <summary>
-        /// DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+        /// DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
         /// </summary>
         [Input("encrypted")]
         public Input<bool>? Encrypted { get; set; }
@@ -351,7 +352,7 @@ namespace MotherDuckDB.MotherDuck
         public Input<string>? DatabaseType { get; set; }
 
         /// <summary>
-        /// DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option.
+        /// DuckLake-only. When true, emits the `ENCRYPTED` database option at creation. When false, omits the option, so changing between false and unset keeps the database. Any other change replaces it.
         /// </summary>
         [Input("encrypted")]
         public Input<bool>? Encrypted { get; set; }

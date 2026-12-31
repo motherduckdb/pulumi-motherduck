@@ -54,6 +54,87 @@ import * as utilities from "./utilities";
  *   `motherduck.ShareGrant` to the secure views so a new consumer is never granted
  *   a share whose policies do not exist yet.
  *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as motherduck from "@motherduck/pulumi";
+ *
+ * const usage = new motherduck.Database("usage", {name: "usage"});
+ * const app = new motherduck.Schema("app", {
+ *     database: usage.name,
+ *     name: "app",
+ * });
+ * const policy = new motherduck.Schema("policy", {
+ *     database: usage.name,
+ *     name: "policy",
+ * });
+ * const dailyUsage = new motherduck.Table("daily_usage", {
+ *     database: usage.name,
+ *     schema: app.name,
+ *     name: "daily_usage",
+ *     columns: {
+ *         tenant_id: "VARCHAR",
+ *         usage_date: "DATE",
+ *         event_count: "BIGINT",
+ *         contact_email: "VARCHAR",
+ *     },
+ * });
+ * const tenantReaders = new motherduck.Table("tenant_readers", {
+ *     database: usage.name,
+ *     schema: policy.name,
+ *     name: "tenant_readers",
+ *     columns: {
+ *         reader_name: "VARCHAR",
+ *         tenant_id: "VARCHAR",
+ *     },
+ * });
+ * // An empty include pattern exposes only the secure views. A missing policy
+ * // hides its table instead of exposing it.
+ * const usageShare = new motherduck.Share("usage", {
+ *     name: "usage_share",
+ *     sourceDatabase: usage.name,
+ *     access: "restricted",
+ *     visibility: "hidden",
+ *     updateMode: "automatic",
+ *     includePatterns: [],
+ * }, {
+ *     dependsOn: [
+ *         dailyUsage,
+ *         tenantReaders,
+ *     ],
+ * });
+ * // Role grants and revokes take up to about a minute to reach
+ * // is_role_in_session(), so contact_email masking follows role changes with
+ * // that delay.
+ * const dailyUsageShareSecureView = new motherduck.ShareSecureView("daily_usage", {
+ *     share: usageShare.name,
+ *     schema: dailyUsage.schema,
+ *     name: dailyUsage.name,
+ *     replaces: true,
+ *     query: `SELECT
+ *   u.tenant_id,
+ *   u.usage_date,
+ *   u.event_count,
+ *   CASE WHEN is_role_in_session('usage_pii_readers')
+ *     THEN u.contact_email
+ *   END AS contact_email
+ * FROM app.daily_usage AS u
+ * JOIN policy.tenant_readers AS r ON r.tenant_id = u.tenant_id
+ * WHERE r.reader_name = current_user
+ * `,
+ * });
+ * const config = new pulumi.Config();
+ * // Existing grantable MotherDuck user or service-account principal.
+ * const readerUsername = config.get("readerUsername") || "svc_reader_acme";
+ * const reader = new motherduck.ShareGrant("reader", {
+ *     share: usageShare.name,
+ *     username: readerUsername,
+ * }, {
+ *     dependsOn: [dailyUsageShareSecureView],
+ * });
+ * ```
+ *
  * ## Import
  *
  * Import with `<share>.<schema>.<name>`:
