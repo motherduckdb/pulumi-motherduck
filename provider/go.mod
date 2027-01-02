@@ -8,8 +8,8 @@ require (
 	github.com/hashicorp/terraform-plugin-go v0.31.0
 	github.com/motherduckdb/terraform-provider-motherduck/shim v0.0.0
 	github.com/pulumi/pulumi-terraform-bridge/v3 v3.146.0
-	github.com/pulumi/pulumi/pkg/v3 v3.283.0
-	github.com/pulumi/pulumi/sdk/v3 v3.283.0
+	github.com/pulumi/pulumi/pkg/v3 v3.284.0
+	github.com/pulumi/pulumi/sdk/v3 v3.284.0
 	google.golang.org/grpc v1.86.0
 	google.golang.org/protobuf v1.36.12
 )
