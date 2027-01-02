@@ -27,9 +27,9 @@ Alpine Linux is not supported.
 Run both commands in the project directory:
 
 ```shell
-pulumi plugin install resource motherduck v0.1.3 \
+pulumi plugin install resource motherduck v0.1.4 \
   --server github://api.github.com/motherduckdb/pulumi-motherduck
-pulumi package add motherduck@0.1.3
+pulumi package add motherduck@0.1.4
 ```
 
 Commit the generated `sdks/` directory. It names the plugin version and its

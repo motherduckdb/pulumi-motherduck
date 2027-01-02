@@ -347,3 +347,27 @@ func TestReplacementOrder(t *testing.T) {
 		})
 	}
 }
+
+// A YAML block has no escapes, so a backslash before a quote would reach the
+// Python code of a Flight or the SQL of a trigger.
+func TestYAMLExamplesHaveNoEscapedQuotes(t *testing.T) {
+	_, spec := readSchema(t)
+	descriptions := map[string]string{}
+	for token, resource := range spec.Resources {
+		descriptions[token] = resource.Description
+	}
+	for token, function := range spec.Functions {
+		descriptions[token] = function.Description
+	}
+	for token, description := range descriptions {
+		if unescapeYAML(description) != description {
+			t.Errorf("%s has a YAML example with escaped quotes. Run make generate.", token)
+		}
+	}
+
+	example := "```yaml\nname: \"a \\\"b\\\"\"\ncode: |\n  print(\\\"x\\\")\n\n  y = \\\"z\\\"\nlast: \"\\\"\"\n```\nprose \\\"q\\\""
+	want := "```yaml\nname: \"a \\\"b\\\"\"\ncode: |\n  print(\"x\")\n\n  y = \"z\"\nlast: \"\\\"\"\n```\nprose \\\"q\\\""
+	if got := unescapeYAML(example); got != want {
+		t.Errorf("got %s\nwant %s", got, want)
+	}
+}

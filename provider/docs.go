@@ -2,6 +2,7 @@ package motherduck
 
 import (
 	"bytes"
+	"encoding/json"
 	"fmt"
 	"path/filepath"
 	"regexp"
@@ -37,13 +38,15 @@ var docEdits = []docEdit{
 	{"dive.md", "fails but state records the written content, so the next apply retries only\nthe status and does not write the content again.", "fails. The next update writes the content and the status again."},
 	{"agent_usage.md", "reports `run_finished_ts`. Provider versions earlier than 0.4.2 filter on\n`run_finished_ts`, so they fail to read this data source with a binder error.\nConfigurations that read this data source require provider version 0.4.2 or\nlater.", "reports `run_finished_ts`."},
 	{"share_secure_view.md", "This resource requires provider v0.3.9 or later. A lock file that selects an\nearlier 0.3.x release reports an unsupported resource type, so run\n`terraform init -upgrade` after adding it.\n\n", ""},
-	{"share_secure_view.md", "Add\n  `replace_triggered_by = [motherduck_share.<name>.created_ts]` so the same\n  apply recreates them, as in the example.", "Pass\n  the share's `created_ts` to the `replacement_trigger` resource option so the\n  same update recreates them."},
+	// Secure views follow the share through its name, which is an input that
+	// forces a replacement. replaceWith covers a name written as a literal.
+	{"share_secure_view.md", "Add\n  `replace_triggered_by = [motherduck_share.<name>.created_ts]` so the same\n  apply recreates them, as in the example.", "When\n  `share` is the `name` output of the share, as in the example, the same apply\n  recreates them. When it is a literal name, pass the share to the\n  `replace_with` resource option."},
 	{"dive_embed_session.md", "~> **Deprecated:** Use the [motherduck_dive_embed_session](../ephemeral-resources/dive_embed_session.md)\nephemeral resource instead. This data source stores the session credential in\nTerraform state.\n\n", ""},
 	{"dive_embed_session.md", "# Deprecated. This data source stores the session credential in Terraform\n# state. Use the motherduck_dive_embed_session ephemeral resource instead.\n", ""},
 	{"database.md", "`data.motherduck_database.warehouse.name`", "the `name` it returns"},
 	{"secret.md", "`data.motherduck_secret.catalog.name`", "the `name` it returns"},
 	{"flight_from_github.md", "Check them with a `postcondition` if a failed\n  sync must stop a run.", "Check them in the program if a failed\n  sync must stop a run."},
-	{"share.md", "`replace_triggered_by = [motherduck_share.<name>.created_ts]`", "the `replacement_trigger` resource option set to the share's `created_ts`"},
+	{"share.md", "so configure each secure view with `replace_triggered_by = [motherduck_share.<name>.created_ts]`", "so set `share` of each secure view to the `name` output of the share"},
 	{"flight.md", "with\n`file(...)`", "from the\nprogram"},
 	{"view.md", "Use `templatefile` for longer SQL and pass resource names as template inputs.", "For longer SQL, read a file in the program and insert the resource names."},
 	{"flight_logs.md", "Set `filter` or `after_line_number`", "Set `filters` or `after_line_number`"},
@@ -55,7 +58,7 @@ var docEdits = []docEdit{
 	{"trigger.md", "Reference the tables through their resources so that Terraform creates them\nfirst, and add them to `replace_triggered_by` as the example does:\n\n- Replacing the table that fires the trigger also drops the trigger. Without\n  `replace_triggered_by`, it stays missing until the next apply.\n- MotherDuck refuses to drop a table that the statement uses. Without\n  `replace_triggered_by`, replacing that table fails.", "Reference the tables through their resources so that Terraform creates them\nfirst:\n\n- Replacing the table that fires the trigger also drops the trigger. The same\n  apply creates it again.\n- MotherDuck refuses to drop a table that the statement uses. Pass that table\n  to the `replace_with` resource option. Terraform then deletes the trigger\n  before it replaces the table, and creates it again afterwards."},
 	// The converter drops examples with replace_triggered_by.
 	{"trigger.md", "\n  # Create the trigger again when Terraform replaces a table it depends on.\n  lifecycle {\n    replace_triggered_by = [\n      motherduck_table.products.id,\n      motherduck_table.price_changes.id,\n    ]\n  }\n", ""},
-	// The YAML converter escapes quotes in a block, which breaks the SQL.
+	// The converter escapes quotes, which makes the Java example unreadable.
 	{"trigger.md", "INSERT INTO \"${motherduck_table.price_changes.database}\".\"${motherduck_table.price_changes.schema}\".\"${motherduck_table.price_changes.name}\"", "INSERT INTO ${motherduck_table.price_changes.database}.${motherduck_table.price_changes.schema}.${motherduck_table.price_changes.name}"},
 	{"share_secure_view.md", "\n  # Replacing the share drops its secure views. Recreate them in the same apply.\n  lifecycle {\n    replace_triggered_by = [motherduck_share.usage.created_ts]\n  }\n", ""},
 }
@@ -400,6 +403,51 @@ func outsideCode(text string, rewrite func(string) string) string {
 		parts[i] = rewrite(parts[i])
 	}
 	return strings.Join(parts, "```")
+}
+
+var (
+	yamlExample = regexp.MustCompile("(?s)```yaml\n.*?```")
+	yamlBlock   = regexp.MustCompile(`^( *)[^ ].*: [|>][-+]?$`)
+)
+
+// FinishSchema corrects the examples in the generated schema.json. The bridge
+// converts examples after postProcess, so it cannot be done there.
+func FinishSchema(generated []byte) ([]byte, error) {
+	var spec schema.PackageSpec
+	if err := json.Unmarshal(generated, &spec); err != nil {
+		return nil, err
+	}
+	for token, resource := range spec.Resources {
+		resource.Description = unescapeYAML(resource.Description)
+		spec.Resources[token] = resource
+	}
+	for token, function := range spec.Functions {
+		function.Description = unescapeYAML(function.Description)
+		spec.Functions[token] = function
+	}
+	return json.MarshalIndent(spec, "", "    ")
+}
+
+// unescapeYAML corrects text blocks in YAML examples. The converter escapes
+// quotes in them, but a block has no escapes, so the Python code of a Flight
+// would contain the backslashes.
+func unescapeYAML(text string) string {
+	return yamlExample.ReplaceAllStringFunc(text, func(example string) string {
+		lines := strings.Split(example, "\n")
+		block := -1 // indentation of the key that holds the current block
+		for i, line := range lines {
+			indent := len(line) - len(strings.TrimLeft(line, " "))
+			if block >= 0 && (line == "" || indent > block) {
+				lines[i] = strings.ReplaceAll(line, `\"`, `"`)
+				continue
+			}
+			block = -1
+			if yamlBlock.MatchString(line) {
+				block = indent
+			}
+		}
+		return strings.Join(lines, "\n")
+	})
 }
 
 var terraformWord = regexp.MustCompile(`\bTerraform\b`)

@@ -34,6 +34,17 @@ new motherduck.Trigger("audit", {
 }, { replaceWith: [log] });
 ```
 
+Secure views and grants follow a share in the same way. Set `share` to the `name`
+output of the `Share`, and they are created again in the same update. With a
+literal name, pass the share to `replaceWith`.
+
+The `replacementTrigger` resource option, `pulumi up --target-replace`, and
+`pulumi state taint` ignore this order and create the new object first. MotherDuck
+rejects it while an object with the same name exists, so set the
+`deleteBeforeReplace` resource option as well. When the new object can be created,
+as with a grant that is given again, the provider keeps it and skips the delete of
+the old one.
+
 Access tokens work the other way around. The new token is created before the old
 one is revoked. Token names must be unique among a user's unexpired tokens, so
 change `name` whenever another change replaces the token. To keep the name, set

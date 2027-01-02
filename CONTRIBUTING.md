@@ -5,7 +5,7 @@
 | Path | Contents |
 | --- | --- |
 | `provider/resources.go` | The mapping: package metadata, replacement order, names |
-| `provider/server.go` | Wraps the bridge: records failed creates and applies `customTimeouts` |
+| `provider/server.go` | Wraps the bridge: records failed creates, applies `customTimeouts`, and keeps objects that the same update created |
 | `provider/messages.go` | Rewrites error messages and warnings for Pulumi |
 | `provider/docs.go` | Rewrites upstream documentation for Pulumi |
 | `provider/shim/` | Gives the bridge access to the upstream `internal/` package |

@@ -110,11 +110,17 @@ func startFake(t *testing.T, fake *fakeMotherDuck) pulumirpc.ResourceProviderSer
 	if err != nil {
 		t.Fatal(err)
 	}
+	startUpdate(t, server)
+	return server
+}
+
+// startUpdate configures the provider, as the engine does for every update.
+func startUpdate(t *testing.T, server pulumirpc.ResourceProviderServer) {
+	t.Helper()
 	config := object(t, map[string]any{"token": "not-a-token"})
 	if _, err := server.Configure(context.Background(), &pulumirpc.ConfigureRequest{Args: config, AcceptSecrets: true}); err != nil {
 		t.Fatal(err)
 	}
-	return server
 }
 
 func object(t *testing.T, values map[string]any) *structpb.Struct {
@@ -364,6 +370,98 @@ func TestCancelEndsARunningCall(t *testing.T) {
 
 // MotherDuck reports the kind of each resource that a Dive mounts. The provider
 // rejects that value in a program, so an import must not suggest it.
+// The engine deletes the old object last when the user forces a replacement or
+// renames the resource in the program. For a grant that is the same object.
+func TestDeleteKeepsWhatTheUpdateCreated(t *testing.T) {
+	const id = "sales/user/bob"
+	fake := &fakeMotherDuck{apply: func(_ tftypes.Type, req *tfprotov6.ApplyResourceChangeRequest) map[string]tftypes.Value {
+		if planned, err := req.PlannedState.IsNull(); err != nil || planned {
+			return nil
+		}
+		return map[string]tftypes.Value{"id": str(id), "share": str("sales"), "grantee_type": str("user"), "username": str("bob")}
+	}}
+	server := startFake(t, fake)
+	ctx := context.Background()
+	inputs := object(t, map[string]any{"share": "sales", "username": "bob", "granteeType": "user"})
+	state := object(t, map[string]any{"id": id, "share": "sales", "username": "bob", "granteeType": "user"})
+	create := &pulumirpc.CreateRequest{Urn: "urn:pulumi:t::t::motherduck:index/shareGrant:ShareGrant::new", Properties: inputs}
+	remove := func(id string) int {
+		t.Helper()
+		before := fake.calls
+		_, err := server.Delete(ctx, &pulumirpc.DeleteRequest{
+			Urn: "urn:pulumi:t::t::motherduck:index/shareGrant:ShareGrant::old", Id: id, Properties: state,
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return fake.calls - before
+	}
+
+	create.Preview = true
+	if _, err := server.Create(ctx, create); err != nil {
+		t.Fatal(err)
+	}
+	if remove(id) != 1 {
+		t.Error("a previewed create kept the old grant")
+	}
+	create.Preview = false
+	if _, err := server.Create(ctx, create); err != nil {
+		t.Fatal(err)
+	}
+	if remove("Sales/user/Bob") != 0 {
+		t.Error("the delete revoked the grant that the same update created")
+	}
+	if remove("sales/user/alice") != 1 {
+		t.Error("another grant was not revoked")
+	}
+	// The next update can share the plugin process.
+	startUpdate(t, server)
+	if remove(id) != 1 {
+		t.Error("a later update did not revoke the grant")
+	}
+}
+
+// With replaceOnChanges the engine turns an update into a replacement and takes
+// the order from this answer.
+func TestDiffDeletesNamedObjectsFirst(t *testing.T) {
+	server := startFake(t, &fakeMotherDuck{})
+	for _, tt := range []struct {
+		typ, token string
+		want       bool
+	}{
+		{"motherduck_view", "motherduck:index/view:View", true},
+		{"motherduck_dive", "motherduck:index/dive:Dive", false},
+	} {
+		token, want := tt.token, tt.want
+		old, changed := map[string]any{"id": "db.main.v", "database": "db", "schema": "main", "name": "v", "query": "SELECT 1"}, "query"
+		if !want {
+			old, changed = map[string]any{"id": "9b0f2a7e-6f0c-4b52-9c0d-0d8f3c1f7a11", "title": "v", "content": "a"}, "content"
+		}
+		news := map[string]any{}
+		for name, value := range old {
+			if name != "id" {
+				news[name] = value
+			}
+		}
+		oldInputs := object(t, news)
+		old["__meta"] = fmt.Sprintf(`{"schema_version":"%d"}`, Provider().P.ResourcesMap().Get(tt.typ).SchemaVersion())
+		news[changed] = "SELECT 2"
+		resp, err := server.Diff(context.Background(), &pulumirpc.DiffRequest{
+			Urn: "urn:pulumi:t::t::" + token + "::x", Id: old["id"].(string),
+			Olds: object(t, old), OldInputs: oldInputs, News: object(t, news),
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if resp.Changes != pulumirpc.DiffResponse_DIFF_SOME || len(resp.Replaces) > 0 {
+			t.Errorf("%s: expected an update, got %v", token, resp)
+		}
+		if resp.DeleteBeforeReplace != want {
+			t.Errorf("%s: deleteBeforeReplace is %t", token, resp.DeleteBeforeReplace)
+		}
+	}
+}
+
 func TestImportLeavesOutReadOnlyValues(t *testing.T) {
 	fake := &fakeMotherDuck{}
 	server := startFake(t, fake)
@@ -436,6 +534,7 @@ func TestCustomTimeouts(t *testing.T) {
 	if v := created.GetProperties().GetFields()["timeouts"]; v != nil && v.GetStructValue() != nil {
 		t.Errorf("the timeout was recorded in the state: %v", v)
 	}
+	startUpdate(t, server)
 	if _, err := server.Delete(context.Background(), &pulumirpc.DeleteRequest{
 		Id: "db", Urn: urn, Properties: created.GetProperties(), Timeout: 90}); err != nil {
 		t.Fatal(err)

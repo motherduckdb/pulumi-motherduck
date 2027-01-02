@@ -8,7 +8,7 @@ deleted in MotherDuck. The steps below use TypeScript.
 The Terraform converter needs the plugin to translate resource names:
 
 ```shell
-pulumi plugin install resource motherduck v0.1.3 \
+pulumi plugin install resource motherduck v0.1.4 \
   --server github://api.github.com/motherduckdb/pulumi-motherduck
 ```
 
@@ -26,7 +26,7 @@ provider:
 
 1. Delete the `sdks` directory, and remove `@pulumi/motherduck` and
    `allowScripts` from `package.json`.
-2. Run `pulumi package add motherduck@0.1.3`.
+2. Run `pulumi package add motherduck@0.1.4`.
 3. In `index.ts`, import from `@motherduck/pulumi` instead of `@pulumi/motherduck`.
 
 In Python, delete `sdks`, remove `sdks/motherduck` from `requirements.txt`, and run
@@ -82,7 +82,7 @@ object.
 | `timeouts` block | `customTimeouts` resource option |
 | `prevent_destroy` | `protect` resource option |
 | `create_before_destroy` | The default for access tokens, see [replacements](../behavior.md#replacements-delete-first) |
-| `replace_triggered_by` | `replaceWith` resource option with the resource, or `replacementTrigger` with a value |
+| `replace_triggered_by` | `replaceWith` resource option with the resource, see [replacements](../behavior.md#replacements-delete-first) |
 | Ephemeral resources | Not available, see [the differences](../behavior.md#differences-from-the-terraform-provider) |
 
 Access tokens keep working after an import, but MotherDuck does not return their

@@ -41,9 +41,10 @@ import * as utilities from "./utilities";
  * - When the secure view is written but cannot be read back, the update succeeds
  *   with a warning and the next refresh reads it. The resource is not marked as failed, so
  *   no later update drops and re-adds it.
- * - Replacing or dropping the share drops its secure views. Pass
- *   the share's `createdTs` to the `replacementTrigger` resource option so the
- *   same update recreates them.
+ * - Replacing or dropping the share drops its secure views. When
+ *   `share` is the `name` output of the share, as in the example, the same update
+ *   recreates them. When it is a literal name, pass the share to the
+ *   `replaceWith` resource option.
  * - Destroying a replacing secure view makes its table visible to consumers again
  *   when the share's `includePatterns` matches the table. With
  *   `includePatterns = []`, the table disappears for consumers instead.

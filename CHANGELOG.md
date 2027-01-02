@@ -2,6 +2,10 @@
 
 Each release has a notes file under `release-notes/`.
 
+## v0.1.4 (2027-01-02)
+
+A forced replacement or a renamed resource no longer revokes a grant or drops a secure view that the same update created. YAML examples with Python code work when copied. See the [v0.1.4 release notes](release-notes/v0.1.4.md).
+
 ## v0.1.3 (2026-12-31)
 
 Adds the `Trigger` resource. A database is no longer replaced when `encrypted` changes between `false` and unset, and a share that loses its filter is detected. Updates the MotherDuck Terraform provider to v0.4.11. See the [v0.1.3 release notes](release-notes/v0.1.3.md).
