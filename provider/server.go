@@ -35,11 +35,12 @@ type logSink interface {
 // The bridge has some gaps for providers built on the Terraform Plugin
 // Framework. It drops the state of an object when a create or update fails
 // after MotherDuck changed something, it ignores the customTimeouts resource
-// option and the cancellation of an update, and it imports nested values that
-// only MotherDuck can set. NewServer closes them with a wrapper on each side of
-// the bridge. pulumiServer sees the calls of the Pulumi engine, terraformServer
-// sees the resulting calls to the Terraform provider, and they share an
-// operation through the context.
+// option and the cancellation of an update, it imports nested values that only
+// MotherDuck can set, and it asks for a delete before a replacement only when
+// it decided on the replacement itself. NewServer closes them with a wrapper on
+// each side of the bridge. pulumiServer sees the calls of the Pulumi engine,
+// terraformServer sees the resulting calls to the Terraform provider, and they
+// share an operation through the context.
 func NewServer(ctx context.Context, sink logSink, packageSchema []byte) (pulumirpc.ResourceProviderServer, error) {
 	return newServer(ctx, sink, packageSchema, nil)
 }
@@ -59,7 +60,13 @@ func newServer(ctx context.Context, sink logSink, packageSchema []byte,
 	if err != nil {
 		return nil, err
 	}
-	return &pulumiServer{ResourceProviderServer: server, provider: provider, readOnly: readOnlyInputs(info)}, nil
+	named := map[string]bool{}
+	for _, name := range deleteBeforeReplace {
+		named[string(info.Resources[name].Tok)] = true
+	}
+	return &pulumiServer{
+		ResourceProviderServer: server, provider: provider, sink: sink, readOnly: readOnlyInputs(info), named: named,
+	}, nil
 }
 
 type wrappedProvider struct {
@@ -129,7 +136,36 @@ func startOperation(ctx context.Context, name string, timeout float64) (context.
 type pulumiServer struct {
 	pulumirpc.ResourceProviderServer
 	provider *wrappedProvider
+	sink     logSink
 	readOnly map[string][][]string // see readOnlyInputs
+	named    map[string]bool       // types in deleteBeforeReplace
+
+	// created holds the named objects that this update created, see Delete.
+	created sync.Map
+}
+
+// objectKey identifies an object that MotherDuck knows by name. MotherDuck
+// compares names without regard to case.
+func objectKey(urn, id string) string {
+	return string(resource.URN(urn).Type()) + " " + strings.ToLower(id)
+}
+
+// Configure runs once per update, also when updates share a plugin process.
+func (s *pulumiServer) Configure(ctx context.Context, req *pulumirpc.ConfigureRequest) (*pulumirpc.ConfigureResponse, error) {
+	s.created.Clear()
+	return s.ResourceProviderServer.Configure(ctx, req)
+}
+
+// Diff asks for a delete before every replacement of a named object. The
+// bridge does so only when a changed property forces the replacement, and not
+// when the replaceOnChanges resource option does. The engine ignores the answer
+// when it updates in place.
+func (s *pulumiServer) Diff(ctx context.Context, req *pulumirpc.DiffRequest) (*pulumirpc.DiffResponse, error) {
+	resp, err := s.ResourceProviderServer.Diff(ctx, req)
+	if resp != nil && s.named[string(resource.URN(req.GetUrn()).Type())] {
+		resp.DeleteBeforeReplace = true
+	}
+	return resp, err
 }
 
 // Cancel runs when the user interrupts an update. A FlightRun that waits for
@@ -201,6 +237,9 @@ func removeInput(value *structpb.Value, path []string) {
 func (s *pulumiServer) Create(ctx context.Context, req *pulumirpc.CreateRequest) (*pulumirpc.CreateResponse, error) {
 	ctx, op := startOperation(ctx, "create", req.GetTimeout())
 	resp, err := s.ResourceProviderServer.Create(ctx, req)
+	if err == nil && !req.GetPreview() && s.named[string(resource.URN(req.GetUrn()).Type())] {
+		s.created.Store(objectKey(req.GetUrn(), resp.GetId()), true)
+	}
 	if len(op.failures) == 0 {
 		return resp, err
 	}
@@ -226,7 +265,17 @@ func (s *pulumiServer) Update(ctx context.Context, req *pulumirpc.UpdateRequest)
 	return nil, partialFailure(req.GetId(), resp.GetProperties(), op.failures)
 }
 
+// Delete leaves an object alone that the same update created. The engine does
+// not ask the provider for the order when the program or the user forces a
+// replacement, for example with --target-replace, and it sees a renamed resource
+// as a new one. It then deletes the old object after it created the new one. For
+// an object that MotherDuck knows by name both are the same, and the delete
+// would revoke the new grant or drop the new view.
 func (s *pulumiServer) Delete(ctx context.Context, req *pulumirpc.DeleteRequest) (*emptypb.Empty, error) {
+	if _, ok := s.created.Load(objectKey(req.GetUrn(), req.GetId())); ok {
+		message := fmt.Sprintf("Kept %q in MotherDuck, because this update created it again before deleting the old one.", req.GetId())
+		return &emptypb.Empty{}, s.sink.Log(ctx, diag.Info, resource.URN(req.GetUrn()), message)
+	}
 	ctx, _ = startOperation(ctx, "delete", req.GetTimeout())
 	return s.ResourceProviderServer.Delete(ctx, req)
 }
